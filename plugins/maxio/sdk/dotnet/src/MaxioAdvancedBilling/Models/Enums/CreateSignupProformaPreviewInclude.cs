@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CreateSignupProformaPreviewInclude>))]
-public sealed record CreateSignupProformaPreviewInclude : OpenStringEnum<CreateSignupProformaPreviewInclude>
+public sealed class CreateSignupProformaPreviewInclude : OpenStringEnum<CreateSignupProformaPreviewInclude>
 {
     private CreateSignupProformaPreviewInclude(string value) : base(value)
     {

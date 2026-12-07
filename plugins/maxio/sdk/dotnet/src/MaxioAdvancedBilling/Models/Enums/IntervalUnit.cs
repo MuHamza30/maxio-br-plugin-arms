@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<IntervalUnit>))]
-public sealed record IntervalUnit : OpenStringEnum<IntervalUnit>
+public sealed class IntervalUnit : OpenStringEnum<IntervalUnit>
 {
     private IntervalUnit(string value) : base(value)
     {

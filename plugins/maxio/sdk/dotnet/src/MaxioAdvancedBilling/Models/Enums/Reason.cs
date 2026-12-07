@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Set whenever <c>status</c> isn't <c>active</c>. Accompanying <c>stopped</c>: <c>entitlement_missing</c> (an ordinary product or component change removed the entitlement), <c>wallet_archived</c> (the wallet was archived), <c>subscription_terminated</c> (the subscription reached a terminal state), <c>feature_removed</c> (the subscription no longer has this Feature), <c>wallet_behavior_disabled</c> (the Feature no longer has <c>wallet_behavior</c> configured), <c>superseded_by_replacement</c> (a later entitlement now funds this wallet instead), or <c>subscription_prepaid</c> (the subscription switched to prepaid, which cannot carry an active wallet). Accompanying <c>erroring</c>: <c>allowance_not_representable</c> (the entitlement's current allowance doesn't fit the wallet's amount encoding) or <c>balance_at_capacity</c> (granting it would push the balance past the maximum supported value).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Reason>))]
-public sealed record Reason : OpenStringEnum<Reason>
+public sealed class Reason : OpenStringEnum<Reason>
 {
     private Reason(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// You may choose how to handle the reactivation charge for that subscription: 1) <c>prorated</c> A prorated charge for the product price will be attempted to complete the period 2) <c>immediate</c> A full-price charge for the product price will be attempted immediately 3) <c>delayed</c> A full-price charge for the product price will be attempted at the next renewal.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ReactivationCharge>))]
-public sealed record ReactivationCharge : OpenStringEnum<ReactivationCharge>
+public sealed class ReactivationCharge : OpenStringEnum<ReactivationCharge>
 {
     private ReactivationCharge(string value) : base(value)
     {

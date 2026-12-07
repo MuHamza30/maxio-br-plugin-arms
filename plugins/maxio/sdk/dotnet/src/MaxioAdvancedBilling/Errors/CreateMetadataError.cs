@@ -9,36 +9,36 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class CreateMetadataError : ApiError
 {
-    private readonly Optional<SingleErrorResponse1> _singleErrorResponse1Value;
+    private readonly Optional<SingleErrorResponseModel> _singleErrorResponseModelValue;
 
-    private CreateMetadataError(Optional<SingleErrorResponse1> singleErrorResponse1Value,
+    private CreateMetadataError(Optional<SingleErrorResponseModel> singleErrorResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _singleErrorResponse1Value = singleErrorResponse1Value;
+        _singleErrorResponseModelValue = singleErrorResponseModelValue;
     }
 
-    private static CreateMetadataError AsSingleErrorResponse1(SingleErrorResponse1 value) =>
-        new(Optional<SingleErrorResponse1>.Some(value), default);
+    private static CreateMetadataError AsSingleErrorResponseModel(SingleErrorResponseModel value) =>
+        new(Optional<SingleErrorResponseModel>.Some(value), default);
 
     private static CreateMetadataError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value) =>
-        _singleErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value) =>
+        _singleErrorResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SingleErrorResponse1, TResult> onSingleErrorResponse1,
+    public TResult Match<TResult>(Func<SingleErrorResponseModel, TResult> onSingleErrorResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSingleErrorResponse1(out var singleErrorResponse1Value) => onSingleErrorResponse1(
-                singleErrorResponse1Value),
+            _ when TryGetSingleErrorResponseModel(out var singleErrorResponseModelValue) => onSingleErrorResponseModel(
+                singleErrorResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(CreateMetadataError)} holds no value.")
         };
 
-    public void Match(Action<SingleErrorResponse1> onSingleErrorResponse1, Action<RawError> otherwise)
+    public void Match(Action<SingleErrorResponseModel> onSingleErrorResponseModel, Action<RawError> otherwise)
     {
-        if (TryGetSingleErrorResponse1(out var singleErrorResponse1Value)) onSingleErrorResponse1(
-            singleErrorResponse1Value);
+        if (TryGetSingleErrorResponseModel(out var singleErrorResponseModelValue)) onSingleErrorResponseModel(
+            singleErrorResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CreateMetadataError)} holds no value.");
     }
@@ -46,7 +46,7 @@ public sealed class CreateMetadataError : ApiError
     private static Task<CreateMetadataError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<SingleErrorResponse1>().As(AsSingleErrorResponse1),
+            422 => response.Json<SingleErrorResponseModel>().As(AsSingleErrorResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

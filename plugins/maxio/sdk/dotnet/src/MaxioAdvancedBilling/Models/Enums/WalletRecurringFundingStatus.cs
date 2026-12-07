@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// <c>active</c>: refilling normally. <c>erroring</c>: the schedule is still due and retrying, but the last attempt couldn't be written (see <c>reason</c>); correcting the underlying entitlement resumes funding on the next run with no action needed on the wallet itself. <c>stopped</c>: funding has ended for good (see <c>reason</c>); units already granted stay on the wallet and remain spendable, but no further automatic grants will be made.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<WalletRecurringFundingStatus>))]
-public sealed record WalletRecurringFundingStatus : OpenStringEnum<WalletRecurringFundingStatus>
+public sealed class WalletRecurringFundingStatus : OpenStringEnum<WalletRecurringFundingStatus>
 {
     private WalletRecurringFundingStatus(string value) : base(value)
     {

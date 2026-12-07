@@ -14,7 +14,7 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
 - **Query params (wire ← C#)**: `auto_invite` ← `AutoInvite`
 - **Returns**: `CustomerResponse`
 - **Error**: `ApiException<EnableBillingPortalForCustomerError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -22,7 +22,7 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
 | `AutoInvite` | `src/MaxioAdvancedBilling/Models/Enums/AutoInvite.cs` |
 | `CustomerResponse` | `src/MaxioAdvancedBilling/Models/CustomerResponse.cs` |
 | `EnableBillingPortalForCustomerError` | `src/MaxioAdvancedBilling/Errors/EnableBillingPortalForCustomerError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadBillingPortalLink
 
@@ -31,15 +31,15 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
   - required: `CustomerId`
 - **Returns**: `PortalManagementLink`
 - **Error**: `ApiException<ReadBillingPortalLinkError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetTooManyManagementLinkRequestsError1([NotNullWhen(true)] out TooManyManagementLinkRequestsError1? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetTooManyManagementLinkRequestsErrorReadBillingPortalLink([NotNullWhen(true)] out TooManyManagementLinkRequestsErrorReadBillingPortalLink? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ReadBillingPortalLinkRequest` | `src/MaxioAdvancedBilling/Requests/BillingPortal/ReadBillingPortalLinkRequest.cs` |
 | `PortalManagementLink` | `src/MaxioAdvancedBilling/Models/PortalManagementLink.cs` |
 | `ReadBillingPortalLinkError` | `src/MaxioAdvancedBilling/Errors/ReadBillingPortalLinkError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
-| `TooManyManagementLinkRequestsError1` | `src/MaxioAdvancedBilling/Models/TooManyManagementLinkRequestsError1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
+| `TooManyManagementLinkRequestsErrorReadBillingPortalLink` | `src/MaxioAdvancedBilling/Models/TooManyManagementLinkRequestsErrorReadBillingPortalLink.cs` |
 
 ### ResendBillingPortalInvitation
 
@@ -48,14 +48,14 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
   - required: `CustomerId`
 - **Returns**: `ResentInvitation`
 - **Error**: `ApiException<ResendBillingPortalInvitationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ResendBillingPortalInvitationRequest` | `src/MaxioAdvancedBilling/Requests/BillingPortal/ResendBillingPortalInvitationRequest.cs` |
 | `ResentInvitation` | `src/MaxioAdvancedBilling/Models/ResentInvitation.cs` |
 | `ResendBillingPortalInvitationError` | `src/MaxioAdvancedBilling/Errors/ResendBillingPortalInvitationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RevokeBillingPortalAccess
 

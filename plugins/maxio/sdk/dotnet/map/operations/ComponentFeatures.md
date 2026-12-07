@@ -13,7 +13,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
   - required: `ComponentId`
 - **Returns**: `FeatureCatalogItemResponse`
 - **Error**: `ApiException<CreateComponentFeatureError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 | `CreateFeatureCatalogItemRequest` | `src/MaxioAdvancedBilling/Models/CreateFeatureCatalogItemRequest.cs` |
 | `FeatureCatalogItemResponse` | `src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs` |
 | `CreateComponentFeatureError` | `src/MaxioAdvancedBilling/Errors/CreateComponentFeatureError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListComponentFeatures
 
@@ -30,14 +30,14 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
   - required: `ComponentId`
 - **Returns**: `FeatureCatalogItemsListResponse`
 - **Error**: `ApiException<ListComponentFeaturesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ListComponentFeaturesRequest` | `src/MaxioAdvancedBilling/Requests/ComponentFeatures/ListComponentFeaturesRequest.cs` |
 | `FeatureCatalogItemsListResponse` | `src/MaxioAdvancedBilling/Models/FeatureCatalogItemsListResponse.cs` |
 | `ListComponentFeaturesError` | `src/MaxioAdvancedBilling/Errors/ListComponentFeaturesError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadComponentFeature
 
@@ -46,14 +46,14 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
   - required: `ComponentId`, `Id`
 - **Returns**: `FeatureCatalogItemResponse`
 - **Error**: `ApiException<ReadComponentFeatureError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ReadComponentFeatureRequest` | `src/MaxioAdvancedBilling/Requests/ComponentFeatures/ReadComponentFeatureRequest.cs` |
 | `FeatureCatalogItemResponse` | `src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs` |
 | `ReadComponentFeatureError` | `src/MaxioAdvancedBilling/Errors/ReadComponentFeatureError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RemoveComponentFeature
 
@@ -63,13 +63,13 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 - **Query params (wire ← C#)**: `destroy_entitlements` ← `DestroyEntitlements`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<RemoveComponentFeatureError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RemoveComponentFeatureRequest` | `src/MaxioAdvancedBilling/Requests/ComponentFeatures/RemoveComponentFeatureRequest.cs` |
 | `RemoveComponentFeatureError` | `src/MaxioAdvancedBilling/Errors/RemoveComponentFeatureError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RestoreComponentFeature
 
@@ -78,14 +78,14 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
   - required: `ComponentId`, `Id`
 - **Returns**: `FeatureCatalogItemResponse`
 - **Error**: `ApiException<RestoreComponentFeatureError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RestoreComponentFeatureRequest` | `src/MaxioAdvancedBilling/Requests/ComponentFeatures/RestoreComponentFeatureRequest.cs` |
 | `FeatureCatalogItemResponse` | `src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs` |
 | `RestoreComponentFeatureError` | `src/MaxioAdvancedBilling/Errors/RestoreComponentFeatureError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateComponentFeature
 
@@ -94,7 +94,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
   - required: `ComponentId`, `Id`
 - **Returns**: `FeatureCatalogItemResponse`
 - **Error**: `ApiException<UpdateComponentFeatureError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -102,5 +102,5 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 | `UpdateFeatureCatalogItemRequest` | `src/MaxioAdvancedBilling/Models/UpdateFeatureCatalogItemRequest.cs` |
 | `FeatureCatalogItemResponse` | `src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs` |
 | `UpdateComponentFeatureError` | `src/MaxioAdvancedBilling/Errors/UpdateComponentFeatureError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

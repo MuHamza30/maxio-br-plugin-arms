@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<InvoiceSortField>))]
-public sealed record InvoiceSortField : OpenStringEnum<InvoiceSortField>
+public sealed class InvoiceSortField : OpenStringEnum<InvoiceSortField>
 {
     private InvoiceSortField(string value) : base(value)
     {

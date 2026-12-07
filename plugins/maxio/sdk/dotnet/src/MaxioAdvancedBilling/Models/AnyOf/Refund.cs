@@ -68,6 +68,51 @@ public record Refund
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(Refund)} holds no value.");
     }
+
+    public virtual bool Equals(Refund? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetRefundInvoice(out var value) => other.TryGetRefundInvoice(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetRefundConsolidatedInvoice(out var value) => other.TryGetRefundConsolidatedInvoice(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetRefundInvoice(out var refundInvoiceValue))
+        {
+            hash.Add(0);
+            hash.AddValue(refundInvoiceValue);
+        }
+        else if (TryGetRefundConsolidatedInvoice(out var refundConsolidatedInvoiceValue))
+        {
+            hash.Add(1);
+            hash.AddValue(refundConsolidatedInvoiceValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class RefundConverter : JsonConverter<Refund>

@@ -11,7 +11,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// - <c>service_right</c>: a free-form value (text, boolean, or number) that isn't a simple access flag or a metered limit.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FeatureKind>))]
-public sealed record FeatureKind : OpenStringEnum<FeatureKind>
+public sealed class FeatureKind : OpenStringEnum<FeatureKind>
 {
     private FeatureKind(string value) : base(value)
     {

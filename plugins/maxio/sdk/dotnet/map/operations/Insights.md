@@ -27,7 +27,7 @@ Accessor: `client.Insights` · Source: `src/MaxioAdvancedBilling/Api/Insights.cs
 - **Query params (wire ← C#)**: `filter` ← `Filter`, `at_time` ← `AtTime`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`
 - **Returns**: `SubscriptionMrrResponse`
 - **Error**: `ApiException<ListMrrPerSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSubscriptionsMrrErrorResponse1([NotNullWhen(true)] out SubscriptionsMrrErrorResponse1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription([NotNullWhen(true)] out SubscriptionsMrrErrorResponseListMrrPerSubscription? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -36,7 +36,7 @@ Accessor: `client.Insights` · Source: `src/MaxioAdvancedBilling/Api/Insights.cs
 | `Direction` | `src/MaxioAdvancedBilling/Models/Enums/Direction.cs` |
 | `SubscriptionMrrResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionMrrResponse.cs` |
 | `ListMrrPerSubscriptionError` | `src/MaxioAdvancedBilling/Errors/ListMrrPerSubscriptionError.cs` |
-| `SubscriptionsMrrErrorResponse1` | `src/MaxioAdvancedBilling/Models/SubscriptionsMrrErrorResponse1.cs` |
+| `SubscriptionsMrrErrorResponseListMrrPerSubscription` | `src/MaxioAdvancedBilling/Models/SubscriptionsMrrErrorResponseListMrrPerSubscription.cs` |
 
 ### ReadMrr
 

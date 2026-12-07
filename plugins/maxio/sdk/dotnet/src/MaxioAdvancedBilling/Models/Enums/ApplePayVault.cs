@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The vault that stores the payment profile with the provided vault_token.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ApplePayVault>))]
-public sealed record ApplePayVault : OpenStringEnum<ApplePayVault>
+public sealed class ApplePayVault : OpenStringEnum<ApplePayVault>
 {
     private ApplePayVault(string value) : base(value)
     {

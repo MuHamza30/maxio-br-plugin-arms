@@ -12,7 +12,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Signature**: `CreateCustomer(CreateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CustomerResponse`
 - **Error**: `ApiException<CreateCustomerError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCustomerErrorResponse1([NotNullWhen(true)] out CustomerErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCustomerErrorResponseModel([NotNullWhen(true)] out CustomerErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -20,7 +20,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 | `CreateCustomerRequest` | `src/MaxioAdvancedBilling/Models/CreateCustomerRequest.cs` |
 | `CustomerResponse` | `src/MaxioAdvancedBilling/Models/CustomerResponse.cs` |
 | `CreateCustomerError` | `src/MaxioAdvancedBilling/Errors/CreateCustomerError.cs` |
-| `CustomerErrorResponse1` | `src/MaxioAdvancedBilling/Models/CustomerErrorResponse1.cs` |
+| `CustomerErrorResponseModel` | `src/MaxioAdvancedBilling/Models/CustomerErrorResponseModel.cs` |
 
 ### DeleteCustomer
 
@@ -96,7 +96,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
   - required: `Id`
 - **Returns**: `CustomerResponse`
 - **Error**: `ApiException<UpdateCustomerError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetCustomerErrorResponse1([NotNullWhen(true)] out CustomerErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetCustomerErrorResponseModel([NotNullWhen(true)] out CustomerErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -104,5 +104,5 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 | `UpdateCustomerRequest` | `src/MaxioAdvancedBilling/Models/UpdateCustomerRequest.cs` |
 | `CustomerResponse` | `src/MaxioAdvancedBilling/Models/CustomerResponse.cs` |
 | `UpdateCustomerError` | `src/MaxioAdvancedBilling/Errors/UpdateCustomerError.cs` |
-| `CustomerErrorResponse1` | `src/MaxioAdvancedBilling/Models/CustomerErrorResponse1.cs` |
+| `CustomerErrorResponseModel` | `src/MaxioAdvancedBilling/Models/CustomerErrorResponseModel.cs` |
 

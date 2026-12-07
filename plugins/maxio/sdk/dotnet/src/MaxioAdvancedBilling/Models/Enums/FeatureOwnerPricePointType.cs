@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Identifies which kind of price point a feature catalog item override applies to: <c>ProductPricePoint</c> for a product price point, <c>PricePoint</c> for a component price point. Only relevant when <c>price_point_id</c> is set.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FeatureOwnerPricePointType>))]
-public sealed record FeatureOwnerPricePointType : OpenStringEnum<FeatureOwnerPricePointType>
+public sealed class FeatureOwnerPricePointType : OpenStringEnum<FeatureOwnerPricePointType>
 {
     private FeatureOwnerPricePointType(string value) : base(value)
     {

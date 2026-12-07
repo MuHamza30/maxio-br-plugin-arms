@@ -9,36 +9,39 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class PreviewAllocationsError : ApiError
 {
-    private readonly Optional<ComponentAllocationError1> _componentAllocationError1Value;
+    private readonly Optional<ComponentAllocationErrorPreviewAllocations> _componentAllocationErrorPreviewAllocationsValue;
 
-    private PreviewAllocationsError(Optional<ComponentAllocationError1> componentAllocationError1Value,
+    private PreviewAllocationsError(Optional<ComponentAllocationErrorPreviewAllocations> componentAllocationErrorPreviewAllocationsValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _componentAllocationError1Value = componentAllocationError1Value;
+        _componentAllocationErrorPreviewAllocationsValue = componentAllocationErrorPreviewAllocationsValue;
     }
 
-    private static PreviewAllocationsError AsComponentAllocationError1(ComponentAllocationError1 value) =>
-        new(Optional<ComponentAllocationError1>.Some(value), default);
+    private static PreviewAllocationsError AsComponentAllocationErrorPreviewAllocations(ComponentAllocationErrorPreviewAllocations value) =>
+        new(Optional<ComponentAllocationErrorPreviewAllocations>.Some(value), default);
 
     private static PreviewAllocationsError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetComponentAllocationError1([NotNullWhen(true)] out ComponentAllocationError1? value) =>
-        _componentAllocationError1Value.TryGetValue(out value);
+    public bool TryGetComponentAllocationErrorPreviewAllocations([NotNullWhen(true)] out ComponentAllocationErrorPreviewAllocations? value) =>
+        _componentAllocationErrorPreviewAllocationsValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ComponentAllocationError1, TResult> onComponentAllocationError1,
+    public TResult Match<TResult>(Func<ComponentAllocationErrorPreviewAllocations, TResult> onComponentAllocationErrorPreviewAllocations,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetComponentAllocationError1(
-                out var componentAllocationError1Value) => onComponentAllocationError1(componentAllocationError1Value),
+            _ when TryGetComponentAllocationErrorPreviewAllocations(
+                out var componentAllocationErrorPreviewAllocationsValue) => onComponentAllocationErrorPreviewAllocations(
+                componentAllocationErrorPreviewAllocationsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(PreviewAllocationsError)} holds no value.")
         };
 
-    public void Match(Action<ComponentAllocationError1> onComponentAllocationError1, Action<RawError> otherwise)
+    public void Match(Action<ComponentAllocationErrorPreviewAllocations> onComponentAllocationErrorPreviewAllocations,
+        Action<RawError> otherwise)
     {
-        if (TryGetComponentAllocationError1(out var componentAllocationError1Value)) onComponentAllocationError1(
-            componentAllocationError1Value);
+        if (TryGetComponentAllocationErrorPreviewAllocations(
+            out var componentAllocationErrorPreviewAllocationsValue)) onComponentAllocationErrorPreviewAllocations(
+            componentAllocationErrorPreviewAllocationsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(PreviewAllocationsError)} holds no value.");
     }
@@ -46,7 +49,8 @@ public sealed class PreviewAllocationsError : ApiError
     private static Task<PreviewAllocationsError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ComponentAllocationError1>().As(AsComponentAllocationError1),
+            422 => response.Json<ComponentAllocationErrorPreviewAllocations>().As(
+                AsComponentAllocationErrorPreviewAllocations),
             _ => response.RawBody().As(AsFallback)
         };
 

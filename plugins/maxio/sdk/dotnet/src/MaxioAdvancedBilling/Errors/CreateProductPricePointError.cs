@@ -9,40 +9,41 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class CreateProductPricePointError : ApiError
 {
-    private readonly Optional<ProductPricePointErrorResponse1> _productPricePointErrorResponse1Value;
+    private readonly Optional<ProductPricePointErrorResponseCreateProductPricePoint> _productPricePointErrorResponseCreateProductPricePointValue;
 
-    private CreateProductPricePointError(Optional<ProductPricePointErrorResponse1> productPricePointErrorResponse1Value,
+    private CreateProductPricePointError(Optional<ProductPricePointErrorResponseCreateProductPricePoint> productPricePointErrorResponseCreateProductPricePointValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _productPricePointErrorResponse1Value = productPricePointErrorResponse1Value;
+        _productPricePointErrorResponseCreateProductPricePointValue =
+            productPricePointErrorResponseCreateProductPricePointValue;
     }
 
-    private static CreateProductPricePointError AsProductPricePointErrorResponse1(ProductPricePointErrorResponse1 value) =>
-        new(Optional<ProductPricePointErrorResponse1>.Some(value), default);
+    private static CreateProductPricePointError AsProductPricePointErrorResponseCreateProductPricePoint(ProductPricePointErrorResponseCreateProductPricePoint value) =>
+        new(Optional<ProductPricePointErrorResponseCreateProductPricePoint>.Some(value), default);
 
     private static CreateProductPricePointError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetProductPricePointErrorResponse1([NotNullWhen(true)] out ProductPricePointErrorResponse1? value) =>
-        _productPricePointErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetProductPricePointErrorResponseCreateProductPricePoint([NotNullWhen(true)] out ProductPricePointErrorResponseCreateProductPricePoint? value) =>
+        _productPricePointErrorResponseCreateProductPricePointValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ProductPricePointErrorResponse1, TResult> onProductPricePointErrorResponse1,
+    public TResult Match<TResult>(Func<ProductPricePointErrorResponseCreateProductPricePoint, TResult> onProductPricePointErrorResponseCreateProductPricePoint,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetProductPricePointErrorResponse1(
-                out var productPricePointErrorResponse1Value) => onProductPricePointErrorResponse1(
-                productPricePointErrorResponse1Value),
+            _ when TryGetProductPricePointErrorResponseCreateProductPricePoint(
+                out var productPricePointErrorResponseCreateProductPricePointValue) => onProductPricePointErrorResponseCreateProductPricePoint(
+                productPricePointErrorResponseCreateProductPricePointValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(CreateProductPricePointError)} holds no value.")
         };
 
-    public void Match(Action<ProductPricePointErrorResponse1> onProductPricePointErrorResponse1,
+    public void Match(Action<ProductPricePointErrorResponseCreateProductPricePoint> onProductPricePointErrorResponseCreateProductPricePoint,
         Action<RawError> otherwise)
     {
-        if (TryGetProductPricePointErrorResponse1(
-            out var productPricePointErrorResponse1Value)) onProductPricePointErrorResponse1(
-            productPricePointErrorResponse1Value);
+        if (TryGetProductPricePointErrorResponseCreateProductPricePoint(
+            out var productPricePointErrorResponseCreateProductPricePointValue)) onProductPricePointErrorResponseCreateProductPricePoint(
+            productPricePointErrorResponseCreateProductPricePointValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CreateProductPricePointError)} holds no value.");
     }
@@ -50,7 +51,8 @@ public sealed class CreateProductPricePointError : ApiError
     private static Task<CreateProductPricePointError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ProductPricePointErrorResponse1>().As(AsProductPricePointErrorResponse1),
+            422 => response.Json<ProductPricePointErrorResponseCreateProductPricePoint>().As(
+                AsProductPricePointErrorResponseCreateProductPricePoint),
             _ => response.RawBody().As(AsFallback)
         };
 

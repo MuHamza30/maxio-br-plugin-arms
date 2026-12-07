@@ -37,7 +37,7 @@ public sealed class ComponentPricePoints
     /// Archive Component Price Point
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ArchiveComponentPricePointError"/> when the server returns an error response.</exception>
@@ -67,7 +67,7 @@ public sealed class ComponentPricePoints
     /// Bulk Create Component Price Points
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BulkCreateComponentPricePointsError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class ComponentPricePoints
     /// Clone Component Price Point
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointCurrencyOverageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CloneComponentPricePointError"/> when the server returns an error response.</exception>
@@ -131,7 +131,7 @@ public sealed class ComponentPricePoints
     /// Create Component Price Point
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateComponentPricePointError"/> when the server returns an error response.</exception>
@@ -158,7 +158,7 @@ public sealed class ComponentPricePoints
     /// Create Currency Prices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentCurrencyPricesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateCurrencyPricesError"/> when the server returns an error response.</exception>
@@ -191,7 +191,7 @@ public sealed class ComponentPricePoints
     /// List All Components Price Points
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ListComponentsPricePointsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListAllComponentPricePointsError"/> when the server returns an error response.</exception>
@@ -224,7 +224,7 @@ public sealed class ComponentPricePoints
     /// List Component Price Points
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -262,7 +262,7 @@ public sealed class ComponentPricePoints
     /// Promote Price Point to Default
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -298,7 +298,7 @@ public sealed class ComponentPricePoints
     /// Read Component Price Point
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointCurrencyOverageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -328,7 +328,7 @@ public sealed class ComponentPricePoints
     /// Unarchive Component Price Point
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -358,7 +358,7 @@ public sealed class ComponentPricePoints
     /// Update Component Price Point
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentPricePointResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateComponentPricePointError"/> when the server returns an error response.</exception>
@@ -397,7 +397,7 @@ public sealed class ComponentPricePoints
     /// Update Currency Prices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ComponentCurrencyPricesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateCurrencyPricesError"/> when the server returns an error response.</exception>

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -8,13 +10,21 @@ namespace MaxioAdvancedBilling.Models;
 public record WalletProduct
 {
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The name of the unit the Wallet Product's usage is measured in, for example <c>tokens</c>.
     /// </summary>
     [JsonPropertyName("unit_name")]
-    public required string UnitName { get; init; }
+    public required string UnitName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("handle")]
@@ -59,4 +69,44 @@ public record WalletProduct
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WalletProduct? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && UnitName.ValueEquals(other.UnitName)
+            && Handle.ValueEquals(other.Handle)
+            && Description.ValueEquals(other.Description)
+            && Taxable.ValueEquals(other.Taxable)
+            && TaxCode.ValueEquals(other.TaxCode)
+            && AccountingCode.ValueEquals(other.AccountingCode)
+            && ItemCategory.ValueEquals(other.ItemCategory)
+            && PricePoint.ValueEquals(other.PricePoint)
+            && PricePoints.ValueEquals(other.PricePoints)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(UnitName);
+        hash.AddValue(Handle);
+        hash.AddValue(Description);
+        hash.AddValue(Taxable);
+        hash.AddValue(TaxCode);
+        hash.AddValue(AccountingCode);
+        hash.AddValue(ItemCategory);
+        hash.AddValue(PricePoint);
+        hash.AddValue(PricePoints);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// One of the following: Business Software, Consumer Software, Digital Services, Physical Goods, Other
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ItemCategory>))]
-public sealed record ItemCategory : OpenStringEnum<ItemCategory>
+public sealed class ItemCategory : OpenStringEnum<ItemCategory>
 {
     private ItemCategory(string value) : base(value)
     {

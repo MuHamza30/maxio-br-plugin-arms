@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 using MaxioAdvancedBilling.Models.Enums;
@@ -35,19 +36,19 @@ public record Segment
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_1_value")]
-    public SegmentProperty1Value1? SegmentProperty1Value { get; init; }
+    public SegmentProperty1ValueSegment? SegmentProperty1Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_2_value")]
-    public SegmentProperty2Value1? SegmentProperty2Value { get; init; }
+    public SegmentProperty2ValueSegment? SegmentProperty2Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_3_value")]
-    public SegmentProperty3Value1? SegmentProperty3Value { get; init; }
+    public SegmentProperty3ValueSegment? SegmentProperty3Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_4_value")]
-    public SegmentProperty4Value1? SegmentProperty4Value { get; init; }
+    public SegmentProperty4ValueSegment? SegmentProperty4Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created_at")]
@@ -64,4 +65,48 @@ public record Segment
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Segment? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && ComponentId.ValueEquals(other.ComponentId)
+            && PricePointId.ValueEquals(other.PricePointId)
+            && EventBasedBillingMetricId.ValueEquals(other.EventBasedBillingMetricId)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && SegmentProperty1Value.ValueEquals(other.SegmentProperty1Value)
+            && SegmentProperty2Value.ValueEquals(other.SegmentProperty2Value)
+            && SegmentProperty3Value.ValueEquals(other.SegmentProperty3Value)
+            && SegmentProperty4Value.ValueEquals(other.SegmentProperty4Value)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Prices.ValueEquals(other.Prices)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(ComponentId);
+        hash.AddValue(PricePointId);
+        hash.AddValue(EventBasedBillingMetricId);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(SegmentProperty1Value);
+        hash.AddValue(SegmentProperty2Value);
+        hash.AddValue(SegmentProperty3Value);
+        hash.AddValue(SegmentProperty4Value);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Prices);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

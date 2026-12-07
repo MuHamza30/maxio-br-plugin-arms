@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<EventKey>))]
-public sealed record EventKey : OpenStringEnum<EventKey>
+public sealed class EventKey : OpenStringEnum<EventKey>
 {
     private EventKey(string value) : base(value)
     {

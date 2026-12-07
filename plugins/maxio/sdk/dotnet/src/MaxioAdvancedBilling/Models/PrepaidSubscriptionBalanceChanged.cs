@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -6,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record PrepaidSubscriptionBalanceChanged
 {
     [JsonPropertyName("reason")]
-    public required string Reason { get; init; }
+    public required string Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("current_account_balance_in_cents")]
     public required long CurrentAccountBalanceInCents { get; init; }

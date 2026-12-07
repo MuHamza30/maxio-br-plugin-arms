@@ -14,7 +14,11 @@ public record ChangeInvoiceCollectionMethodEvent
     public required DateTimeOffset Timestamp { get; init; }
 
     [JsonPropertyName("invoice")]
-    public required Invoice Invoice { get; init; }
+    public required Invoice Invoice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_type")]
     public InvoiceEventType EventType { get; init; } = InvoiceEventType.ChangeInvoiceCollectionMethod;
@@ -23,7 +27,11 @@ public record ChangeInvoiceCollectionMethodEvent
     /// Example schema for an <c>change_invoice_collection_method</c> event
     /// </summary>
     [JsonPropertyName("event_data")]
-    public required ChangeInvoiceCollectionMethodEventData EventData { get; init; }
+    public required ChangeInvoiceCollectionMethodEventData EventData
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

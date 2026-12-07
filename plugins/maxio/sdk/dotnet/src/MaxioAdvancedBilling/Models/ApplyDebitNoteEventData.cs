@@ -13,25 +13,41 @@ public record ApplyDebitNoteEventData
     /// A unique, identifying string that appears on the debit note and in places it is referenced.
     /// </summary>
     [JsonPropertyName("debit_note_number")]
-    public required string DebitNoteNumber { get; init; }
+    public required string DebitNoteNumber
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Unique identifier for the debit note. It is generated automatically by Chargify and has the prefix "db_" followed by alphanumeric characters.
     /// </summary>
     [JsonPropertyName("debit_note_uid")]
-    public required string DebitNoteUid { get; init; }
+    public required string DebitNoteUid
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The full, original amount of the debit note.
     /// </summary>
     [JsonPropertyName("original_amount")]
-    public required string OriginalAmount { get; init; }
+    public required string OriginalAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The amount of the debit note applied to invoice.
     /// </summary>
     [JsonPropertyName("applied_amount")]
-    public required string AppliedAmount { get; init; }
+    public required string AppliedAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The debit note memo.

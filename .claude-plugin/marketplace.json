@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "maxio-br-plugin-arms",
-  "description": "Control for the codegen-v2 PR #811 pilot: the Maxio plugin codegen-v2 main generates at eed5f7cc (the PR's base), C# only, SDK bundled, no rules/.",
+  "description": "Open-model pilot (plugin-experiments design br-open-pilot-v1): the Maxio plugin codegen-v2 main generates at d57373b0 (2026-12-04) from research/docs/maxio/src with its rules/, C# only, SDK bundled, business-rules/ included, unedited.",
   "owner": {
     "name": "APIMatic"
   },
   "plugins": [
     {
       "name": "maxio",
-      "description": "The generated Maxio context plugin at codegen-v2 eecee918: the C# skills, the Claude Code planner agent and the bundled C# SDK.",
+      "description": "The generated Maxio context plugin at codegen-v2 d57373b0: the C# skills, the Claude Code planner agent, the bundled C# SDK and business-rules/ (1,106 rules from apimatic-business-rules at 5cb3779).",
       "source": "./plugins/maxio",
       "category": "development"
     }

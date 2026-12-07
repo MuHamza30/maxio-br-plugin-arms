@@ -14,7 +14,11 @@ public record ChangeInvoiceStatusEvent
     public required DateTimeOffset Timestamp { get; init; }
 
     [JsonPropertyName("invoice")]
-    public required Invoice Invoice { get; init; }
+    public required Invoice Invoice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_type")]
     public InvoiceEventType EventType { get; init; } = InvoiceEventType.ChangeInvoiceStatus;
@@ -23,7 +27,11 @@ public record ChangeInvoiceStatusEvent
     /// Example schema for an <c>change_invoice_status</c> event
     /// </summary>
     [JsonPropertyName("event_data")]
-    public required ChangeInvoiceStatusEventData EventData { get; init; }
+    public required ChangeInvoiceStatusEventData EventData
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

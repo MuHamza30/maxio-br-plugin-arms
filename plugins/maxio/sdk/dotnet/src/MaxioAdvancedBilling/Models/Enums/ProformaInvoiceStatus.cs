@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ProformaInvoiceStatus>))]
-public sealed record ProformaInvoiceStatus : OpenStringEnum<ProformaInvoiceStatus>
+public sealed class ProformaInvoiceStatus : OpenStringEnum<ProformaInvoiceStatus>
 {
     private ProformaInvoiceStatus(string value) : base(value)
     {

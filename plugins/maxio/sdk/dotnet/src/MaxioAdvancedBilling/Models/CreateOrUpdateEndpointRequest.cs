@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -12,7 +13,11 @@ public record CreateOrUpdateEndpointRequest
     /// Used to Create or Update Endpoint.
     /// </summary>
     [JsonPropertyName("endpoint")]
-    public required CreateOrUpdateEndpoint Endpoint { get; init; }
+    public required CreateOrUpdateEndpoint Endpoint
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<RestrictionType>))]
-public sealed record RestrictionType : OpenStringEnum<RestrictionType>
+public sealed class RestrictionType : OpenStringEnum<RestrictionType>
 {
     private RestrictionType(string value) : base(value)
     {

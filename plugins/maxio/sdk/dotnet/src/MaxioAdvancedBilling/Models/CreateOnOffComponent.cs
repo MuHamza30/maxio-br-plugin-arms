@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -6,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record CreateOnOffComponent
 {
     [JsonPropertyName("on_off_component")]
-    public required OnOffComponent OnOffComponent { get; init; }
+    public required OnOffComponent OnOffComponent
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

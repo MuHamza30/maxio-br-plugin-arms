@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 using MaxioAdvancedBilling.Models.Enums;
@@ -180,7 +181,11 @@ public record CreateSubscription
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metafields")]
-    public IReadOnlyDictionary<string, string>? Metafields { get; init; }
+    public IReadOnlyDictionary<string, string>? Metafields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The reference value (provided by your app) of an existing customer within Chargify. Required, unless a <c>customer_id</c> or a set of <c>customer_attributes</c> is given.
@@ -347,4 +352,126 @@ public record CreateSubscription
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CreateSubscription? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ProductHandle.ValueEquals(other.ProductHandle)
+            && ProductId.ValueEquals(other.ProductId)
+            && ProductPricePointHandle.ValueEquals(other.ProductPricePointHandle)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && CustomPrice.ValueEquals(other.CustomPrice)
+            && CouponCode.ValueEquals(other.CouponCode)
+            && CouponCodes.ValueEquals(other.CouponCodes)
+            && PaymentCollectionMethod.ValueEquals(other.PaymentCollectionMethod)
+            && ReceivesInvoiceEmails.ValueEquals(other.ReceivesInvoiceEmails)
+            && NetTerms.ValueEquals(other.NetTerms)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && BrandingThemeId.ValueEquals(other.BrandingThemeId)
+            && NextBillingAt.ValueEquals(other.NextBillingAt)
+            && InitialBillingAt.ValueEquals(other.InitialBillingAt)
+            && DeferSignup.ValueEquals(other.DeferSignup)
+            && StoredCredentialTransactionId.ValueEquals(other.StoredCredentialTransactionId)
+            && SalesRepId.ValueEquals(other.SalesRepId)
+            && PaymentProfileId.ValueEquals(other.PaymentProfileId)
+            && Reference.ValueEquals(other.Reference)
+            && CustomerAttributes.ValueEquals(other.CustomerAttributes)
+            && PaymentProfileAttributes.ValueEquals(other.PaymentProfileAttributes)
+            && CreditCardAttributes.ValueEquals(other.CreditCardAttributes)
+            && BankAccountAttributes.ValueEquals(other.BankAccountAttributes)
+            && Components.ValueEquals(other.Components)
+            && CalendarBilling.ValueEquals(other.CalendarBilling)
+            && Metafields.ValueEquals(other.Metafields)
+            && CustomerReference.ValueEquals(other.CustomerReference)
+            && Group.ValueEquals(other.Group)
+            && Ref.ValueEquals(other.Ref)
+            && CancellationMessage.ValueEquals(other.CancellationMessage)
+            && CancellationMethod.ValueEquals(other.CancellationMethod)
+            && Currency.ValueEquals(other.Currency)
+            && ExpiresAt.ValueEquals(other.ExpiresAt)
+            && ExpirationTracksNextBillingChange.ValueEquals(other.ExpirationTracksNextBillingChange)
+            && AgreementTerms.ValueEquals(other.AgreementTerms)
+            && AuthorizerFirstName.ValueEquals(other.AuthorizerFirstName)
+            && AuthorizerLastName.ValueEquals(other.AuthorizerLastName)
+            && CalendarBillingFirstCharge.ValueEquals(other.CalendarBillingFirstCharge)
+            && ReasonCode.ValueEquals(other.ReasonCode)
+            && ProductChangeDelayed.ValueEquals(other.ProductChangeDelayed)
+            && OfferId.ValueEquals(other.OfferId)
+            && PrepaidConfiguration.ValueEquals(other.PrepaidConfiguration)
+            && PreviousBillingAt.ValueEquals(other.PreviousBillingAt)
+            && ImportMrr.ValueEquals(other.ImportMrr)
+            && CanceledAt.ValueEquals(other.CanceledAt)
+            && ActivatedAt.ValueEquals(other.ActivatedAt)
+            && AgreementAcceptance.ValueEquals(other.AgreementAcceptance)
+            && AchAgreement.ValueEquals(other.AchAgreement)
+            && DunningCommunicationDelayEnabled.ValueEquals(other.DunningCommunicationDelayEnabled)
+            && DunningCommunicationDelayTimeZone.ValueEquals(other.DunningCommunicationDelayTimeZone)
+            && SkipBillingManifestTaxes.ValueEquals(other.SkipBillingManifestTaxes)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ProductHandle);
+        hash.AddValue(ProductId);
+        hash.AddValue(ProductPricePointHandle);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(CustomPrice);
+        hash.AddValue(CouponCode);
+        hash.AddValue(CouponCodes);
+        hash.AddValue(PaymentCollectionMethod);
+        hash.AddValue(ReceivesInvoiceEmails);
+        hash.AddValue(NetTerms);
+        hash.AddValue(CustomerId);
+        hash.AddValue(BrandingThemeId);
+        hash.AddValue(NextBillingAt);
+        hash.AddValue(InitialBillingAt);
+        hash.AddValue(DeferSignup);
+        hash.AddValue(StoredCredentialTransactionId);
+        hash.AddValue(SalesRepId);
+        hash.AddValue(PaymentProfileId);
+        hash.AddValue(Reference);
+        hash.AddValue(CustomerAttributes);
+        hash.AddValue(PaymentProfileAttributes);
+        hash.AddValue(CreditCardAttributes);
+        hash.AddValue(BankAccountAttributes);
+        hash.AddValue(Components);
+        hash.AddValue(CalendarBilling);
+        hash.AddValue(Metafields);
+        hash.AddValue(CustomerReference);
+        hash.AddValue(Group);
+        hash.AddValue(Ref);
+        hash.AddValue(CancellationMessage);
+        hash.AddValue(CancellationMethod);
+        hash.AddValue(Currency);
+        hash.AddValue(ExpiresAt);
+        hash.AddValue(ExpirationTracksNextBillingChange);
+        hash.AddValue(AgreementTerms);
+        hash.AddValue(AuthorizerFirstName);
+        hash.AddValue(AuthorizerLastName);
+        hash.AddValue(CalendarBillingFirstCharge);
+        hash.AddValue(ReasonCode);
+        hash.AddValue(ProductChangeDelayed);
+        hash.AddValue(OfferId);
+        hash.AddValue(PrepaidConfiguration);
+        hash.AddValue(PreviousBillingAt);
+        hash.AddValue(ImportMrr);
+        hash.AddValue(CanceledAt);
+        hash.AddValue(ActivatedAt);
+        hash.AddValue(AgreementAcceptance);
+        hash.AddValue(AchAgreement);
+        hash.AddValue(DunningCommunicationDelayEnabled);
+        hash.AddValue(DunningCommunicationDelayTimeZone);
+        hash.AddValue(SkipBillingManifestTaxes);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

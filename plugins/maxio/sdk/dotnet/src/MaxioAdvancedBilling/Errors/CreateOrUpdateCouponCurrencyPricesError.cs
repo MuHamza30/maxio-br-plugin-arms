@@ -9,38 +9,39 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class CreateOrUpdateCouponCurrencyPricesError : ApiError
 {
-    private readonly Optional<ErrorStringMapResponse1> _errorStringMapResponse1Value;
+    private readonly Optional<ErrorStringMapResponseModel> _errorStringMapResponseModelValue;
 
-    private CreateOrUpdateCouponCurrencyPricesError(Optional<ErrorStringMapResponse1> errorStringMapResponse1Value,
+    private CreateOrUpdateCouponCurrencyPricesError(Optional<ErrorStringMapResponseModel> errorStringMapResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorStringMapResponse1Value = errorStringMapResponse1Value;
+        _errorStringMapResponseModelValue = errorStringMapResponseModelValue;
     }
 
-    private static CreateOrUpdateCouponCurrencyPricesError AsErrorStringMapResponse1(ErrorStringMapResponse1 value) =>
-        new(Optional<ErrorStringMapResponse1>.Some(value), default);
+    private static CreateOrUpdateCouponCurrencyPricesError AsErrorStringMapResponseModel(ErrorStringMapResponseModel value) =>
+        new(Optional<ErrorStringMapResponseModel>.Some(value), default);
 
     private static CreateOrUpdateCouponCurrencyPricesError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorStringMapResponse1([NotNullWhen(true)] out ErrorStringMapResponse1? value) =>
-        _errorStringMapResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value) =>
+        _errorStringMapResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorStringMapResponse1, TResult> onErrorStringMapResponse1,
+    public TResult Match<TResult>(Func<ErrorStringMapResponseModel, TResult> onErrorStringMapResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value) => onErrorStringMapResponse1(
-                errorStringMapResponse1Value),
+            _ when TryGetErrorStringMapResponseModel(
+                out var errorStringMapResponseModelValue) => onErrorStringMapResponseModel(
+                errorStringMapResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException(
                 $"{nameof(CreateOrUpdateCouponCurrencyPricesError)} holds no value.")
         };
 
-    public void Match(Action<ErrorStringMapResponse1> onErrorStringMapResponse1, Action<RawError> otherwise)
+    public void Match(Action<ErrorStringMapResponseModel> onErrorStringMapResponseModel, Action<RawError> otherwise)
     {
-        if (TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value)) onErrorStringMapResponse1(
-            errorStringMapResponse1Value);
+        if (TryGetErrorStringMapResponseModel(out var errorStringMapResponseModelValue)) onErrorStringMapResponseModel(
+            errorStringMapResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CreateOrUpdateCouponCurrencyPricesError)} holds no value.");
     }
@@ -48,7 +49,7 @@ public sealed class CreateOrUpdateCouponCurrencyPricesError : ApiError
     private static Task<CreateOrUpdateCouponCurrencyPricesError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ErrorStringMapResponse1>().As(AsErrorStringMapResponse1),
+            422 => response.Json<ErrorStringMapResponseModel>().As(AsErrorStringMapResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

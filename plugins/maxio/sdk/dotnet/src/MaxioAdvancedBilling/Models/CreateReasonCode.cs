@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,13 +10,21 @@ public record CreateReasonCode
     /// The unique identifier for the ReasonCode
     /// </summary>
     [JsonPropertyName("code")]
-    public required string Code { get; init; }
+    public required string Code
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The friendly summary of what the code signifies
     /// </summary>
     [JsonPropertyName("description")]
-    public required string Description { get; init; }
+    public required string Description
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The order that code appears in lists

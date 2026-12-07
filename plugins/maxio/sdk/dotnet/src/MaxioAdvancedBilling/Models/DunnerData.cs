@@ -7,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record DunnerData
 {
     [JsonPropertyName("state")]
-    public required string State { get; init; }
+    public required string State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("subscription_id")]
     public required int SubscriptionId { get; init; }

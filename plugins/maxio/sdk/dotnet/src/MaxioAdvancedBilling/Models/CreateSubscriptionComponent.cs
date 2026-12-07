@@ -8,7 +8,7 @@ public record CreateSubscriptionComponent
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("component_id")]
-    public ComponentId1? ComponentId { get; init; }
+    public ComponentIdCreateSubscriptionComponent? ComponentId { get; init; }
 
     /// <summary>
     /// Used for on/off components only.
@@ -22,14 +22,14 @@ public record CreateSubscriptionComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_balance")]
-    public UnitBalance2? UnitBalance { get; init; }
+    public UnitBalanceCreateSubscriptionComponent? UnitBalance { get; init; }
 
     /// <summary>
     /// Used for quantity based components.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("allocated_quantity")]
-    public AllocatedQuantity3? AllocatedQuantity { get; init; }
+    public AllocatedQuantityCreateSubscriptionComponent? AllocatedQuantity { get; init; }
 
     /// <summary>
     /// Deprecated. Use <c>allocated_quantity</c> instead.
@@ -40,7 +40,7 @@ public record CreateSubscriptionComponent
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price_point_id")]
-    public PricePointId2? PricePointId { get; init; }
+    public PricePointIdCreateSubscriptionComponent? PricePointId { get; init; }
 
     /// <summary>
     /// Create or update custom pricing unique to the subscription. Used in place of <c>price_point_id</c>.

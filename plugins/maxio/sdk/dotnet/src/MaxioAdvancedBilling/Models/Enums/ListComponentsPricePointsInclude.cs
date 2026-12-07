@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ListComponentsPricePointsInclude>))]
-public sealed record ListComponentsPricePointsInclude : OpenStringEnum<ListComponentsPricePointsInclude>
+public sealed class ListComponentsPricePointsInclude : OpenStringEnum<ListComponentsPricePointsInclude>
 {
     private ListComponentsPricePointsInclude(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Allows to filter by <c>created_at</c> or <c>updated_at</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<BasicDateField>))]
-public sealed record BasicDateField : OpenStringEnum<BasicDateField>
+public sealed class BasicDateField : OpenStringEnum<BasicDateField>
 {
     private BasicDateField(string value) : base(value)
     {

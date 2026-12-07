@@ -33,7 +33,7 @@ public sealed class SubscriptionProducts
     /// Migrate Subscription Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MigrateSubscriptionProductError"/> when the server returns an error response.</exception>
@@ -90,7 +90,7 @@ public sealed class SubscriptionProducts
     /// Preview Subscription Product Migration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionMigrationPreviewResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreviewSubscriptionProductMigrationError"/> when the server returns an error response.</exception>

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -6,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record DeductServiceCreditRequest
 {
     [JsonPropertyName("deduction")]
-    public required DeductServiceCredit Deduction { get; init; }
+    public required DeductServiceCredit Deduction
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

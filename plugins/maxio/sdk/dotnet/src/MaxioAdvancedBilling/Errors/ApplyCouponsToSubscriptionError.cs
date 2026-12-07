@@ -9,38 +9,41 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class ApplyCouponsToSubscriptionError : ApiError
 {
-    private readonly Optional<SubscriptionAddCouponError1> _subscriptionAddCouponError1Value;
+    private readonly Optional<SubscriptionAddCouponErrorApplyCouponsToSubscription> _subscriptionAddCouponErrorApplyCouponsToSubscriptionValue;
 
-    private ApplyCouponsToSubscriptionError(Optional<SubscriptionAddCouponError1> subscriptionAddCouponError1Value,
+    private ApplyCouponsToSubscriptionError(Optional<SubscriptionAddCouponErrorApplyCouponsToSubscription> subscriptionAddCouponErrorApplyCouponsToSubscriptionValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _subscriptionAddCouponError1Value = subscriptionAddCouponError1Value;
+        _subscriptionAddCouponErrorApplyCouponsToSubscriptionValue =
+            subscriptionAddCouponErrorApplyCouponsToSubscriptionValue;
     }
 
-    private static ApplyCouponsToSubscriptionError AsSubscriptionAddCouponError1(SubscriptionAddCouponError1 value) =>
-        new(Optional<SubscriptionAddCouponError1>.Some(value), default);
+    private static ApplyCouponsToSubscriptionError AsSubscriptionAddCouponErrorApplyCouponsToSubscription(SubscriptionAddCouponErrorApplyCouponsToSubscription value) =>
+        new(Optional<SubscriptionAddCouponErrorApplyCouponsToSubscription>.Some(value), default);
 
     private static ApplyCouponsToSubscriptionError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSubscriptionAddCouponError1([NotNullWhen(true)] out SubscriptionAddCouponError1? value) =>
-        _subscriptionAddCouponError1Value.TryGetValue(out value);
+    public bool TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription([NotNullWhen(true)] out SubscriptionAddCouponErrorApplyCouponsToSubscription? value) =>
+        _subscriptionAddCouponErrorApplyCouponsToSubscriptionValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SubscriptionAddCouponError1, TResult> onSubscriptionAddCouponError1,
+    public TResult Match<TResult>(Func<SubscriptionAddCouponErrorApplyCouponsToSubscription, TResult> onSubscriptionAddCouponErrorApplyCouponsToSubscription,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSubscriptionAddCouponError1(
-                out var subscriptionAddCouponError1Value) => onSubscriptionAddCouponError1(
-                subscriptionAddCouponError1Value),
+            _ when TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription(
+                out var subscriptionAddCouponErrorApplyCouponsToSubscriptionValue) => onSubscriptionAddCouponErrorApplyCouponsToSubscription(
+                subscriptionAddCouponErrorApplyCouponsToSubscriptionValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ApplyCouponsToSubscriptionError)} holds no value.")
         };
 
-    public void Match(Action<SubscriptionAddCouponError1> onSubscriptionAddCouponError1, Action<RawError> otherwise)
+    public void Match(Action<SubscriptionAddCouponErrorApplyCouponsToSubscription> onSubscriptionAddCouponErrorApplyCouponsToSubscription,
+        Action<RawError> otherwise)
     {
-        if (TryGetSubscriptionAddCouponError1(out var subscriptionAddCouponError1Value)) onSubscriptionAddCouponError1(
-            subscriptionAddCouponError1Value);
+        if (TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription(
+            out var subscriptionAddCouponErrorApplyCouponsToSubscriptionValue)) onSubscriptionAddCouponErrorApplyCouponsToSubscription(
+            subscriptionAddCouponErrorApplyCouponsToSubscriptionValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ApplyCouponsToSubscriptionError)} holds no value.");
     }
@@ -48,7 +51,8 @@ public sealed class ApplyCouponsToSubscriptionError : ApiError
     private static Task<ApplyCouponsToSubscriptionError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<SubscriptionAddCouponError1>().As(AsSubscriptionAddCouponError1),
+            422 => response.Json<SubscriptionAddCouponErrorApplyCouponsToSubscription>().As(
+                AsSubscriptionAddCouponErrorApplyCouponsToSubscription),
             _ => response.RawBody().As(AsFallback)
         };
 

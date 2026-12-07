@@ -9,36 +9,37 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class UpdateSubscriptionNoteError : ApiError
 {
-    private readonly Optional<ErrorListResponse1> _errorListResponse1Value;
+    private readonly Optional<ErrorListResponseModel> _errorListResponseModelValue;
 
-    private UpdateSubscriptionNoteError(Optional<ErrorListResponse1> errorListResponse1Value,
+    private UpdateSubscriptionNoteError(Optional<ErrorListResponseModel> errorListResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorListResponse1Value = errorListResponse1Value;
+        _errorListResponseModelValue = errorListResponseModelValue;
     }
 
-    private static UpdateSubscriptionNoteError AsErrorListResponse1(ErrorListResponse1 value) =>
-        new(Optional<ErrorListResponse1>.Some(value), default);
+    private static UpdateSubscriptionNoteError AsErrorListResponseModel(ErrorListResponseModel value) =>
+        new(Optional<ErrorListResponseModel>.Some(value), default);
 
     private static UpdateSubscriptionNoteError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value) =>
-        _errorListResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value) =>
+        _errorListResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorListResponse1, TResult> onErrorListResponse1,
+    public TResult Match<TResult>(Func<ErrorListResponseModel, TResult> onErrorListResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorListResponse1(out var errorListResponse1Value) => onErrorListResponse1(
-                errorListResponse1Value),
+            _ when TryGetErrorListResponseModel(out var errorListResponseModelValue) => onErrorListResponseModel(
+                errorListResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateSubscriptionNoteError)} holds no value.")
         };
 
-    public void Match(Action<ErrorListResponse1> onErrorListResponse1, Action<RawError> otherwise)
+    public void Match(Action<ErrorListResponseModel> onErrorListResponseModel, Action<RawError> otherwise)
     {
-        if (TryGetErrorListResponse1(out var errorListResponse1Value)) onErrorListResponse1(errorListResponse1Value);
+        if (TryGetErrorListResponseModel(out var errorListResponseModelValue)) onErrorListResponseModel(
+            errorListResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateSubscriptionNoteError)} holds no value.");
     }
@@ -46,7 +47,7 @@ public sealed class UpdateSubscriptionNoteError : ApiError
     private static Task<UpdateSubscriptionNoteError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ErrorListResponse1>().As(AsErrorListResponse1),
+            422 => response.Json<ErrorListResponseModel>().As(AsErrorListResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

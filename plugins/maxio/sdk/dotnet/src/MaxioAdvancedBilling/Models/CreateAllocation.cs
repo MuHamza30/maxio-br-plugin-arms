@@ -127,7 +127,7 @@ public record CreateAllocation
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price_point_id")]
-    public PricePointId1? PricePointId { get; init; }
+    public PricePointIdCreateAllocation? PricePointId { get; init; }
 
     /// <summary>
     /// Billing schedule settings for component allocations or usages on multi-frequency subscriptions. Use this to start a component's billing period on a custom date instead of aligning with the product charge schedule.

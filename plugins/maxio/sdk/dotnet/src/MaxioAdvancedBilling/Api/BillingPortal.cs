@@ -34,7 +34,7 @@ public sealed class BillingPortal
     /// Enable Billing Portal for Customer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CustomerResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="EnableBillingPortalForCustomerError"/> when the server returns an error response.</exception>
@@ -76,7 +76,7 @@ public sealed class BillingPortal
     /// Read Billing Portal Management Link
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PortalManagementLink"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadBillingPortalLinkError"/> when the server returns an error response.</exception>
@@ -113,7 +113,7 @@ public sealed class BillingPortal
     /// Resend Billing Portal Invitation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResentInvitation"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResendBillingPortalInvitationError"/> when the server returns an error response.</exception>
@@ -155,7 +155,7 @@ public sealed class BillingPortal
     /// Revoke Billing Portal Invitation for Customer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RevokedInvitation"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>

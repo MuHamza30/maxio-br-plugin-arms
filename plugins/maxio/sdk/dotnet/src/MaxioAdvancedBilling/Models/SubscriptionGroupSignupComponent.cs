@@ -15,7 +15,7 @@ public record SubscriptionGroupSignupComponent
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("allocated_quantity")]
-    public AllocatedQuantity1? AllocatedQuantity { get; init; }
+    public AllocatedQuantitySubscriptionGroupSignupComponent? AllocatedQuantity { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_balance")]

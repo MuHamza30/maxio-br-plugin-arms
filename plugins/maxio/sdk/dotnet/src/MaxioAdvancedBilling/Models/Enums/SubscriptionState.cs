@@ -29,7 +29,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SubscriptionState>))]
-public sealed record SubscriptionState : OpenStringEnum<SubscriptionState>
+public sealed class SubscriptionState : OpenStringEnum<SubscriptionState>
 {
     private SubscriptionState(string value) : base(value)
     {

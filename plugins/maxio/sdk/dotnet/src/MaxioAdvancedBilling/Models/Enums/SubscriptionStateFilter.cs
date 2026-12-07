@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Allowed values for filtering by the current state of the subscription.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SubscriptionStateFilter>))]
-public sealed record SubscriptionStateFilter : OpenStringEnum<SubscriptionStateFilter>
+public sealed class SubscriptionStateFilter : OpenStringEnum<SubscriptionStateFilter>
 {
     private SubscriptionStateFilter(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Defaults to checking
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<BankAccountType>))]
-public sealed record BankAccountType : OpenStringEnum<BankAccountType>
+public sealed class BankAccountType : OpenStringEnum<BankAccountType>
 {
     private BankAccountType(string value) : base(value)
     {

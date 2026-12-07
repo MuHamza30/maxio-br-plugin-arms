@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -57,7 +59,11 @@ public record ComponentCustomPrice
     /// On/off components only need one price bracket starting at 1.
     /// </summary>
     [JsonPropertyName("prices")]
-    public required IReadOnlyList<Price> Prices { get; init; }
+    public required IReadOnlyList<Price> Prices
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Applicable only to prepaid usage components. Controls whether the allocated quantity renews each period.
@@ -89,4 +95,46 @@ public record ComponentCustomPrice
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ComponentCustomPrice? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return TaxIncluded.ValueEquals(other.TaxIncluded)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && ListPricePointId.ValueEquals(other.ListPricePointId)
+            && UseDefaultListPrice.ValueEquals(other.UseDefaultListPrice)
+            && Prices.ValueEquals(other.Prices)
+            && RenewPrepaidAllocation.ValueEquals(other.RenewPrepaidAllocation)
+            && RolloverPrepaidRemainder.ValueEquals(other.RolloverPrepaidRemainder)
+            && ExpirationInterval.ValueEquals(other.ExpirationInterval)
+            && ExpirationIntervalUnit.ValueEquals(other.ExpirationIntervalUnit)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(TaxIncluded);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(ListPricePointId);
+        hash.AddValue(UseDefaultListPrice);
+        hash.AddValue(Prices);
+        hash.AddValue(RenewPrepaidAllocation);
+        hash.AddValue(RolloverPrepaidRemainder);
+        hash.AddValue(ExpirationInterval);
+        hash.AddValue(ExpirationIntervalUnit);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

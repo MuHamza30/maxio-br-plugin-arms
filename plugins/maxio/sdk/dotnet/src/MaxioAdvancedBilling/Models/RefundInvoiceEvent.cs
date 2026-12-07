@@ -14,7 +14,11 @@ public record RefundInvoiceEvent
     public required DateTimeOffset Timestamp { get; init; }
 
     [JsonPropertyName("invoice")]
-    public required Invoice Invoice { get; init; }
+    public required Invoice Invoice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_type")]
     public InvoiceEventType EventType { get; init; } = InvoiceEventType.RefundInvoice;
@@ -23,7 +27,11 @@ public record RefundInvoiceEvent
     /// Example schema for an <c>refund_invoice</c> event
     /// </summary>
     [JsonPropertyName("event_data")]
-    public required RefundInvoiceEventData EventData { get; init; }
+    public required RefundInvoiceEventData EventData
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

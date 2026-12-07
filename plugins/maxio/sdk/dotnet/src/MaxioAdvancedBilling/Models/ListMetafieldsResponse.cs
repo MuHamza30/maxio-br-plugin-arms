@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -28,4 +30,34 @@ public record ListMetafieldsResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ListMetafieldsResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return TotalCount.ValueEquals(other.TotalCount)
+            && CurrentPage.ValueEquals(other.CurrentPage)
+            && TotalPages.ValueEquals(other.TotalPages)
+            && PerPage.ValueEquals(other.PerPage)
+            && Metafields.ValueEquals(other.Metafields)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(TotalCount);
+        hash.AddValue(CurrentPage);
+        hash.AddValue(TotalPages);
+        hash.AddValue(PerPage);
+        hash.AddValue(Metafields);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

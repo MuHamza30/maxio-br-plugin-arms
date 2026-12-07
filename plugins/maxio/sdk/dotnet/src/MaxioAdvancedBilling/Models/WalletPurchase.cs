@@ -25,13 +25,21 @@ public record WalletPurchase
     /// The uid of the invoice created to collect payment for this purchase.
     /// </summary>
     [JsonPropertyName("invoice_uid")]
-    public required string InvoiceUid { get; init; }
+    public required string InvoiceUid
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The number of units purchased, as a decimal string.
     /// </summary>
     [JsonPropertyName("quantity")]
-    public required string Quantity { get; init; }
+    public required string Quantity
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// When the purchased units expire, following the funding entitlement's grant expiration policy. <c>null</c> when the wallet has no funding entitlement or its entitlements disagree on an expiration policy.

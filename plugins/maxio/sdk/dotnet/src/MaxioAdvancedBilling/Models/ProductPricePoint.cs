@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -172,4 +173,72 @@ public record ProductPricePoint
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ProductPricePoint? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Handle.ValueEquals(other.Handle)
+            && PriceInCents.ValueEquals(other.PriceInCents)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && TrialPriceInCents.ValueEquals(other.TrialPriceInCents)
+            && TrialInterval.ValueEquals(other.TrialInterval)
+            && TrialIntervalUnit.ValueEquals(other.TrialIntervalUnit)
+            && TrialType.ValueEquals(other.TrialType)
+            && IntroductoryOffer.ValueEquals(other.IntroductoryOffer)
+            && InitialChargeInCents.ValueEquals(other.InitialChargeInCents)
+            && InitialChargeAfterTrial.ValueEquals(other.InitialChargeAfterTrial)
+            && ExpirationInterval.ValueEquals(other.ExpirationInterval)
+            && ExpirationIntervalUnit.ValueEquals(other.ExpirationIntervalUnit)
+            && ProductId.ValueEquals(other.ProductId)
+            && ArchivedAt.ValueEquals(other.ArchivedAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && Type.ValueEquals(other.Type)
+            && TaxIncluded.ValueEquals(other.TaxIncluded)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && CurrencyPrices.ValueEquals(other.CurrencyPrices)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Handle);
+        hash.AddValue(PriceInCents);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(TrialPriceInCents);
+        hash.AddValue(TrialInterval);
+        hash.AddValue(TrialIntervalUnit);
+        hash.AddValue(TrialType);
+        hash.AddValue(IntroductoryOffer);
+        hash.AddValue(InitialChargeInCents);
+        hash.AddValue(InitialChargeAfterTrial);
+        hash.AddValue(ExpirationInterval);
+        hash.AddValue(ExpirationIntervalUnit);
+        hash.AddValue(ProductId);
+        hash.AddValue(ArchivedAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(Type);
+        hash.AddValue(TaxIncluded);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(CurrencyPrices);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

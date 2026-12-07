@@ -17,7 +17,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DowngradeCreditCreditType>))]
-public sealed record DowngradeCreditCreditType : OpenStringEnum<DowngradeCreditCreditType>
+public sealed class DowngradeCreditCreditType : OpenStringEnum<DowngradeCreditCreditType>
 {
     private DowngradeCreditCreditType(string value) : base(value)
     {

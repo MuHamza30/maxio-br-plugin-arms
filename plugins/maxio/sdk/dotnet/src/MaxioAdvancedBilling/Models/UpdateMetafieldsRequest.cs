@@ -8,7 +8,7 @@ public record UpdateMetafieldsRequest
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metafields")]
-    public Metafields1? Metafields { get; init; }
+    public MetafieldsUpdateMetafieldsRequest? Metafields { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

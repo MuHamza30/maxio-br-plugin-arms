@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -149,4 +150,86 @@ public record Coupon
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Coupon? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Code.ValueEquals(other.Code)
+            && Description.ValueEquals(other.Description)
+            && Amount.ValueEquals(other.Amount)
+            && AmountInCents.ValueEquals(other.AmountInCents)
+            && ProductFamilyId.ValueEquals(other.ProductFamilyId)
+            && ProductFamilyName.ValueEquals(other.ProductFamilyName)
+            && StartDate.ValueEquals(other.StartDate)
+            && EndDate.ValueEquals(other.EndDate)
+            && Percentage.ValueEquals(other.Percentage)
+            && Recurring.ValueEquals(other.Recurring)
+            && RecurringScheme.ValueEquals(other.RecurringScheme)
+            && DurationPeriodCount.ValueEquals(other.DurationPeriodCount)
+            && DurationInterval.ValueEquals(other.DurationInterval)
+            && DurationIntervalUnit.ValueEquals(other.DurationIntervalUnit)
+            && DurationIntervalSpan.ValueEquals(other.DurationIntervalSpan)
+            && AllowNegativeBalance.ValueEquals(other.AllowNegativeBalance)
+            && ArchivedAt.ValueEquals(other.ArchivedAt)
+            && ConversionLimit.ValueEquals(other.ConversionLimit)
+            && Stackable.ValueEquals(other.Stackable)
+            && CompoundingStrategy.ValueEquals(other.CompoundingStrategy)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && DiscountType.ValueEquals(other.DiscountType)
+            && ExcludeMidPeriodAllocations.ValueEquals(other.ExcludeMidPeriodAllocations)
+            && ApplyOnCancelAtEndOfPeriod.ValueEquals(other.ApplyOnCancelAtEndOfPeriod)
+            && ApplyOnSubscriptionExpiration.ValueEquals(other.ApplyOnSubscriptionExpiration)
+            && CouponRestrictions.ValueEquals(other.CouponRestrictions)
+            && CurrencyPrices.ValueEquals(other.CurrencyPrices)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Code);
+        hash.AddValue(Description);
+        hash.AddValue(Amount);
+        hash.AddValue(AmountInCents);
+        hash.AddValue(ProductFamilyId);
+        hash.AddValue(ProductFamilyName);
+        hash.AddValue(StartDate);
+        hash.AddValue(EndDate);
+        hash.AddValue(Percentage);
+        hash.AddValue(Recurring);
+        hash.AddValue(RecurringScheme);
+        hash.AddValue(DurationPeriodCount);
+        hash.AddValue(DurationInterval);
+        hash.AddValue(DurationIntervalUnit);
+        hash.AddValue(DurationIntervalSpan);
+        hash.AddValue(AllowNegativeBalance);
+        hash.AddValue(ArchivedAt);
+        hash.AddValue(ConversionLimit);
+        hash.AddValue(Stackable);
+        hash.AddValue(CompoundingStrategy);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(DiscountType);
+        hash.AddValue(ExcludeMidPeriodAllocations);
+        hash.AddValue(ApplyOnCancelAtEndOfPeriod);
+        hash.AddValue(ApplyOnSubscriptionExpiration);
+        hash.AddValue(CouponRestrictions);
+        hash.AddValue(CurrencyPrices);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SortBy>))]
-public sealed record SortBy : OpenStringEnum<SortBy>
+public sealed class SortBy : OpenStringEnum<SortBy>
 {
     private SortBy(string value) : base(value)
     {

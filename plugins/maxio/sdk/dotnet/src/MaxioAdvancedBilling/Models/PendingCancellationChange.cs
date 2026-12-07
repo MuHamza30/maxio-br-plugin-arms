@@ -7,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record PendingCancellationChange
 {
     [JsonPropertyName("cancellation_state")]
-    public required string CancellationState { get; init; }
+    public required string CancellationState
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("cancels_at")]
     public required DateTimeOffset CancelsAt { get; init; }

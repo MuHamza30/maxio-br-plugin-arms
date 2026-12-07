@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// When the <c>method</c> specified is <c>"credit_card_on_file"</c>, the prepayment amount will be collected using the default credit card payment profile and applied to the prepayment account balance. This is especially useful for manual replenishment of prepaid subscriptions.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CreatePrepaymentMethod>))]
-public sealed record CreatePrepaymentMethod : OpenStringEnum<CreatePrepaymentMethod>
+public sealed class CreatePrepaymentMethod : OpenStringEnum<CreatePrepaymentMethod>
 {
     private CreatePrepaymentMethod(string value) : base(value)
     {

@@ -9,37 +9,38 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class UpdateComponentPricePointError : ApiError
 {
-    private readonly Optional<ErrorArrayMapResponse1> _errorArrayMapResponse1Value;
+    private readonly Optional<ErrorArrayMapResponseModel> _errorArrayMapResponseModelValue;
 
-    private UpdateComponentPricePointError(Optional<ErrorArrayMapResponse1> errorArrayMapResponse1Value,
+    private UpdateComponentPricePointError(Optional<ErrorArrayMapResponseModel> errorArrayMapResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorArrayMapResponse1Value = errorArrayMapResponse1Value;
+        _errorArrayMapResponseModelValue = errorArrayMapResponseModelValue;
     }
 
-    private static UpdateComponentPricePointError AsErrorArrayMapResponse1(ErrorArrayMapResponse1 value) =>
-        new(Optional<ErrorArrayMapResponse1>.Some(value), default);
+    private static UpdateComponentPricePointError AsErrorArrayMapResponseModel(ErrorArrayMapResponseModel value) =>
+        new(Optional<ErrorArrayMapResponseModel>.Some(value), default);
 
     private static UpdateComponentPricePointError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value) =>
-        _errorArrayMapResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value) =>
+        _errorArrayMapResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorArrayMapResponse1, TResult> onErrorArrayMapResponse1,
+    public TResult Match<TResult>(Func<ErrorArrayMapResponseModel, TResult> onErrorArrayMapResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value) => onErrorArrayMapResponse1(
-                errorArrayMapResponse1Value),
+            _ when TryGetErrorArrayMapResponseModel(
+                out var errorArrayMapResponseModelValue) => onErrorArrayMapResponseModel(
+                errorArrayMapResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateComponentPricePointError)} holds no value.")
         };
 
-    public void Match(Action<ErrorArrayMapResponse1> onErrorArrayMapResponse1, Action<RawError> otherwise)
+    public void Match(Action<ErrorArrayMapResponseModel> onErrorArrayMapResponseModel, Action<RawError> otherwise)
     {
-        if (TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value)) onErrorArrayMapResponse1(
-            errorArrayMapResponse1Value);
+        if (TryGetErrorArrayMapResponseModel(out var errorArrayMapResponseModelValue)) onErrorArrayMapResponseModel(
+            errorArrayMapResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateComponentPricePointError)} holds no value.");
     }
@@ -47,7 +48,7 @@ public sealed class UpdateComponentPricePointError : ApiError
     private static Task<UpdateComponentPricePointError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ErrorArrayMapResponse1>().As(AsErrorArrayMapResponse1),
+            422 => response.Json<ErrorArrayMapResponseModel>().As(AsErrorArrayMapResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

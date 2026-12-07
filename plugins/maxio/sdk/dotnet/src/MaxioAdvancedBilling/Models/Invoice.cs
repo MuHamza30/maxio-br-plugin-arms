@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -374,4 +375,138 @@ public record Invoice
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Invoice? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Uid.ValueEquals(other.Uid)
+            && SiteId.ValueEquals(other.SiteId)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && Number.ValueEquals(other.Number)
+            && SequenceNumber.ValueEquals(other.SequenceNumber)
+            && TransactionTime.ValueEquals(other.TransactionTime)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && IssueDate.ValueEquals(other.IssueDate)
+            && DueDate.ValueEquals(other.DueDate)
+            && PaidDate.ValueEquals(other.PaidDate)
+            && Status.ValueEquals(other.Status)
+            && Role.ValueEquals(other.Role)
+            && ParentInvoiceId.ValueEquals(other.ParentInvoiceId)
+            && CollectionMethod.ValueEquals(other.CollectionMethod)
+            && PaymentInstructions.ValueEquals(other.PaymentInstructions)
+            && Currency.ValueEquals(other.Currency)
+            && ConsolidationLevel.ValueEquals(other.ConsolidationLevel)
+            && ParentInvoiceUid.ValueEquals(other.ParentInvoiceUid)
+            && SubscriptionGroupId.ValueEquals(other.SubscriptionGroupId)
+            && ParentInvoiceNumber.ValueEquals(other.ParentInvoiceNumber)
+            && GroupPrimarySubscriptionId.ValueEquals(other.GroupPrimarySubscriptionId)
+            && ProductName.ValueEquals(other.ProductName)
+            && ProductFamilyName.ValueEquals(other.ProductFamilyName)
+            && Seller.ValueEquals(other.Seller)
+            && Customer.ValueEquals(other.Customer)
+            && Payer.ValueEquals(other.Payer)
+            && RecipientEmails.ValueEquals(other.RecipientEmails)
+            && NetTerms.ValueEquals(other.NetTerms)
+            && Memo.ValueEquals(other.Memo)
+            && BillingAddress.ValueEquals(other.BillingAddress)
+            && ShippingAddress.ValueEquals(other.ShippingAddress)
+            && SubtotalAmount.ValueEquals(other.SubtotalAmount)
+            && DiscountAmount.ValueEquals(other.DiscountAmount)
+            && TaxAmount.ValueEquals(other.TaxAmount)
+            && TotalAmount.ValueEquals(other.TotalAmount)
+            && CreditAmount.ValueEquals(other.CreditAmount)
+            && DebitAmount.ValueEquals(other.DebitAmount)
+            && RefundAmount.ValueEquals(other.RefundAmount)
+            && PaidAmount.ValueEquals(other.PaidAmount)
+            && DueAmount.ValueEquals(other.DueAmount)
+            && LineItems.ValueEquals(other.LineItems)
+            && Discounts.ValueEquals(other.Discounts)
+            && Taxes.ValueEquals(other.Taxes)
+            && Credits.ValueEquals(other.Credits)
+            && Debits.ValueEquals(other.Debits)
+            && Refunds.ValueEquals(other.Refunds)
+            && Payments.ValueEquals(other.Payments)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && DisplaySettings.ValueEquals(other.DisplaySettings)
+            && AvataxDetails.ValueEquals(other.AvataxDetails)
+            && PublicUrl.ValueEquals(other.PublicUrl)
+            && PreviousBalanceData.ValueEquals(other.PreviousBalanceData)
+            && PublicUrlExpiresOn.ValueEquals(other.PublicUrlExpiresOn)
+            && BrandingThemeId.ValueEquals(other.BrandingThemeId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Uid);
+        hash.AddValue(SiteId);
+        hash.AddValue(CustomerId);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(Number);
+        hash.AddValue(SequenceNumber);
+        hash.AddValue(TransactionTime);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(IssueDate);
+        hash.AddValue(DueDate);
+        hash.AddValue(PaidDate);
+        hash.AddValue(Status);
+        hash.AddValue(Role);
+        hash.AddValue(ParentInvoiceId);
+        hash.AddValue(CollectionMethod);
+        hash.AddValue(PaymentInstructions);
+        hash.AddValue(Currency);
+        hash.AddValue(ConsolidationLevel);
+        hash.AddValue(ParentInvoiceUid);
+        hash.AddValue(SubscriptionGroupId);
+        hash.AddValue(ParentInvoiceNumber);
+        hash.AddValue(GroupPrimarySubscriptionId);
+        hash.AddValue(ProductName);
+        hash.AddValue(ProductFamilyName);
+        hash.AddValue(Seller);
+        hash.AddValue(Customer);
+        hash.AddValue(Payer);
+        hash.AddValue(RecipientEmails);
+        hash.AddValue(NetTerms);
+        hash.AddValue(Memo);
+        hash.AddValue(BillingAddress);
+        hash.AddValue(ShippingAddress);
+        hash.AddValue(SubtotalAmount);
+        hash.AddValue(DiscountAmount);
+        hash.AddValue(TaxAmount);
+        hash.AddValue(TotalAmount);
+        hash.AddValue(CreditAmount);
+        hash.AddValue(DebitAmount);
+        hash.AddValue(RefundAmount);
+        hash.AddValue(PaidAmount);
+        hash.AddValue(DueAmount);
+        hash.AddValue(LineItems);
+        hash.AddValue(Discounts);
+        hash.AddValue(Taxes);
+        hash.AddValue(Credits);
+        hash.AddValue(Debits);
+        hash.AddValue(Refunds);
+        hash.AddValue(Payments);
+        hash.AddValue(CustomFields);
+        hash.AddValue(DisplaySettings);
+        hash.AddValue(AvataxDetails);
+        hash.AddValue(PublicUrl);
+        hash.AddValue(PreviousBalanceData);
+        hash.AddValue(PublicUrlExpiresOn);
+        hash.AddValue(BrandingThemeId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

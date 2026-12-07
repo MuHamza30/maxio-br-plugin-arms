@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -43,4 +45,40 @@ public record SubscriptionGroupSubscriptionError
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SubscriptionGroupSubscriptionError? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Product.ValueEquals(other.Product)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && PaymentProfile.ValueEquals(other.PaymentProfile)
+            && PaymentProfileChargifyToken.ValueEquals(other.PaymentProfileChargifyToken)
+            && Base.ValueEquals(other.Base)
+            && PaymentProfileExpirationMonth.ValueEquals(other.PaymentProfileExpirationMonth)
+            && PaymentProfileExpirationYear.ValueEquals(other.PaymentProfileExpirationYear)
+            && PaymentProfileFullNumber.ValueEquals(other.PaymentProfileFullNumber)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Product);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(PaymentProfile);
+        hash.AddValue(PaymentProfileChargifyToken);
+        hash.AddValue(Base);
+        hash.AddValue(PaymentProfileExpirationMonth);
+        hash.AddValue(PaymentProfileExpirationYear);
+        hash.AddValue(PaymentProfileFullNumber);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

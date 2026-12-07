@@ -10,67 +10,113 @@ namespace MaxioAdvancedBilling.Models.AnyOf;
 [JsonConverter(typeof(PrepaidConfigurationErrorResponseConverter))]
 public record PrepaidConfigurationErrorResponse
 {
-    private readonly Optional<ErrorStringMapResponse1> _errorStringMapResponse1Value;
+    private readonly Optional<ErrorListResponseModel> _errorListResponseModelValue;
 
-    private readonly Optional<ErrorListResponse1> _errorListResponse1Value;
+    private readonly Optional<ErrorStringMapResponseModel> _errorStringMapResponseModelValue;
 
     private readonly Optional<UnknownArm> _unknownValue;
 
-    private PrepaidConfigurationErrorResponse(Optional<ErrorStringMapResponse1> errorStringMapResponse1Value,
-        Optional<ErrorListResponse1> errorListResponse1Value,
+    private PrepaidConfigurationErrorResponse(Optional<ErrorListResponseModel> errorListResponseModelValue,
+        Optional<ErrorStringMapResponseModel> errorStringMapResponseModelValue,
         Optional<UnknownArm> unknownValue)
     {
-        _errorStringMapResponse1Value = errorStringMapResponse1Value;
-        _errorListResponse1Value = errorListResponse1Value;
+        _errorListResponseModelValue = errorListResponseModelValue;
+        _errorStringMapResponseModelValue = errorStringMapResponseModelValue;
         _unknownValue = unknownValue;
     }
 
-    public static PrepaidConfigurationErrorResponse ErrorStringMapResponse1(ErrorStringMapResponse1 value) =>
-        new(Optional<ErrorStringMapResponse1>.Some(value), default, default);
+    public static PrepaidConfigurationErrorResponse ErrorListResponseModel(ErrorListResponseModel value) =>
+        new(Optional<ErrorListResponseModel>.Some(value), default, default);
 
-    public static PrepaidConfigurationErrorResponse ErrorListResponse1(ErrorListResponse1 value) =>
-        new(default, Optional<ErrorListResponse1>.Some(value), default);
+    public static PrepaidConfigurationErrorResponse ErrorStringMapResponseModel(ErrorStringMapResponseModel value) =>
+        new(default, Optional<ErrorStringMapResponseModel>.Some(value), default);
 
     internal static PrepaidConfigurationErrorResponse Unknown(JsonElement value) =>
         new(default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
 
-    public bool TryGetErrorStringMapResponse1([NotNullWhen(true)] out ErrorStringMapResponse1? value) =>
-        _errorStringMapResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value) =>
+        _errorListResponseModelValue.TryGetValue(out value);
 
-    public bool TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value) =>
-        _errorListResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value) =>
+        _errorStringMapResponseModelValue.TryGetValue(out value);
 
     public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
 
-    public static implicit operator PrepaidConfigurationErrorResponse(ErrorStringMapResponse1 value) =>
-        ErrorStringMapResponse1(value);
+    public static implicit operator PrepaidConfigurationErrorResponse(ErrorListResponseModel value) =>
+        ErrorListResponseModel(value);
 
-    public static implicit operator PrepaidConfigurationErrorResponse(ErrorListResponse1 value) =>
-        ErrorListResponse1(value);
+    public static implicit operator PrepaidConfigurationErrorResponse(ErrorStringMapResponseModel value) =>
+        ErrorStringMapResponseModel(value);
 
-    public TResult Match<TResult>(Func<ErrorStringMapResponse1, TResult> onErrorStringMapResponse1,
-        Func<ErrorListResponse1, TResult> onErrorListResponse1,
+    public TResult Match<TResult>(Func<ErrorListResponseModel, TResult> onErrorListResponseModel,
+        Func<ErrorStringMapResponseModel, TResult> onErrorStringMapResponseModel,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value) => onErrorStringMapResponse1(
-                errorStringMapResponse1Value),
-            _ when TryGetErrorListResponse1(out var errorListResponse1Value) => onErrorListResponse1(
-                errorListResponse1Value),
+            _ when TryGetErrorListResponseModel(out var errorListResponseModelValue) => onErrorListResponseModel(
+                errorListResponseModelValue),
+            _ when TryGetErrorStringMapResponseModel(
+                out var errorStringMapResponseModelValue) => onErrorStringMapResponseModel(
+                errorStringMapResponseModelValue),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(PrepaidConfigurationErrorResponse)} holds no value.")
         };
 
-    public void Match(Action<ErrorStringMapResponse1> onErrorStringMapResponse1,
-        Action<ErrorListResponse1> onErrorListResponse1,
+    public void Match(Action<ErrorListResponseModel> onErrorListResponseModel,
+        Action<ErrorStringMapResponseModel> onErrorStringMapResponseModel,
         Action<JsonElement> otherwise)
     {
-        if (TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value)) onErrorStringMapResponse1(
-            errorStringMapResponse1Value);
-        else if (TryGetErrorListResponse1(out var errorListResponse1Value)) onErrorListResponse1(
-            errorListResponse1Value);
+        if (TryGetErrorListResponseModel(out var errorListResponseModelValue)) onErrorListResponseModel(
+            errorListResponseModelValue);
+        else if (TryGetErrorStringMapResponseModel(
+            out var errorStringMapResponseModelValue)) onErrorStringMapResponseModel(errorStringMapResponseModelValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(PrepaidConfigurationErrorResponse)} holds no value.");
+    }
+
+    public virtual bool Equals(PrepaidConfigurationErrorResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetErrorListResponseModel(out var value) => other.TryGetErrorListResponseModel(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetErrorStringMapResponseModel(out var value) => other.TryGetErrorStringMapResponseModel(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetErrorListResponseModel(out var errorListResponseModelValue))
+        {
+            hash.Add(0);
+            hash.AddValue(errorListResponseModelValue);
+        }
+        else if (TryGetErrorStringMapResponseModel(out var errorStringMapResponseModelValue))
+        {
+            hash.Add(1);
+            hash.AddValue(errorStringMapResponseModelValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 
@@ -82,13 +128,16 @@ file sealed class PrepaidConfigurationErrorResponseConverter : JsonConverter<Pre
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         var root = doc.RootElement;
-        if (JsonSerializer.TryDeserialize<ErrorStringMapResponse1>(root, options, out var errorStringMapResponse1Value))
+        if (JsonSerializer.TryDeserialize<ErrorListResponseModel>(root, options, out var errorListResponseModelValue))
         {
-            return PrepaidConfigurationErrorResponse.ErrorStringMapResponse1(errorStringMapResponse1Value);
+            return PrepaidConfigurationErrorResponse.ErrorListResponseModel(errorListResponseModelValue);
         }
-        if (JsonSerializer.TryDeserialize<ErrorListResponse1>(root, options, out var errorListResponse1Value))
+        if (JsonSerializer.TryDeserialize<ErrorStringMapResponseModel>(
+            root,
+            options,
+            out var errorStringMapResponseModelValue))
         {
-            return PrepaidConfigurationErrorResponse.ErrorListResponse1(errorListResponse1Value);
+            return PrepaidConfigurationErrorResponse.ErrorStringMapResponseModel(errorStringMapResponseModelValue);
         }
         return PrepaidConfigurationErrorResponse.Unknown(root);
     }
@@ -97,13 +146,13 @@ file sealed class PrepaidConfigurationErrorResponseConverter : JsonConverter<Pre
         PrepaidConfigurationErrorResponse value,
         JsonSerializerOptions options)
     {
-        if (value.TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value))
+        if (value.TryGetErrorListResponseModel(out var errorListResponseModelValue))
         {
-            JsonSerializer.Serialize(writer, errorStringMapResponse1Value, options);
+            JsonSerializer.Serialize(writer, errorListResponseModelValue, options);
         }
-        else if (value.TryGetErrorListResponse1(out var errorListResponse1Value))
+        else if (value.TryGetErrorStringMapResponseModel(out var errorStringMapResponseModelValue))
         {
-            JsonSerializer.Serialize(writer, errorListResponse1Value, options);
+            JsonSerializer.Serialize(writer, errorStringMapResponseModelValue, options);
         }
         else if (value.TryGetUnknown(out var unknownValue))
         {

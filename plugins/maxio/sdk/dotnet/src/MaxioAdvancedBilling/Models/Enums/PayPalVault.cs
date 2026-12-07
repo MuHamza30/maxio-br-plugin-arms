@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The vault that stores the payment profile with the provided vault_token.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PayPalVault>))]
-public sealed record PayPalVault : OpenStringEnum<PayPalVault>
+public sealed class PayPalVault : OpenStringEnum<PayPalVault>
 {
     private PayPalVault(string value) : base(value)
     {

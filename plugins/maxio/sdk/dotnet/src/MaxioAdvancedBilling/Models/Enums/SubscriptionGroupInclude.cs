@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SubscriptionGroupInclude>))]
-public sealed record SubscriptionGroupInclude : OpenStringEnum<SubscriptionGroupInclude>
+public sealed class SubscriptionGroupInclude : OpenStringEnum<SubscriptionGroupInclude>
 {
     private SubscriptionGroupInclude(string value) : base(value)
     {

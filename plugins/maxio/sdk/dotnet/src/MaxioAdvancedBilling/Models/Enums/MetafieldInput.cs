@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Indicates the type of metafield. A text metafield allows any string value. Dropdown and radio metafields have a set of values that can be selected. Defaults to 'text'.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MetafieldInput>))]
-public sealed record MetafieldInput : OpenStringEnum<MetafieldInput>
+public sealed class MetafieldInput : OpenStringEnum<MetafieldInput>
 {
     private MetafieldInput(string value) : base(value)
     {

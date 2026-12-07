@@ -17,7 +17,7 @@ public sealed record ListUsagesRequest
     /// <summary>
     /// Either the Advanced Billing id for the component or the component's handle prefixed by <c>handle:</c>
     /// </summary>
-    public required ComponentIdModel ComponentId { get; init; }
+    public required ComponentIdCloneComponentPricePoint ComponentId { get; init; }
 
     /// <summary>
     /// Returns usages with an id greater than or equal to the one specified.

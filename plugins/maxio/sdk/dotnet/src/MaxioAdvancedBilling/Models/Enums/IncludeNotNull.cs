@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Passed as a parameter to list methods to return only non null values.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<IncludeNotNull>))]
-public sealed record IncludeNotNull : OpenStringEnum<IncludeNotNull>
+public sealed class IncludeNotNull : OpenStringEnum<IncludeNotNull>
 {
     private IncludeNotNull(string value) : base(value)
     {

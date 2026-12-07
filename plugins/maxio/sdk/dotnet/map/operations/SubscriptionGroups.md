@@ -26,7 +26,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `CreateSubscriptionGroup(CreateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionGroupResponse`
 - **Error**: `ApiException<CreateSubscriptionGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSubscriptionGroupCreateErrorResponse1([NotNullWhen(true)] out SubscriptionGroupCreateErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup([NotNullWhen(true)] out SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -34,7 +34,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 | `CreateSubscriptionGroupRequest` | `src/MaxioAdvancedBilling/Models/CreateSubscriptionGroupRequest.cs` |
 | `SubscriptionGroupResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupResponse.cs` |
 | `CreateSubscriptionGroupError` | `src/MaxioAdvancedBilling/Errors/CreateSubscriptionGroupError.cs` |
-| `SubscriptionGroupCreateErrorResponse1` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupCreateErrorResponse1.cs` |
+| `SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup.cs` |
 
 ### DeleteSubscriptionGroup
 
@@ -103,13 +103,13 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<RemoveSubscriptionFromGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RemoveSubscriptionFromGroupRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionGroups/RemoveSubscriptionFromGroupRequest.cs` |
 | `RemoveSubscriptionFromGroupError` | `src/MaxioAdvancedBilling/Errors/RemoveSubscriptionFromGroupError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### SignupWithSubscriptionGroup
 
@@ -117,7 +117,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `SignupWithSubscriptionGroup(SignupWithSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionGroupSignupResponse`
 - **Error**: `ApiException<SignupWithSubscriptionGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSubscriptionGroupSignupErrorResponse1([NotNullWhen(true)] out SubscriptionGroupSignupErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup([NotNullWhen(true)] out SubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -125,7 +125,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 | `SubscriptionGroupSignupRequest` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupSignupRequest.cs` |
 | `SubscriptionGroupSignupResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupSignupResponse.cs` |
 | `SignupWithSubscriptionGroupError` | `src/MaxioAdvancedBilling/Errors/SignupWithSubscriptionGroupError.cs` |
-| `SubscriptionGroupSignupErrorResponse1` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupSignupErrorResponse1.cs` |
+| `SubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup.cs` |
 
 ### UpdateSubscriptionGroupMembers
 
@@ -134,7 +134,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `Uid`
 - **Returns**: `SubscriptionGroupResponse`
 - **Error**: `ApiException<UpdateSubscriptionGroupMembersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSubscriptionGroupUpdateErrorResponse1([NotNullWhen(true)] out SubscriptionGroupUpdateErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers([NotNullWhen(true)] out SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -142,5 +142,5 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 | `UpdateSubscriptionGroupRequest` | `src/MaxioAdvancedBilling/Models/UpdateSubscriptionGroupRequest.cs` |
 | `SubscriptionGroupResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupResponse.cs` |
 | `UpdateSubscriptionGroupMembersError` | `src/MaxioAdvancedBilling/Errors/UpdateSubscriptionGroupMembersError.cs` |
-| `SubscriptionGroupUpdateErrorResponse1` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupUpdateErrorResponse1.cs` |
+| `SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers.cs` |
 

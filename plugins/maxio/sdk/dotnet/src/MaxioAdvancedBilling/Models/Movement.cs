@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -45,4 +46,42 @@ public record Movement
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Movement? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Timestamp.ValueEquals(other.Timestamp)
+            && AmountInCents.ValueEquals(other.AmountInCents)
+            && AmountFormatted.ValueEquals(other.AmountFormatted)
+            && Description.ValueEquals(other.Description)
+            && Category.ValueEquals(other.Category)
+            && Breakouts.ValueEquals(other.Breakouts)
+            && LineItems.ValueEquals(other.LineItems)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && SubscriberName.ValueEquals(other.SubscriberName)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Timestamp);
+        hash.AddValue(AmountInCents);
+        hash.AddValue(AmountFormatted);
+        hash.AddValue(Description);
+        hash.AddValue(Category);
+        hash.AddValue(Breakouts);
+        hash.AddValue(LineItems);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(SubscriberName);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<PaymentType>))]
-public sealed record PaymentType : OpenStringEnum<PaymentType>
+public sealed class PaymentType : OpenStringEnum<PaymentType>
 {
     private PaymentType(string value) : base(value)
     {

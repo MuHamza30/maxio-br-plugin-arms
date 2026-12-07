@@ -37,7 +37,7 @@ public sealed class ReasonCodes
     /// Create Reason Code
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ReasonCodeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateReasonCodeError"/> when the server returns an error response.</exception>
@@ -73,7 +73,7 @@ public sealed class ReasonCodes
     /// Delete Reason Code
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="OkResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteReasonCodeError"/> when the server returns an error response.</exception>
@@ -100,7 +100,7 @@ public sealed class ReasonCodes
     /// List Reason Codes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ReasonCodeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListReasonCodesError"/> when the server returns an error response.</exception>
@@ -127,7 +127,7 @@ public sealed class ReasonCodes
     /// Read Reason Code
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ReasonCodeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadReasonCodeError"/> when the server returns an error response.</exception>
@@ -154,7 +154,7 @@ public sealed class ReasonCodes
     /// Update Reason Code
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ReasonCodeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateReasonCodeError"/> when the server returns an error response.</exception>

@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
@@ -17,11 +18,19 @@ public record RefundPrepayment
     /// <c>amount_in_cents</c> is not required if you pass <c>amount</c>.
     /// </summary>
     [JsonPropertyName("amount")]
-    public required Amount5 Amount { get; init; }
+    public required AmountRefundPrepayment Amount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("memo")]
     [MinLength(1)]
-    public required string Memo { get; init; }
+    public required string Memo
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Specify the type of refund you wish to initiate. When the prepayment is external, the <c>external</c> flag is optional. But if the prepayment was made through a payment profile, the <c>external</c> flag is required.

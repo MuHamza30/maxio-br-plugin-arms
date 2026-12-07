@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Current status of the debit note.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DebitNoteStatus>))]
-public sealed record DebitNoteStatus : OpenStringEnum<DebitNoteStatus>
+public sealed class DebitNoteStatus : OpenStringEnum<DebitNoteStatus>
 {
     private DebitNoteStatus(string value) : base(value)
     {

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -58,4 +60,38 @@ public record MetafieldScope
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MetafieldScope? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Csv.ValueEquals(other.Csv)
+            && Invoices.ValueEquals(other.Invoices)
+            && Statements.ValueEquals(other.Statements)
+            && Portal.ValueEquals(other.Portal)
+            && PublicShow.ValueEquals(other.PublicShow)
+            && PublicEdit.ValueEquals(other.PublicEdit)
+            && Hosted.ValueEquals(other.Hosted)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Csv);
+        hash.AddValue(Invoices);
+        hash.AddValue(Statements);
+        hash.AddValue(Portal);
+        hash.AddValue(PublicShow);
+        hash.AddValue(PublicEdit);
+        hash.AddValue(Hosted);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

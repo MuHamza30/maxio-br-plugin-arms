@@ -9,40 +9,41 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class RemoveCouponFromSubscriptionError : ApiError
 {
-    private readonly Optional<SubscriptionRemoveCouponErrors1> _subscriptionRemoveCouponErrors1Value;
+    private readonly Optional<SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription> _subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue;
 
-    private RemoveCouponFromSubscriptionError(Optional<SubscriptionRemoveCouponErrors1> subscriptionRemoveCouponErrors1Value,
+    private RemoveCouponFromSubscriptionError(Optional<SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription> subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _subscriptionRemoveCouponErrors1Value = subscriptionRemoveCouponErrors1Value;
+        _subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue =
+            subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue;
     }
 
-    private static RemoveCouponFromSubscriptionError AsSubscriptionRemoveCouponErrors1(SubscriptionRemoveCouponErrors1 value) =>
-        new(Optional<SubscriptionRemoveCouponErrors1>.Some(value), default);
+    private static RemoveCouponFromSubscriptionError AsSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription value) =>
+        new(Optional<SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription>.Some(value), default);
 
     private static RemoveCouponFromSubscriptionError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSubscriptionRemoveCouponErrors1([NotNullWhen(true)] out SubscriptionRemoveCouponErrors1? value) =>
-        _subscriptionRemoveCouponErrors1Value.TryGetValue(out value);
+    public bool TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription([NotNullWhen(true)] out SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription? value) =>
+        _subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SubscriptionRemoveCouponErrors1, TResult> onSubscriptionRemoveCouponErrors1,
+    public TResult Match<TResult>(Func<SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription, TResult> onSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSubscriptionRemoveCouponErrors1(
-                out var subscriptionRemoveCouponErrors1Value) => onSubscriptionRemoveCouponErrors1(
-                subscriptionRemoveCouponErrors1Value),
+            _ when TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(
+                out var subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue) => onSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(
+                subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(RemoveCouponFromSubscriptionError)} holds no value.")
         };
 
-    public void Match(Action<SubscriptionRemoveCouponErrors1> onSubscriptionRemoveCouponErrors1,
+    public void Match(Action<SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription> onSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription,
         Action<RawError> otherwise)
     {
-        if (TryGetSubscriptionRemoveCouponErrors1(
-            out var subscriptionRemoveCouponErrors1Value)) onSubscriptionRemoveCouponErrors1(
-            subscriptionRemoveCouponErrors1Value);
+        if (TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(
+            out var subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue)) onSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(
+            subscriptionRemoveCouponErrorsRemoveCouponFromSubscriptionValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(RemoveCouponFromSubscriptionError)} holds no value.");
     }
@@ -50,7 +51,8 @@ public sealed class RemoveCouponFromSubscriptionError : ApiError
     private static Task<RemoveCouponFromSubscriptionError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<SubscriptionRemoveCouponErrors1>().As(AsSubscriptionRemoveCouponErrors1),
+            422 => response.Json<SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription>().As(
+                AsSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription),
             _ => response.RawBody().As(AsFallback)
         };
 

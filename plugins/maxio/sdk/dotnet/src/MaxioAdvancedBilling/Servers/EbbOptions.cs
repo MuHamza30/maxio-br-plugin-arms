@@ -9,8 +9,8 @@ public class EbbOptions
 
     internal UrlTemplate Resolve(ServerEnvironment environment, string path) =>
         environment.Match(
-            () => new UrlTemplate(Us.BaseUrl, path, [TemplateParam.ForServer("site", Us.Site)]),
-            () => new UrlTemplate(Eu.BaseUrl, path, [TemplateParam.ForServer("site", Eu.Site)]));
+            () => new UrlTemplate(Us.BaseUrl, path, [new ServerVariable("site", Us.Site)]),
+            () => new UrlTemplate(Eu.BaseUrl, path, [new ServerVariable("site", Eu.Site)]));
 
     public class UsOptions
     {

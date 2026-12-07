@@ -17,7 +17,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<UpgradeChargeCreditType>))]
-public sealed record UpgradeChargeCreditType : OpenStringEnum<UpgradeChargeCreditType>
+public sealed class UpgradeChargeCreditType : OpenStringEnum<UpgradeChargeCreditType>
 {
     private UpgradeChargeCreditType(string value) : base(value)
     {

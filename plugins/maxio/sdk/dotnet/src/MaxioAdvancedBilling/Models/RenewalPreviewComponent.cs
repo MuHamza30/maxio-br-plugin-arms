@@ -11,7 +11,7 @@ public record RenewalPreviewComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("component_id")]
-    public ComponentId2? ComponentId { get; init; }
+    public ComponentIdRenewalPreviewComponent? ComponentId { get; init; }
 
     /// <summary>
     /// The quantity for which you wish to preview billing. This is useful if you want to preview a predicted, higher usage value than is currently present on the subscription.
@@ -34,7 +34,7 @@ public record RenewalPreviewComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price_point_id")]
-    public PricePointId3? PricePointId { get; init; }
+    public PricePointIdRenewalPreviewComponent? PricePointId { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

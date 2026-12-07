@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
@@ -16,10 +17,18 @@ public record ComponentAllocationChange
     public required int ComponentId { get; init; }
 
     [JsonPropertyName("component_handle")]
-    public required string ComponentHandle { get; init; }
+    public required string ComponentHandle
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("memo")]
-    public required string Memo { get; init; }
+    public required string Memo
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("allocation_id")]
     public required int AllocationId { get; init; }

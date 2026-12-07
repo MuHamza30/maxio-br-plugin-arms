@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The current chargeback status.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ChargebackStatus>))]
-public sealed record ChargebackStatus : OpenStringEnum<ChargebackStatus>
+public sealed class ChargebackStatus : OpenStringEnum<ChargebackStatus>
 {
     private ChargebackStatus(string value) : base(value)
     {

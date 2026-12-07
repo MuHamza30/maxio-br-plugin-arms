@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -54,4 +56,40 @@ public record AllocateComponents
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(AllocateComponents? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ProrationUpgradeScheme.ValueEquals(other.ProrationUpgradeScheme)
+            && ProrationDowngradeScheme.ValueEquals(other.ProrationDowngradeScheme)
+            && Allocations.ValueEquals(other.Allocations)
+            && AccrueCharge.ValueEquals(other.AccrueCharge)
+            && UpgradeCharge.ValueEquals(other.UpgradeCharge)
+            && DowngradeCredit.ValueEquals(other.DowngradeCredit)
+            && PaymentCollectionMethod.ValueEquals(other.PaymentCollectionMethod)
+            && InitiateDunning.ValueEquals(other.InitiateDunning)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ProrationUpgradeScheme);
+        hash.AddValue(ProrationDowngradeScheme);
+        hash.AddValue(Allocations);
+        hash.AddValue(AccrueCharge);
+        hash.AddValue(UpgradeCharge);
+        hash.AddValue(DowngradeCredit);
+        hash.AddValue(PaymentCollectionMethod);
+        hash.AddValue(InitiateDunning);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SortDirection>))]
-public sealed record SortDirection : OpenStringEnum<SortDirection>
+public sealed class SortDirection : OpenStringEnum<SortDirection>
 {
     private SortDirection(string value) : base(value)
     {

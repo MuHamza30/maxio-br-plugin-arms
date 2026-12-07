@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -56,4 +58,40 @@ public record UpdateComponentPricePoint
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(UpdateComponentPricePoint? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Handle.ValueEquals(other.Handle)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && TaxIncluded.ValueEquals(other.TaxIncluded)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && Prices.ValueEquals(other.Prices)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Handle);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(TaxIncluded);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(Prices);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

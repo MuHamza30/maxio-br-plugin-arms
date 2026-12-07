@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -88,4 +90,64 @@ public record InvoiceLineItemEventData
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(InvoiceLineItemEventData? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uid.ValueEquals(other.Uid)
+            && Title.ValueEquals(other.Title)
+            && Description.ValueEquals(other.Description)
+            && Quantity.ValueEquals(other.Quantity)
+            && QuantityDelta.ValueEquals(other.QuantityDelta)
+            && UnitPrice.ValueEquals(other.UnitPrice)
+            && PeriodRangeStart.ValueEquals(other.PeriodRangeStart)
+            && PeriodRangeEnd.ValueEquals(other.PeriodRangeEnd)
+            && Amount.ValueEquals(other.Amount)
+            && LineReferences.ValueEquals(other.LineReferences)
+            && PricingDetailsIndex.ValueEquals(other.PricingDetailsIndex)
+            && PricingDetails.ValueEquals(other.PricingDetails)
+            && TaxCode.ValueEquals(other.TaxCode)
+            && TaxAmount.ValueEquals(other.TaxAmount)
+            && ProductId.ValueEquals(other.ProductId)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && PricePointId.ValueEquals(other.PricePointId)
+            && ComponentId.ValueEquals(other.ComponentId)
+            && BillingScheduleItemId.ValueEquals(other.BillingScheduleItemId)
+            && CustomItem.ValueEquals(other.CustomItem)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uid);
+        hash.AddValue(Title);
+        hash.AddValue(Description);
+        hash.AddValue(Quantity);
+        hash.AddValue(QuantityDelta);
+        hash.AddValue(UnitPrice);
+        hash.AddValue(PeriodRangeStart);
+        hash.AddValue(PeriodRangeEnd);
+        hash.AddValue(Amount);
+        hash.AddValue(LineReferences);
+        hash.AddValue(PricingDetailsIndex);
+        hash.AddValue(PricingDetails);
+        hash.AddValue(TaxCode);
+        hash.AddValue(TaxAmount);
+        hash.AddValue(ProductId);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(PricePointId);
+        hash.AddValue(ComponentId);
+        hash.AddValue(BillingScheduleItemId);
+        hash.AddValue(CustomItem);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

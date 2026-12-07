@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// A handle for the line item transaction type
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<LineItemTransactionType>))]
-public sealed record LineItemTransactionType : OpenStringEnum<LineItemTransactionType>
+public sealed class LineItemTransactionType : OpenStringEnum<LineItemTransactionType>
 {
     private LineItemTransactionType(string value) : base(value)
     {

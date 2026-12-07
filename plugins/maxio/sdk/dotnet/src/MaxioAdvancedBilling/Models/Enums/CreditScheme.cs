@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CreditScheme>))]
-public sealed record CreditScheme : OpenStringEnum<CreditScheme>
+public sealed class CreditScheme : OpenStringEnum<CreditScheme>
 {
     private CreditScheme(string value) : base(value)
     {

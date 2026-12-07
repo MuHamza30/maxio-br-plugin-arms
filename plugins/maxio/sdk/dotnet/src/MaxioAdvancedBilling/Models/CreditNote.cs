@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -199,4 +200,78 @@ public record CreditNote
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CreditNote? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uid.ValueEquals(other.Uid)
+            && SiteId.ValueEquals(other.SiteId)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && Number.ValueEquals(other.Number)
+            && SequenceNumber.ValueEquals(other.SequenceNumber)
+            && IssueDate.ValueEquals(other.IssueDate)
+            && AppliedDate.ValueEquals(other.AppliedDate)
+            && Status.ValueEquals(other.Status)
+            && Currency.ValueEquals(other.Currency)
+            && Memo.ValueEquals(other.Memo)
+            && Seller.ValueEquals(other.Seller)
+            && Customer.ValueEquals(other.Customer)
+            && BillingAddress.ValueEquals(other.BillingAddress)
+            && ShippingAddress.ValueEquals(other.ShippingAddress)
+            && SubtotalAmount.ValueEquals(other.SubtotalAmount)
+            && DiscountAmount.ValueEquals(other.DiscountAmount)
+            && TaxAmount.ValueEquals(other.TaxAmount)
+            && TotalAmount.ValueEquals(other.TotalAmount)
+            && AppliedAmount.ValueEquals(other.AppliedAmount)
+            && RemainingAmount.ValueEquals(other.RemainingAmount)
+            && LineItems.ValueEquals(other.LineItems)
+            && Discounts.ValueEquals(other.Discounts)
+            && Taxes.ValueEquals(other.Taxes)
+            && Applications.ValueEquals(other.Applications)
+            && Refunds.ValueEquals(other.Refunds)
+            && OriginInvoices.ValueEquals(other.OriginInvoices)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uid);
+        hash.AddValue(SiteId);
+        hash.AddValue(CustomerId);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(Number);
+        hash.AddValue(SequenceNumber);
+        hash.AddValue(IssueDate);
+        hash.AddValue(AppliedDate);
+        hash.AddValue(Status);
+        hash.AddValue(Currency);
+        hash.AddValue(Memo);
+        hash.AddValue(Seller);
+        hash.AddValue(Customer);
+        hash.AddValue(BillingAddress);
+        hash.AddValue(ShippingAddress);
+        hash.AddValue(SubtotalAmount);
+        hash.AddValue(DiscountAmount);
+        hash.AddValue(TaxAmount);
+        hash.AddValue(TotalAmount);
+        hash.AddValue(AppliedAmount);
+        hash.AddValue(RemainingAmount);
+        hash.AddValue(LineItems);
+        hash.AddValue(Discounts);
+        hash.AddValue(Taxes);
+        hash.AddValue(Applications);
+        hash.AddValue(Refunds);
+        hash.AddValue(OriginInvoices);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

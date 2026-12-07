@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,7 +10,11 @@ public record UpdateFeatureTemplateRequest
     /// <c>key</c> cannot be changed once set. <c>kind</c> cannot be changed once any feature catalog item has been created from this template.
     /// </summary>
     [JsonPropertyName("feature")]
-    public required Feature1 Feature { get; init; }
+    public required FeatureUpdateFeatureTemplateRequest Feature
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

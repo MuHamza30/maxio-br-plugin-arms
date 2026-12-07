@@ -27,7 +27,7 @@ public record Usage
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("quantity")]
-    public Quantity1? Quantity { get; init; }
+    public QuantityAllocationPreviewItem? Quantity { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("overage_quantity")]

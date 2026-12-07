@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The data type of a feature's value. For <c>access_right</c> features this is always <c>boolean</c>, and for <c>usage_limit</c> features this is always <c>numeric</c>. For <c>service_right</c> features, you choose the value type explicitly.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FeatureValueType>))]
-public sealed record FeatureValueType : OpenStringEnum<FeatureValueType>
+public sealed class FeatureValueType : OpenStringEnum<FeatureValueType>
 {
     private FeatureValueType(string value) : base(value)
     {

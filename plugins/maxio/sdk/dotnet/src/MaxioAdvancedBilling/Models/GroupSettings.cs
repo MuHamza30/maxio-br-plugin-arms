@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,7 +10,11 @@ public record GroupSettings
     /// Attributes of the target customer who will be the responsible payer of the created subscription. Required.
     /// </summary>
     [JsonPropertyName("target")]
-    public required GroupTarget Target { get; init; }
+    public required GroupTarget Target
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// (Optional) Attributes related to billing date and accrual. Note: Only applicable for new subscriptions.

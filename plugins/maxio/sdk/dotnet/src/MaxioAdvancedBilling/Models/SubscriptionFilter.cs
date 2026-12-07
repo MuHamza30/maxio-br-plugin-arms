@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -57,4 +58,36 @@ public record SubscriptionFilter
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SubscriptionFilter? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return States.ValueEquals(other.States)
+            && DateField.ValueEquals(other.DateField)
+            && StartDate.ValueEquals(other.StartDate)
+            && EndDate.ValueEquals(other.EndDate)
+            && StartDatetime.ValueEquals(other.StartDatetime)
+            && EndDatetime.ValueEquals(other.EndDatetime)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(States);
+        hash.AddValue(DateField);
+        hash.AddValue(StartDate);
+        hash.AddValue(EndDate);
+        hash.AddValue(StartDatetime);
+        hash.AddValue(EndDatetime);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

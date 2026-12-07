@@ -26,7 +26,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`, `ComponentId`
 - **Returns**: `AllocationResponse`
 - **Error**: `ApiException<AllocateComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -34,7 +34,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 | `CreateAllocationRequest` | `src/MaxioAdvancedBilling/Models/CreateAllocationRequest.cs` |
 | `AllocationResponse` | `src/MaxioAdvancedBilling/Models/AllocationResponse.cs` |
 | `AllocateComponentError` | `src/MaxioAdvancedBilling/Errors/AllocateComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### AllocateComponents
 
@@ -43,7 +43,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`
 - **Returns**: `IReadOnlyList<AllocationResponse>`
 - **Error**: `ApiException<AllocateComponentsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -51,7 +51,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 | `AllocateComponents` | `src/MaxioAdvancedBilling/Models/AllocateComponents.cs` |
 | `AllocationResponse` | `src/MaxioAdvancedBilling/Models/AllocationResponse.cs` |
 | `AllocateComponentsError` | `src/MaxioAdvancedBilling/Errors/AllocateComponentsError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### BulkRecordEvents
 
@@ -88,14 +88,14 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`
 - **Returns**: `BulkComponentsPricePointAssignment`
 - **Error**: `ApiException<BulkUpdateSubscriptionComponentsPricePointsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetComponentPricePointError1([NotNullWhen(true)] out ComponentPricePointError1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints([NotNullWhen(true)] out ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `BulkUpdateSubscriptionComponentsPricePointsRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionComponents/BulkUpdateSubscriptionComponentsPricePointsRequest.cs` |
 | `BulkComponentsPricePointAssignment` | `src/MaxioAdvancedBilling/Models/BulkComponentsPricePointAssignment.cs` |
 | `BulkUpdateSubscriptionComponentsPricePointsError` | `src/MaxioAdvancedBilling/Errors/BulkUpdateSubscriptionComponentsPricePointsError.cs` |
-| `ComponentPricePointError1` | `src/MaxioAdvancedBilling/Models/ComponentPricePointError1.cs` |
+| `ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints` | `src/MaxioAdvancedBilling/Models/ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints.cs` |
 
 ### CreateUsage
 
@@ -104,17 +104,17 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionIdOrReference`, `ComponentId`
 - **Returns**: `UsageResponse`
 - **Error**: `ApiException<CreateUsageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CreateUsageOperationRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionComponents/CreateUsageOperationRequest.cs` |
 | `SubscriptionIdOrReference` | `src/MaxioAdvancedBilling/Models/AnyOf/SubscriptionIdOrReference.cs` |
-| `ComponentIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ComponentIdModel.cs` |
+| `ComponentIdCloneComponentPricePoint` | `src/MaxioAdvancedBilling/Models/AnyOf/ComponentIdCloneComponentPricePoint.cs` |
 | `CreateUsageRequest` | `src/MaxioAdvancedBilling/Models/CreateUsageRequest.cs` |
 | `UsageResponse` | `src/MaxioAdvancedBilling/Models/UsageResponse.cs` |
 | `CreateUsageError` | `src/MaxioAdvancedBilling/Errors/CreateUsageError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### DeactivateEventBasedComponent
 
@@ -135,14 +135,14 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`, `ComponentId`, `AllocationId`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<DeletePrepaidUsageAllocationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSubscriptionComponentAllocationError1([NotNullWhen(true)] out SubscriptionComponentAllocationError1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSubscriptionComponentAllocationErrorModel([NotNullWhen(true)] out SubscriptionComponentAllocationErrorModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeletePrepaidUsageAllocationRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionComponents/DeletePrepaidUsageAllocationRequest.cs` |
 | `CreditSchemeRequest` | `src/MaxioAdvancedBilling/Models/CreditSchemeRequest.cs` |
 | `DeletePrepaidUsageAllocationError` | `src/MaxioAdvancedBilling/Errors/DeletePrepaidUsageAllocationError.cs` |
-| `SubscriptionComponentAllocationError1` | `src/MaxioAdvancedBilling/Models/SubscriptionComponentAllocationError1.cs` |
+| `SubscriptionComponentAllocationErrorModel` | `src/MaxioAdvancedBilling/Models/SubscriptionComponentAllocationErrorModel.cs` |
 
 ### ListAllocations
 
@@ -152,14 +152,14 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Query params (wire ← C#)**: `page` ← `Page`
 - **Returns**: `IReadOnlyList<AllocationResponse>`
 - **Error**: `ApiException<ListAllocationsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ListAllocationsRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionComponents/ListAllocationsRequest.cs` |
 | `AllocationResponse` | `src/MaxioAdvancedBilling/Models/AllocationResponse.cs` |
 | `ListAllocationsError` | `src/MaxioAdvancedBilling/Errors/ListAllocationsError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListSubscriptionComponents
 
@@ -213,7 +213,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 | --- | --- |
 | `ListUsagesRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionComponents/ListUsagesRequest.cs` |
 | `SubscriptionIdOrReference` | `src/MaxioAdvancedBilling/Models/AnyOf/SubscriptionIdOrReference.cs` |
-| `ComponentIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ComponentIdModel.cs` |
+| `ComponentIdCloneComponentPricePoint` | `src/MaxioAdvancedBilling/Models/AnyOf/ComponentIdCloneComponentPricePoint.cs` |
 | `UsageResponse` | `src/MaxioAdvancedBilling/Models/UsageResponse.cs` |
 
 ### PreviewAllocations
@@ -223,7 +223,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`
 - **Returns**: `AllocationPreviewResponse`
 - **Error**: `ApiException<PreviewAllocationsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetComponentAllocationError1([NotNullWhen(true)] out ComponentAllocationError1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetComponentAllocationErrorPreviewAllocations([NotNullWhen(true)] out ComponentAllocationErrorPreviewAllocations? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -231,7 +231,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 | `PreviewAllocationsRequest` | `src/MaxioAdvancedBilling/Models/PreviewAllocationsRequest.cs` |
 | `AllocationPreviewResponse` | `src/MaxioAdvancedBilling/Models/AllocationPreviewResponse.cs` |
 | `PreviewAllocationsError` | `src/MaxioAdvancedBilling/Errors/PreviewAllocationsError.cs` |
-| `ComponentAllocationError1` | `src/MaxioAdvancedBilling/Models/ComponentAllocationError1.cs` |
+| `ComponentAllocationErrorPreviewAllocations` | `src/MaxioAdvancedBilling/Models/ComponentAllocationErrorPreviewAllocations.cs` |
 
 ### ReadSubscriptionComponent
 
@@ -270,12 +270,12 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`, `ComponentId`, `AllocationId`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<UpdatePrepaidUsageAllocationExpirationDateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSubscriptionComponentAllocationError1([NotNullWhen(true)] out SubscriptionComponentAllocationError1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSubscriptionComponentAllocationErrorModel([NotNullWhen(true)] out SubscriptionComponentAllocationErrorModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `UpdatePrepaidUsageAllocationExpirationDateRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionComponents/UpdatePrepaidUsageAllocationExpirationDateRequest.cs` |
 | `UpdateAllocationExpirationDate` | `src/MaxioAdvancedBilling/Models/UpdateAllocationExpirationDate.cs` |
 | `UpdatePrepaidUsageAllocationExpirationDateError` | `src/MaxioAdvancedBilling/Errors/UpdatePrepaidUsageAllocationExpirationDateError.cs` |
-| `SubscriptionComponentAllocationError1` | `src/MaxioAdvancedBilling/Models/SubscriptionComponentAllocationError1.cs` |
+| `SubscriptionComponentAllocationErrorModel` | `src/MaxioAdvancedBilling/Models/SubscriptionComponentAllocationErrorModel.cs` |
 

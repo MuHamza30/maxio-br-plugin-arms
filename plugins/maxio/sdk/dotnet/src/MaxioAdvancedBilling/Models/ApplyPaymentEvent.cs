@@ -14,7 +14,11 @@ public record ApplyPaymentEvent
     public required DateTimeOffset Timestamp { get; init; }
 
     [JsonPropertyName("invoice")]
-    public required Invoice Invoice { get; init; }
+    public required Invoice Invoice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_type")]
     public InvoiceEventType EventType { get; init; } = InvoiceEventType.ApplyPayment;
@@ -23,7 +27,11 @@ public record ApplyPaymentEvent
     /// Example schema for an <c>apply_payment</c> event
     /// </summary>
     [JsonPropertyName("event_data")]
-    public required ApplyPaymentEventData EventData { get; init; }
+    public required ApplyPaymentEventData EventData
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

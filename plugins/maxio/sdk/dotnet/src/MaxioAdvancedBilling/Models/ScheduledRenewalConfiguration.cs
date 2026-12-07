@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -61,4 +62,44 @@ public record ScheduledRenewalConfiguration
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ScheduledRenewalConfiguration? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && SiteId.ValueEquals(other.SiteId)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && StartsAt.ValueEquals(other.StartsAt)
+            && EndsAt.ValueEquals(other.EndsAt)
+            && LockInAt.ValueEquals(other.LockInAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && Status.ValueEquals(other.Status)
+            && ScheduledRenewalConfigurationItems.ValueEquals(other.ScheduledRenewalConfigurationItems)
+            && Contract.ValueEquals(other.Contract)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(SiteId);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(StartsAt);
+        hash.AddValue(EndsAt);
+        hash.AddValue(LockInAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(Status);
+        hash.AddValue(ScheduledRenewalConfigurationItems);
+        hash.AddValue(Contract);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

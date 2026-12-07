@@ -36,7 +36,7 @@ public sealed class Wallets
     /// Archive Wallet
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ArchiveWalletError"/> when the server returns an error response.</exception>
@@ -63,7 +63,7 @@ public sealed class Wallets
     /// Create Wallet
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateWalletError"/> when the server returns an error response.</exception>
@@ -93,7 +93,7 @@ public sealed class Wallets
     /// List Wallets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletsListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWalletsError"/> when the server returns an error response.</exception>
@@ -125,7 +125,7 @@ public sealed class Wallets
     /// Read Wallet
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadWalletError"/> when the server returns an error response.</exception>
@@ -152,7 +152,7 @@ public sealed class Wallets
     /// Update Wallet
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateWalletError"/> when the server returns an error response.</exception>

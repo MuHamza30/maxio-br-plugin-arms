@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -37,4 +38,36 @@ public record SubscriptionGroup
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SubscriptionGroup? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uid.ValueEquals(other.Uid)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && PaymentProfile.ValueEquals(other.PaymentProfile)
+            && PaymentCollectionMethod.ValueEquals(other.PaymentCollectionMethod)
+            && SubscriptionIds.ValueEquals(other.SubscriptionIds)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uid);
+        hash.AddValue(CustomerId);
+        hash.AddValue(PaymentProfile);
+        hash.AddValue(PaymentCollectionMethod);
+        hash.AddValue(SubscriptionIds);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

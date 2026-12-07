@@ -9,20 +9,20 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class UpdateSegmentError : ApiError
 {
-    private readonly Optional<EventBasedBillingSegmentErrors1> _eventBasedBillingSegmentErrors1Value;
+    private readonly Optional<EventBasedBillingSegmentErrorsModel> _eventBasedBillingSegmentErrorsModelValue;
 
     private readonly Optional<RawError> _noContentValue;
 
-    private UpdateSegmentError(Optional<EventBasedBillingSegmentErrors1> eventBasedBillingSegmentErrors1Value,
+    private UpdateSegmentError(Optional<EventBasedBillingSegmentErrorsModel> eventBasedBillingSegmentErrorsModelValue,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _eventBasedBillingSegmentErrors1Value = eventBasedBillingSegmentErrors1Value;
+        _eventBasedBillingSegmentErrorsModelValue = eventBasedBillingSegmentErrorsModelValue;
         _noContentValue = noContentValue;
     }
 
-    private static UpdateSegmentError AsEventBasedBillingSegmentErrors1(EventBasedBillingSegmentErrors1 value) =>
-        new(Optional<EventBasedBillingSegmentErrors1>.Some(value), default, default);
+    private static UpdateSegmentError AsEventBasedBillingSegmentErrorsModel(EventBasedBillingSegmentErrorsModel value) =>
+        new(Optional<EventBasedBillingSegmentErrorsModel>.Some(value), default, default);
 
     private static UpdateSegmentError AsNoContent(RawError value) =>
         new(default, Optional<RawError>.Some(value), default);
@@ -30,31 +30,31 @@ public sealed class UpdateSegmentError : ApiError
     private static UpdateSegmentError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetEventBasedBillingSegmentErrors1([NotNullWhen(true)] out EventBasedBillingSegmentErrors1? value) =>
-        _eventBasedBillingSegmentErrors1Value.TryGetValue(out value);
+    public bool TryGetEventBasedBillingSegmentErrorsModel([NotNullWhen(true)] out EventBasedBillingSegmentErrorsModel? value) =>
+        _eventBasedBillingSegmentErrorsModelValue.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<EventBasedBillingSegmentErrors1, TResult> onEventBasedBillingSegmentErrors1,
+    public TResult Match<TResult>(Func<EventBasedBillingSegmentErrorsModel, TResult> onEventBasedBillingSegmentErrorsModel,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetEventBasedBillingSegmentErrors1(
-                out var eventBasedBillingSegmentErrors1Value) => onEventBasedBillingSegmentErrors1(
-                eventBasedBillingSegmentErrors1Value),
+            _ when TryGetEventBasedBillingSegmentErrorsModel(
+                out var eventBasedBillingSegmentErrorsModelValue) => onEventBasedBillingSegmentErrorsModel(
+                eventBasedBillingSegmentErrorsModelValue),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateSegmentError)} holds no value.")
         };
 
-    public void Match(Action<EventBasedBillingSegmentErrors1> onEventBasedBillingSegmentErrors1,
+    public void Match(Action<EventBasedBillingSegmentErrorsModel> onEventBasedBillingSegmentErrorsModel,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
     {
-        if (TryGetEventBasedBillingSegmentErrors1(
-            out var eventBasedBillingSegmentErrors1Value)) onEventBasedBillingSegmentErrors1(
-            eventBasedBillingSegmentErrors1Value);
+        if (TryGetEventBasedBillingSegmentErrorsModel(
+            out var eventBasedBillingSegmentErrorsModelValue)) onEventBasedBillingSegmentErrorsModel(
+            eventBasedBillingSegmentErrorsModelValue);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateSegmentError)} holds no value.");
@@ -64,7 +64,7 @@ public sealed class UpdateSegmentError : ApiError
         response.StatusCode switch
         {
             404 => response.RawBody().As(AsNoContent),
-            422 => response.Json<EventBasedBillingSegmentErrors1>().As(AsEventBasedBillingSegmentErrors1),
+            422 => response.Json<EventBasedBillingSegmentErrorsModel>().As(AsEventBasedBillingSegmentErrorsModel),
             _ => response.RawBody().As(AsFallback)
         };
 

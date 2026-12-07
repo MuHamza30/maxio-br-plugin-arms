@@ -35,7 +35,11 @@ public record RefundInvoiceEventData
     public InvoiceConsolidationLevel? ConsolidationLevel { get; init; }
 
     [JsonPropertyName("credit_note_attributes")]
-    public required CreditNote CreditNoteAttributes { get; init; }
+    public required CreditNote CreditNoteAttributes
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The refund memo.
@@ -61,7 +65,11 @@ public record RefundInvoiceEventData
     /// The amount of the refund.
     /// </summary>
     [JsonPropertyName("refund_amount")]
-    public required string RefundAmount { get; init; }
+    public required string RefundAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The ID of the refund transaction.

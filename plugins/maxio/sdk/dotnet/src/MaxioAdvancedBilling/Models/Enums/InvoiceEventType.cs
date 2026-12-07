@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Invoice Event Type
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<InvoiceEventType>))]
-public sealed record InvoiceEventType : OpenStringEnum<InvoiceEventType>
+public sealed class InvoiceEventType : OpenStringEnum<InvoiceEventType>
 {
     private InvoiceEventType(string value) : base(value)
     {

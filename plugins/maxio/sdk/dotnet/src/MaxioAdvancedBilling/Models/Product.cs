@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -250,4 +251,102 @@ public record Product
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Product? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Handle.ValueEquals(other.Handle)
+            && Description.ValueEquals(other.Description)
+            && AccountingCode.ValueEquals(other.AccountingCode)
+            && RequestCreditCard.ValueEquals(other.RequestCreditCard)
+            && ExpirationInterval.ValueEquals(other.ExpirationInterval)
+            && ExpirationIntervalUnit.ValueEquals(other.ExpirationIntervalUnit)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && PriceInCents.ValueEquals(other.PriceInCents)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && InitialChargeInCents.ValueEquals(other.InitialChargeInCents)
+            && TrialPriceInCents.ValueEquals(other.TrialPriceInCents)
+            && TrialInterval.ValueEquals(other.TrialInterval)
+            && TrialIntervalUnit.ValueEquals(other.TrialIntervalUnit)
+            && ArchivedAt.ValueEquals(other.ArchivedAt)
+            && RequireCreditCard.ValueEquals(other.RequireCreditCard)
+            && ReturnParams.ValueEquals(other.ReturnParams)
+            && Taxable.ValueEquals(other.Taxable)
+            && UpdateReturnUrl.ValueEquals(other.UpdateReturnUrl)
+            && InitialChargeAfterTrial.ValueEquals(other.InitialChargeAfterTrial)
+            && VersionNumber.ValueEquals(other.VersionNumber)
+            && UpdateReturnParams.ValueEquals(other.UpdateReturnParams)
+            && ProductFamily.ValueEquals(other.ProductFamily)
+            && PublicSignupPages.ValueEquals(other.PublicSignupPages)
+            && ProductPricePointName.ValueEquals(other.ProductPricePointName)
+            && RequestBillingAddress.ValueEquals(other.RequestBillingAddress)
+            && RequireBillingAddress.ValueEquals(other.RequireBillingAddress)
+            && RequireShippingAddress.ValueEquals(other.RequireShippingAddress)
+            && TaxCode.ValueEquals(other.TaxCode)
+            && DefaultProductPricePointId.ValueEquals(other.DefaultProductPricePointId)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && ItemCategory.ValueEquals(other.ItemCategory)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && ProductPricePointHandle.ValueEquals(other.ProductPricePointHandle)
+            && UnspscCode.ValueEquals(other.UnspscCode)
+            && Features.ValueEquals(other.Features)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Handle);
+        hash.AddValue(Description);
+        hash.AddValue(AccountingCode);
+        hash.AddValue(RequestCreditCard);
+        hash.AddValue(ExpirationInterval);
+        hash.AddValue(ExpirationIntervalUnit);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(PriceInCents);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(InitialChargeInCents);
+        hash.AddValue(TrialPriceInCents);
+        hash.AddValue(TrialInterval);
+        hash.AddValue(TrialIntervalUnit);
+        hash.AddValue(ArchivedAt);
+        hash.AddValue(RequireCreditCard);
+        hash.AddValue(ReturnParams);
+        hash.AddValue(Taxable);
+        hash.AddValue(UpdateReturnUrl);
+        hash.AddValue(InitialChargeAfterTrial);
+        hash.AddValue(VersionNumber);
+        hash.AddValue(UpdateReturnParams);
+        hash.AddValue(ProductFamily);
+        hash.AddValue(PublicSignupPages);
+        hash.AddValue(ProductPricePointName);
+        hash.AddValue(RequestBillingAddress);
+        hash.AddValue(RequireBillingAddress);
+        hash.AddValue(RequireShippingAddress);
+        hash.AddValue(TaxCode);
+        hash.AddValue(DefaultProductPricePointId);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(ItemCategory);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(ProductPricePointHandle);
+        hash.AddValue(UnspscCode);
+        hash.AddValue(Features);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The recurring window over which a <c>usage_limit</c> feature's allowance resets.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<EntitlementPeriodicityUnit>))]
-public sealed record EntitlementPeriodicityUnit : OpenStringEnum<EntitlementPeriodicityUnit>
+public sealed class EntitlementPeriodicityUnit : OpenStringEnum<EntitlementPeriodicityUnit>
 {
     private EntitlementPeriodicityUnit(string value) : base(value)
     {

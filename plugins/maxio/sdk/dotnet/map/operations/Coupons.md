@@ -26,7 +26,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `ProductFamilyId`
 - **Returns**: `CouponResponse`
 - **Error**: `ApiException<CreateCouponError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -34,7 +34,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 | `CouponRequest` | `src/MaxioAdvancedBilling/Models/CouponRequest.cs` |
 | `CouponResponse` | `src/MaxioAdvancedBilling/Models/CouponResponse.cs` |
 | `CreateCouponError` | `src/MaxioAdvancedBilling/Errors/CreateCouponError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateCouponSubcodes
 
@@ -57,7 +57,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `CouponId`
 - **Returns**: `CouponCurrencyResponse`
 - **Error**: `ApiException<CreateOrUpdateCouponCurrencyPricesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorStringMapResponse1([NotNullWhen(true)] out ErrorStringMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -65,7 +65,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 | `CouponCurrencyRequest` | `src/MaxioAdvancedBilling/Models/CouponCurrencyRequest.cs` |
 | `CouponCurrencyResponse` | `src/MaxioAdvancedBilling/Models/CouponCurrencyResponse.cs` |
 | `CreateOrUpdateCouponCurrencyPricesError` | `src/MaxioAdvancedBilling/Errors/CreateOrUpdateCouponCurrencyPricesError.cs` |
-| `ErrorStringMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorStringMapResponse1.cs` |
+| `ErrorStringMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorStringMapResponseModel.cs` |
 
 ### DeleteCouponSubcode
 
@@ -171,7 +171,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `ProductFamilyId`, `CouponId`
 - **Returns**: `CouponResponse`
 - **Error**: `ApiException<UpdateCouponError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -179,7 +179,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 | `CouponRequest` | `src/MaxioAdvancedBilling/Models/CouponRequest.cs` |
 | `CouponResponse` | `src/MaxioAdvancedBilling/Models/CouponResponse.cs` |
 | `UpdateCouponError` | `src/MaxioAdvancedBilling/Errors/UpdateCouponError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateCouponSubcodes
 
@@ -203,12 +203,12 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Query params (wire ← C#)**: `code` ← `Code`, `product_family_id` ← `ProductFamilyId`
 - **Returns**: `CouponResponse`
 - **Error**: `ApiException<ValidateCouponError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleStringErrorResponse1([NotNullWhen(true)] out SingleStringErrorResponse1? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleStringErrorResponseModel([NotNullWhen(true)] out SingleStringErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ValidateCouponRequest` | `src/MaxioAdvancedBilling/Requests/Coupons/ValidateCouponRequest.cs` |
 | `CouponResponse` | `src/MaxioAdvancedBilling/Models/CouponResponse.cs` |
 | `ValidateCouponError` | `src/MaxioAdvancedBilling/Errors/ValidateCouponError.cs` |
-| `SingleStringErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleStringErrorResponse1.cs` |
+| `SingleStringErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleStringErrorResponseModel.cs` |
 

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<FirstChargeType>))]
-public sealed record FirstChargeType : OpenStringEnum<FirstChargeType>
+public sealed class FirstChargeType : OpenStringEnum<FirstChargeType>
 {
     private FirstChargeType(string value) : base(value)
     {

@@ -36,7 +36,7 @@ public sealed class ProductFeatures
     /// Create Product Feature Catalog Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureCatalogItemResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateProductFeatureError"/> when the server returns an error response.</exception>
@@ -63,7 +63,7 @@ public sealed class ProductFeatures
     /// List Product Feature Catalog Items
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureCatalogItemsListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListProductFeaturesError"/> when the server returns an error response.</exception>
@@ -90,7 +90,7 @@ public sealed class ProductFeatures
     /// Read Product Feature Catalog Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureCatalogItemResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadProductFeatureError"/> when the server returns an error response.</exception>
@@ -117,7 +117,7 @@ public sealed class ProductFeatures
     /// Remove Product Feature Catalog Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RemoveProductFeatureError"/> when the server returns an error response.</exception>
@@ -144,7 +144,7 @@ public sealed class ProductFeatures
     /// Restore Product Feature Catalog Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureCatalogItemResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RestoreProductFeatureError"/> when the server returns an error response.</exception>
@@ -171,7 +171,7 @@ public sealed class ProductFeatures
     /// Update Product Feature Catalog Item
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureCatalogItemResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateProductFeatureError"/> when the server returns an error response.</exception>

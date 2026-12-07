@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ListSubscriptionComponentsSort>))]
-public sealed record ListSubscriptionComponentsSort : OpenStringEnum<ListSubscriptionComponentsSort>
+public sealed class ListSubscriptionComponentsSort : OpenStringEnum<ListSubscriptionComponentsSort>
 {
     private ListSubscriptionComponentsSort(string value) : base(value)
     {

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<InvoiceDateField>))]
-public sealed record InvoiceDateField : OpenStringEnum<InvoiceDateField>
+public sealed class InvoiceDateField : OpenStringEnum<InvoiceDateField>
 {
     private InvoiceDateField(string value) : base(value)
     {

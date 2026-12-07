@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The type of payment collection to be used in the subscription. For legacy Statements Architecture valid options are - <c>invoice</c>, <c>automatic</c>. For current Relationship Invoicing Architecture valid options are - <c>remittance</c>, <c>automatic</c>, <c>prepaid</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CollectionMethod>))]
-public sealed record CollectionMethod : OpenStringEnum<CollectionMethod>
+public sealed class CollectionMethod : OpenStringEnum<CollectionMethod>
 {
     private CollectionMethod(string value) : base(value)
     {

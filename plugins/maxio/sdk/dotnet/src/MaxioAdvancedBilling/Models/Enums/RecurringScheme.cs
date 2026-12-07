@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<RecurringScheme>))]
-public sealed record RecurringScheme : OpenStringEnum<RecurringScheme>
+public sealed class RecurringScheme : OpenStringEnum<RecurringScheme>
 {
     private RecurringScheme(string value) : base(value)
     {

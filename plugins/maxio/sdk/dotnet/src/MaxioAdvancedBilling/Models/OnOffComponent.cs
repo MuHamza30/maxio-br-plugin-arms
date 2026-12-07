@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 using MaxioAdvancedBilling.Models.Enums;
@@ -13,7 +15,11 @@ public record OnOffComponent
     /// A name for this component that is suitable for showing customers and displaying on billing statements, e.g., "Minutes".
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A description for the component that will be displayed to the user on the hosted signup page.
@@ -59,7 +65,11 @@ public record OnOffComponent
     /// This is the amount that the customer will be charged when they turn the component on for the subscription. The price can contain up to 8 decimal places. e.g., 1.00 or 0.0012 or 0.00000065
     /// </summary>
     [JsonPropertyName("unit_price")]
-    public required UnitPrice3 UnitPrice { get; init; }
+    public required UnitPriceOnOffComponent UnitPrice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A string representing the tax code related to the component type. This is especially important when using AvaTax to tax based on locale. This attribute has a max length of 25 characters.
@@ -110,4 +120,56 @@ public record OnOffComponent
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(OnOffComponent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && Handle.ValueEquals(other.Handle)
+            && Taxable.ValueEquals(other.Taxable)
+            && UpgradeCharge.ValueEquals(other.UpgradeCharge)
+            && DowngradeCredit.ValueEquals(other.DowngradeCredit)
+            && PricePoints.ValueEquals(other.PricePoints)
+            && UnitPrice.ValueEquals(other.UnitPrice)
+            && TaxCode.ValueEquals(other.TaxCode)
+            && HideDateRangeOnInvoice.ValueEquals(other.HideDateRangeOnInvoice)
+            && DisplayOnHostedPage.ValueEquals(other.DisplayOnHostedPage)
+            && AllowFractionalQuantities.ValueEquals(other.AllowFractionalQuantities)
+            && PublicSignupPageIds.ValueEquals(other.PublicSignupPageIds)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && UnspscCode.ValueEquals(other.UnspscCode)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(Handle);
+        hash.AddValue(Taxable);
+        hash.AddValue(UpgradeCharge);
+        hash.AddValue(DowngradeCredit);
+        hash.AddValue(PricePoints);
+        hash.AddValue(UnitPrice);
+        hash.AddValue(TaxCode);
+        hash.AddValue(HideDateRangeOnInvoice);
+        hash.AddValue(DisplayOnHostedPage);
+        hash.AddValue(AllowFractionalQuantities);
+        hash.AddValue(PublicSignupPageIds);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(UnspscCode);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

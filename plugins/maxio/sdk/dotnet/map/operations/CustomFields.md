@@ -13,7 +13,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyList<Metadata>`
 - **Error**: `ApiException<CreateMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -22,7 +22,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 | `CreateMetadataRequest` | `src/MaxioAdvancedBilling/Models/CreateMetadataRequest.cs` |
 | `Metadata` | `src/MaxioAdvancedBilling/Models/Metadata.cs` |
 | `CreateMetadataError` | `src/MaxioAdvancedBilling/Errors/CreateMetadataError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### CreateMetafields
 
@@ -31,7 +31,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`
 - **Returns**: `IReadOnlyList<Metafield>`
 - **Error**: `ApiException<CreateMetafieldsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -40,7 +40,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 | `CreateMetafieldsRequest` | `src/MaxioAdvancedBilling/Models/CreateMetafieldsRequest.cs` |
 | `Metafield` | `src/MaxioAdvancedBilling/Models/Metafield.cs` |
 | `CreateMetafieldsError` | `src/MaxioAdvancedBilling/Errors/CreateMetafieldsError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### DeleteMetadata
 
@@ -129,7 +129,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyList<Metadata>`
 - **Error**: `ApiException<UpdateMetadataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -138,7 +138,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 | `UpdateMetadataRequest` | `src/MaxioAdvancedBilling/Models/UpdateMetadataRequest.cs` |
 | `Metadata` | `src/MaxioAdvancedBilling/Models/Metadata.cs` |
 | `UpdateMetadataError` | `src/MaxioAdvancedBilling/Errors/UpdateMetadataError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### UpdateMetafield
 
@@ -147,7 +147,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`
 - **Returns**: `IReadOnlyList<Metafield>`
 - **Error**: `ApiException<UpdateMetafieldError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -156,5 +156,5 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 | `UpdateMetafieldsRequest` | `src/MaxioAdvancedBilling/Models/UpdateMetafieldsRequest.cs` |
 | `Metafield` | `src/MaxioAdvancedBilling/Models/Metafield.cs` |
 | `UpdateMetafieldError` | `src/MaxioAdvancedBilling/Errors/UpdateMetafieldError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 

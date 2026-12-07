@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// A handle for the line item kind for allocation preview
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<AllocationPreviewLineItemKind>))]
-public sealed record AllocationPreviewLineItemKind : OpenStringEnum<AllocationPreviewLineItemKind>
+public sealed class AllocationPreviewLineItemKind : OpenStringEnum<AllocationPreviewLineItemKind>
 {
     private AllocationPreviewLineItemKind(string value) : base(value)
     {

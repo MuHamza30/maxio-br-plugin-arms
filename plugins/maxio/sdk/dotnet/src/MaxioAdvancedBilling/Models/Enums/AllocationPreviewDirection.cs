@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<AllocationPreviewDirection>))]
-public sealed record AllocationPreviewDirection : OpenStringEnum<AllocationPreviewDirection>
+public sealed class AllocationPreviewDirection : OpenStringEnum<AllocationPreviewDirection>
 {
     private AllocationPreviewDirection(string value) : base(value)
     {

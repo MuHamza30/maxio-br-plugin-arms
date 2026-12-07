@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models.OneOf;
@@ -74,6 +75,52 @@ public record RenewalConfigurationItem
             scheduledRenewalItemRequestBodyProductValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(RenewalConfigurationItem)} holds no value.");
+    }
+
+    public virtual bool Equals(RenewalConfigurationItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetScheduledRenewalItemRequestBodyComponent(
+                out var value) => other.TryGetScheduledRenewalItemRequestBodyComponent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetScheduledRenewalItemRequestBodyProduct(
+                out var value) => other.TryGetScheduledRenewalItemRequestBodyProduct(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetScheduledRenewalItemRequestBodyComponent(out var scheduledRenewalItemRequestBodyComponentValue))
+        {
+            hash.Add(0);
+            hash.AddValue(scheduledRenewalItemRequestBodyComponentValue);
+        }
+        else if (TryGetScheduledRenewalItemRequestBodyProduct(out var scheduledRenewalItemRequestBodyProductValue))
+        {
+            hash.Add(1);
+            hash.AddValue(scheduledRenewalItemRequestBodyProductValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

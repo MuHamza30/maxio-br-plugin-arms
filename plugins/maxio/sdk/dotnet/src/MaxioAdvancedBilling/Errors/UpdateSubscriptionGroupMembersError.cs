@@ -9,40 +9,41 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class UpdateSubscriptionGroupMembersError : ApiError
 {
-    private readonly Optional<SubscriptionGroupUpdateErrorResponse1> _subscriptionGroupUpdateErrorResponse1Value;
+    private readonly Optional<SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers> _subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue;
 
-    private UpdateSubscriptionGroupMembersError(Optional<SubscriptionGroupUpdateErrorResponse1> subscriptionGroupUpdateErrorResponse1Value,
+    private UpdateSubscriptionGroupMembersError(Optional<SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers> subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _subscriptionGroupUpdateErrorResponse1Value = subscriptionGroupUpdateErrorResponse1Value;
+        _subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue =
+            subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue;
     }
 
-    private static UpdateSubscriptionGroupMembersError AsSubscriptionGroupUpdateErrorResponse1(SubscriptionGroupUpdateErrorResponse1 value) =>
-        new(Optional<SubscriptionGroupUpdateErrorResponse1>.Some(value), default);
+    private static UpdateSubscriptionGroupMembersError AsSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers value) =>
+        new(Optional<SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers>.Some(value), default);
 
     private static UpdateSubscriptionGroupMembersError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSubscriptionGroupUpdateErrorResponse1([NotNullWhen(true)] out SubscriptionGroupUpdateErrorResponse1? value) =>
-        _subscriptionGroupUpdateErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers([NotNullWhen(true)] out SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers? value) =>
+        _subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SubscriptionGroupUpdateErrorResponse1, TResult> onSubscriptionGroupUpdateErrorResponse1,
+    public TResult Match<TResult>(Func<SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers, TResult> onSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSubscriptionGroupUpdateErrorResponse1(
-                out var subscriptionGroupUpdateErrorResponse1Value) => onSubscriptionGroupUpdateErrorResponse1(
-                subscriptionGroupUpdateErrorResponse1Value),
+            _ when TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(
+                out var subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue) => onSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(
+                subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateSubscriptionGroupMembersError)} holds no value.")
         };
 
-    public void Match(Action<SubscriptionGroupUpdateErrorResponse1> onSubscriptionGroupUpdateErrorResponse1,
+    public void Match(Action<SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers> onSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers,
         Action<RawError> otherwise)
     {
-        if (TryGetSubscriptionGroupUpdateErrorResponse1(
-            out var subscriptionGroupUpdateErrorResponse1Value)) onSubscriptionGroupUpdateErrorResponse1(
-            subscriptionGroupUpdateErrorResponse1Value);
+        if (TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(
+            out var subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue)) onSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(
+            subscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembersValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateSubscriptionGroupMembersError)} holds no value.");
     }
@@ -50,7 +51,8 @@ public sealed class UpdateSubscriptionGroupMembersError : ApiError
     private static Task<UpdateSubscriptionGroupMembersError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<SubscriptionGroupUpdateErrorResponse1>().As(AsSubscriptionGroupUpdateErrorResponse1),
+            422 => response.Json<SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers>().As(
+                AsSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers),
             _ => response.RawBody().As(AsFallback)
         };
 

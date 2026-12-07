@@ -28,14 +28,14 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<CancelDunningError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CancelDunningRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionStatus/CancelDunningRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `CancelDunningError` | `src/MaxioAdvancedBilling/Errors/CancelDunningError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CancelSubscription
 
@@ -61,7 +61,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `DelayedCancellationResponse`
 - **Error**: `ApiException<InitiateDelayedCancellationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -69,7 +69,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 | `CancellationRequest` | `src/MaxioAdvancedBilling/Models/CancellationRequest.cs` |
 | `DelayedCancellationResponse` | `src/MaxioAdvancedBilling/Models/DelayedCancellationResponse.cs` |
 | `InitiateDelayedCancellationError` | `src/MaxioAdvancedBilling/Errors/InitiateDelayedCancellationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### PauseSubscription
 
@@ -78,7 +78,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<PauseSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -86,7 +86,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 | `PauseRequest` | `src/MaxioAdvancedBilling/Models/PauseRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `PauseSubscriptionError` | `src/MaxioAdvancedBilling/Errors/PauseSubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### PreviewRenewal
 
@@ -95,7 +95,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `RenewalPreviewResponse`
 - **Error**: `ApiException<PreviewRenewalError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -103,7 +103,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 | `RenewalPreviewRequest` | `src/MaxioAdvancedBilling/Models/RenewalPreviewRequest.cs` |
 | `RenewalPreviewResponse` | `src/MaxioAdvancedBilling/Models/RenewalPreviewResponse.cs` |
 | `PreviewRenewalError` | `src/MaxioAdvancedBilling/Errors/PreviewRenewalError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReactivateSubscription
 
@@ -112,7 +112,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<ReactivateSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -120,7 +120,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 | `ReactivateSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/ReactivateSubscriptionRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `ReactivateSubscriptionError` | `src/MaxioAdvancedBilling/Errors/ReactivateSubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ResumeSubscription
 
@@ -130,7 +130,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Query params (wire ← C#)**: `calendar_billing['resumption_charge']` ← `CalendarBillingResumptionCharge`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<ResumeSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -138,7 +138,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 | `ResumptionCharge` | `src/MaxioAdvancedBilling/Models/Enums/ResumptionCharge.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `ResumeSubscriptionError` | `src/MaxioAdvancedBilling/Errors/ResumeSubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RetrySubscription
 
@@ -147,14 +147,14 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<RetrySubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RetrySubscriptionRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionStatus/RetrySubscriptionRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `RetrySubscriptionError` | `src/MaxioAdvancedBilling/Errors/RetrySubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateAutomaticSubscriptionResumption
 
@@ -163,7 +163,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<UpdateAutomaticSubscriptionResumptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -171,5 +171,5 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 | `PauseRequest` | `src/MaxioAdvancedBilling/Models/PauseRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `UpdateAutomaticSubscriptionResumptionError` | `src/MaxioAdvancedBilling/Errors/UpdateAutomaticSubscriptionResumptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

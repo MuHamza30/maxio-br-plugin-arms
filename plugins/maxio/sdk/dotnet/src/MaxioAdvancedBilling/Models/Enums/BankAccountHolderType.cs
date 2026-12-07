@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Defaults to personal
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<BankAccountHolderType>))]
-public sealed record BankAccountHolderType : OpenStringEnum<BankAccountHolderType>
+public sealed class BankAccountHolderType : OpenStringEnum<BankAccountHolderType>
 {
     private BankAccountHolderType(string value) : base(value)
     {

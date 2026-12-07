@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The type of object indicated by the id attribute.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<GroupTargetType>))]
-public sealed record GroupTargetType : OpenStringEnum<GroupTargetType>
+public sealed class GroupTargetType : OpenStringEnum<GroupTargetType>
 {
     private GroupTargetType(string value) : base(value)
     {

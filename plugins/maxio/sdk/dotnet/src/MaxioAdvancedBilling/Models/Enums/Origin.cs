@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// How the grant was created. <c>recurring</c> comes from the wallet's automatic funding schedule (see the wallet's <c>recurring_funding</c> array). <c>manual</c> comes from a one-time grant posted to <see href="$e/Wallet%20Transactions/createWalletTransaction">Create Wallet Transaction</see>. <c>initial_balance</c> comes from a non-zero <c>initial_balance</c> at wallet creation. <c>allowance_increase</c> comes from raising a funding entitlement's allowance while it's already funding a wallet. <c>purchase</c> comes from <see href="$e/Wallet%20Purchases/createWalletPurchase">Create Wallet Purchase</see>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Origin>))]
-public sealed record Origin : OpenStringEnum<Origin>
+public sealed class Origin : OpenStringEnum<Origin>
 {
     private Origin(string value) : base(value)
     {

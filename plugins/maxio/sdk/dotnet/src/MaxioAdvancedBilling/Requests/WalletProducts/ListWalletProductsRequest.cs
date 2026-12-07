@@ -16,7 +16,7 @@ public sealed record ListWalletProductsRequest
     /// <summary>
     /// Restricts the result by status, and overrides <c>include_archived</c> when sent. An unrecognized value falls back to <c>active</c> rather than returning <c>422</c>.
     /// </summary>
-    public Status1? Status { get; init; }
+    public StatusArchived? Status { get; init; }
 
     /// <summary>
     /// Restricts the result to Wallet Products whose name, handle, or unit name contains this substring (case-insensitive).
@@ -26,7 +26,7 @@ public sealed record ListWalletProductsRequest
     /// <summary>
     /// The field to sort results by. An unrecognized value falls back to <c>name</c>.
     /// </summary>
-    public SortBy1 SortBy { get; init; } = SortBy1.Name;
+    public SortByListWalletProducts SortBy { get; init; } = SortByListWalletProducts.Name;
 
     /// <summary>
     /// The sort direction. Anything other than <c>desc</c> is treated as <c>asc</c>.

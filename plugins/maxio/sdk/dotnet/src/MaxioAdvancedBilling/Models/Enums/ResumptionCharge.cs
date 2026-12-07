@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// (For calendar billing subscriptions only) The way that the resumed subscription's charge should be handled
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ResumptionCharge>))]
-public sealed record ResumptionCharge : OpenStringEnum<ResumptionCharge>
+public sealed class ResumptionCharge : OpenStringEnum<ResumptionCharge>
 {
     private ResumptionCharge(string value) : base(value)
     {

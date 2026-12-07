@@ -40,7 +40,11 @@ public record VoidInvoiceEventData
     /// The reason for the void.
     /// </summary>
     [JsonPropertyName("reason")]
-    public required string Reason { get; init; }
+    public required string Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

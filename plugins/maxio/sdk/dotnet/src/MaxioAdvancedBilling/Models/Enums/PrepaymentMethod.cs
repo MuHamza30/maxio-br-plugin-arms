@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<PrepaymentMethod>))]
-public sealed record PrepaymentMethod : OpenStringEnum<PrepaymentMethod>
+public sealed class PrepaymentMethod : OpenStringEnum<PrepaymentMethod>
 {
     private PrepaymentMethod(string value) : base(value)
     {

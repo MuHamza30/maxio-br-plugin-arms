@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// How the wallet came to exist. <c>manual</c> for a wallet created directly with <see href="$e/Wallets/createWallet">Create Wallet</see>. <c>feature</c> for a wallet auto-provisioned because a subscription resolved a usage-limit entitlement whose Feature has <c>wallet_behavior</c> configured.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<WalletOrigin>))]
-public sealed record WalletOrigin : OpenStringEnum<WalletOrigin>
+public sealed class WalletOrigin : OpenStringEnum<WalletOrigin>
 {
     private WalletOrigin(string value) : base(value)
     {

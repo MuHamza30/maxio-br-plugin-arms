@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,7 +10,11 @@ public record UpdateCouponCurrency
     /// ISO code for the site defined currency.
     /// </summary>
     [JsonPropertyName("currency")]
-    public required string Currency { get; init; }
+    public required string Currency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Price for the given currency.

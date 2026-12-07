@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Role for the price.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CurrencyPriceRole>))]
-public sealed record CurrencyPriceRole : OpenStringEnum<CurrencyPriceRole>
+public sealed class CurrencyPriceRole : OpenStringEnum<CurrencyPriceRole>
 {
     private CurrencyPriceRole(string value) : base(value)
     {

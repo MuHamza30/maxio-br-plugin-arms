@@ -24,7 +24,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Signature**: `CreateOffer(CreateOfferOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `OfferResponse`
 - **Error**: `ApiException<CreateOfferError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -32,7 +32,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 | `CreateOfferRequest` | `src/MaxioAdvancedBilling/Models/CreateOfferRequest.cs` |
 | `OfferResponse` | `src/MaxioAdvancedBilling/Models/OfferResponse.cs` |
 | `CreateOfferError` | `src/MaxioAdvancedBilling/Errors/CreateOfferError.cs` |
-| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
+| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
 
 ### ListOffers
 
@@ -41,14 +41,14 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `include_archived` ← `IncludeArchived`
 - **Returns**: `ListOffersResponse`
 - **Error**: `ApiException<ListOffersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ListOffersRequest` | `src/MaxioAdvancedBilling/Requests/Offers/ListOffersRequest.cs` |
 | `ListOffersResponse` | `src/MaxioAdvancedBilling/Models/ListOffersResponse.cs` |
 | `ListOffersError` | `src/MaxioAdvancedBilling/Errors/ListOffersError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadOffer
 

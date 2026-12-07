@@ -33,7 +33,7 @@ public sealed class WalletProducts
     /// Archive Wallet Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ArchiveWalletProductError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class WalletProducts
     /// Create Wallet Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateWalletProductError"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class WalletProducts
     /// List Wallet Products
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductsListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWalletProductsError"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class WalletProducts
     /// Read Wallet Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadWalletProductError"/> when the server returns an error response.</exception>
@@ -149,7 +149,7 @@ public sealed class WalletProducts
     /// Read Wallet Product Usage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductUsageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadWalletProductUsageError"/> when the server returns an error response.</exception>
@@ -176,7 +176,7 @@ public sealed class WalletProducts
     /// Unarchive Wallet Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UnarchiveWalletProductError"/> when the server returns an error response.</exception>
@@ -203,7 +203,7 @@ public sealed class WalletProducts
     /// Update Wallet Product
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletProductResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateWalletProductError"/> when the server returns an error response.</exception>

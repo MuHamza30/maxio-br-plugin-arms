@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -40,4 +42,38 @@ public record ComponentCostData
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ComponentCostData? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ComponentCodeId.ValueEquals(other.ComponentCodeId)
+            && PricePointId.ValueEquals(other.PricePointId)
+            && ProductId.ValueEquals(other.ProductId)
+            && Quantity.ValueEquals(other.Quantity)
+            && Amount.ValueEquals(other.Amount)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && Tiers.ValueEquals(other.Tiers)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ComponentCodeId);
+        hash.AddValue(PricePointId);
+        hash.AddValue(ProductId);
+        hash.AddValue(Quantity);
+        hash.AddValue(Amount);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(Tiers);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

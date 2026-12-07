@@ -8,11 +8,13 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The type of card used.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CardType>))]
-public sealed record CardType : OpenStringEnum<CardType>
+public sealed class CardType : OpenStringEnum<CardType>
 {
     private CardType(string value) : base(value)
     {
     }
+
+    public static readonly CardType Member = new("");
 
     public static readonly CardType Visa = new("visa");
 
@@ -86,7 +88,8 @@ public sealed record CardType : OpenStringEnum<CardType>
 
     public static readonly CardType Laser = new("laser");
 
-    public TResult Match<TResult>(Func<TResult> onVisa,
+    public TResult Match<TResult>(Func<TResult> onMember,
+        Func<TResult> onVisa,
         Func<TResult> onMaster,
         Func<TResult> onElo,
         Func<TResult> onCabal,
@@ -125,6 +128,7 @@ public sealed record CardType : OpenStringEnum<CardType>
         Func<string, TResult> otherwise) =>
         this switch
         {
+            _ when this == Member => onMember(),
             _ when this == Visa => onVisa(),
             _ when this == Master => onMaster(),
             _ when this == Elo => onElo(),
@@ -164,7 +168,8 @@ public sealed record CardType : OpenStringEnum<CardType>
             _ => otherwise(Value)
         };
 
-    public void Match(Action onVisa,
+    public void Match(Action onMember,
+        Action onVisa,
         Action onMaster,
         Action onElo,
         Action onCabal,
@@ -202,7 +207,8 @@ public sealed record CardType : OpenStringEnum<CardType>
         Action onLaser,
         Action<string> otherwise)
     {
-        if (this == Visa) onVisa();
+        if (this == Member) onMember();
+        else if (this == Visa) onVisa();
         else if (this == Master) onMaster();
         else if (this == Elo) onElo();
         else if (this == Cabal) onCabal();

@@ -30,5 +30,5 @@ public sealed record ListWalletsRequest
     /// <summary>
     /// Restricts the result by wallet status. An unrecognized value returns <c>422</c> rather than being silently ignored.
     /// </summary>
-    public Status2? Status { get; init; }
+    public StatusListWallets? Status { get; init; }
 }

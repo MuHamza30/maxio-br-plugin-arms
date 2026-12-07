@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Servers;
 
 [JsonConverter(typeof(StringEnumConverter<ServerEnvironment>))]
-public sealed record ServerEnvironment : ClosedStringEnum<ServerEnvironment>
+public sealed class ServerEnvironment : ClosedStringEnum<ServerEnvironment>
 {
     private ServerEnvironment(string value) : base(value)
     {

@@ -34,7 +34,11 @@ public record Prepayment
 
     [JsonPropertyName("memo")]
     [MinLength(1)]
-    public required string Memo { get; init; }
+    public required string Memo
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The payment type of the prepayment.

@@ -19,7 +19,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<InvoiceConsolidationLevel>))]
-public sealed record InvoiceConsolidationLevel : OpenStringEnum<InvoiceConsolidationLevel>
+public sealed class InvoiceConsolidationLevel : OpenStringEnum<InvoiceConsolidationLevel>
 {
     private InvoiceConsolidationLevel(string value) : base(value)
     {

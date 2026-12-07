@@ -9,40 +9,41 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class CreateSubscriptionGroupError : ApiError
 {
-    private readonly Optional<SubscriptionGroupCreateErrorResponse1> _subscriptionGroupCreateErrorResponse1Value;
+    private readonly Optional<SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup> _subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue;
 
-    private CreateSubscriptionGroupError(Optional<SubscriptionGroupCreateErrorResponse1> subscriptionGroupCreateErrorResponse1Value,
+    private CreateSubscriptionGroupError(Optional<SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup> subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _subscriptionGroupCreateErrorResponse1Value = subscriptionGroupCreateErrorResponse1Value;
+        _subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue =
+            subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue;
     }
 
-    private static CreateSubscriptionGroupError AsSubscriptionGroupCreateErrorResponse1(SubscriptionGroupCreateErrorResponse1 value) =>
-        new(Optional<SubscriptionGroupCreateErrorResponse1>.Some(value), default);
+    private static CreateSubscriptionGroupError AsSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup value) =>
+        new(Optional<SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup>.Some(value), default);
 
     private static CreateSubscriptionGroupError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSubscriptionGroupCreateErrorResponse1([NotNullWhen(true)] out SubscriptionGroupCreateErrorResponse1? value) =>
-        _subscriptionGroupCreateErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup([NotNullWhen(true)] out SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup? value) =>
+        _subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SubscriptionGroupCreateErrorResponse1, TResult> onSubscriptionGroupCreateErrorResponse1,
+    public TResult Match<TResult>(Func<SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup, TResult> onSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSubscriptionGroupCreateErrorResponse1(
-                out var subscriptionGroupCreateErrorResponse1Value) => onSubscriptionGroupCreateErrorResponse1(
-                subscriptionGroupCreateErrorResponse1Value),
+            _ when TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(
+                out var subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue) => onSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(
+                subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(CreateSubscriptionGroupError)} holds no value.")
         };
 
-    public void Match(Action<SubscriptionGroupCreateErrorResponse1> onSubscriptionGroupCreateErrorResponse1,
+    public void Match(Action<SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup> onSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup,
         Action<RawError> otherwise)
     {
-        if (TryGetSubscriptionGroupCreateErrorResponse1(
-            out var subscriptionGroupCreateErrorResponse1Value)) onSubscriptionGroupCreateErrorResponse1(
-            subscriptionGroupCreateErrorResponse1Value);
+        if (TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(
+            out var subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue)) onSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(
+            subscriptionGroupCreateErrorResponseCreateSubscriptionGroupValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CreateSubscriptionGroupError)} holds no value.");
     }
@@ -50,7 +51,8 @@ public sealed class CreateSubscriptionGroupError : ApiError
     private static Task<CreateSubscriptionGroupError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<SubscriptionGroupCreateErrorResponse1>().As(AsSubscriptionGroupCreateErrorResponse1),
+            422 => response.Json<SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup>().As(
+                AsSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup),
             _ => response.RawBody().As(AsFallback)
         };
 

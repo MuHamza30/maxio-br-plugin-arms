@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Behavior at the hard-stop boundary. <c>discard</c> drains the wallet to zero and rejects the excess (the default). <c>allow_negative</c> deducts the full amount, letting the balance go negative. The excess past the wallet's grants is booked as an overdraft ledger row with <c>grant_id</c> set to <c>null</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<WalletHardStopOverflow>))]
-public sealed record WalletHardStopOverflow : OpenStringEnum<WalletHardStopOverflow>
+public sealed class WalletHardStopOverflow : OpenStringEnum<WalletHardStopOverflow>
 {
     private WalletHardStopOverflow(string value) : base(value)
     {

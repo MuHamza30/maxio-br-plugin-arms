@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Used for sorting results.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SortingDirection>))]
-public sealed record SortingDirection : OpenStringEnum<SortingDirection>
+public sealed class SortingDirection : OpenStringEnum<SortingDirection>
 {
     private SortingDirection(string value) : base(value)
     {

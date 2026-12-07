@@ -12,25 +12,41 @@ namespace MaxioAdvancedBilling.Models;
 public record ApplyPaymentEventData
 {
     [JsonPropertyName("consolidation_level")]
-    public required InvoiceConsolidationLevel ConsolidationLevel { get; init; }
+    public required InvoiceConsolidationLevel ConsolidationLevel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The payment memo
     /// </summary>
     [JsonPropertyName("memo")]
-    public required string Memo { get; init; }
+    public required string Memo
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The full, original amount of the payment transaction as a string in full units. Incoming payments can be split amongst several invoices, which will result in a <c>applied_amount</c> less than the <c>original_amount</c>. Example: A $100.99 payment, of which $40.11 is applied to this invoice, will have an <c>original_amount</c> of <c>"100.99"</c>.
     /// </summary>
     [JsonPropertyName("original_amount")]
-    public required string OriginalAmount { get; init; }
+    public required string OriginalAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The amount of the payment applied to this invoice. Incoming payments can be split amongst several invoices, which will result in a <c>applied_amount</c> less than the <c>original_amount</c>. Example: A $100.99 payment, of which $40.11 is applied to this invoice, will have an <c>applied_amount</c> of <c>"40.11"</c>.
     /// </summary>
     [JsonPropertyName("applied_amount")]
-    public required string AppliedAmount { get; init; }
+    public required string AppliedAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The time the payment was applied, in ISO 8601 format, i.e. "2019-06-07T17:20:06Z"
@@ -42,7 +58,11 @@ public record ApplyPaymentEventData
     /// A nested data structure detailing the method of payment
     /// </summary>
     [JsonPropertyName("payment_method")]
-    public required InvoiceEventPayment PaymentMethod { get; init; }
+    public required InvoiceEventPayment PaymentMethod
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The Chargify id of the original payment

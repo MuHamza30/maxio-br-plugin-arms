@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
@@ -11,7 +12,11 @@ public record Purchase
     /// The number of wallet units to purchase, as a decimal string with at most 8 fractional digits. Send fractional values as strings: a JSON number with a decimal point is rejected with <c>422</c>, because a double-precision float may already have lost precision before the request arrives.
     /// </summary>
     [JsonPropertyName("quantity")]
-    public required Quantity4 Quantity { get; init; }
+    public required QuantityPurchase Quantity
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The price point to purchase at. Must belong to the wallet's billing product. Defaults to the <c>price_point_id</c> set on the wallet.

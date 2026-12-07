@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models.OneOf;
@@ -127,6 +128,73 @@ public record InvoiceEventPayment
             paymentMethodPaypalValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(InvoiceEventPayment)} holds no value.");
+    }
+
+    public virtual bool Equals(InvoiceEventPayment? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetPaymentMethodApplePay(out var value) => other.TryGetPaymentMethodApplePay(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPaymentMethodBankAccount(out var value) => other.TryGetPaymentMethodBankAccount(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPaymentMethodCreditCard(out var value) => other.TryGetPaymentMethodCreditCard(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPaymentMethodExternal(out var value) => other.TryGetPaymentMethodExternal(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPaymentMethodPaypal(out var value) => other.TryGetPaymentMethodPaypal(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetPaymentMethodApplePay(out var paymentMethodApplePayValue))
+        {
+            hash.Add(0);
+            hash.AddValue(paymentMethodApplePayValue);
+        }
+        else if (TryGetPaymentMethodBankAccount(out var paymentMethodBankAccountValue))
+        {
+            hash.Add(1);
+            hash.AddValue(paymentMethodBankAccountValue);
+        }
+        else if (TryGetPaymentMethodCreditCard(out var paymentMethodCreditCardValue))
+        {
+            hash.Add(2);
+            hash.AddValue(paymentMethodCreditCardValue);
+        }
+        else if (TryGetPaymentMethodExternal(out var paymentMethodExternalValue))
+        {
+            hash.Add(3);
+            hash.AddValue(paymentMethodExternalValue);
+        }
+        else if (TryGetPaymentMethodPaypal(out var paymentMethodPaypalValue))
+        {
+            hash.Add(4);
+            hash.AddValue(paymentMethodPaypalValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(5);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

@@ -11,7 +11,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// 3. <b>catalog</b>: a price point that is <b>not</b> marked as a default price for a certain product and is <b>not</b> a custom one.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PricePointType>))]
-public sealed record PricePointType : OpenStringEnum<PricePointType>
+public sealed class PricePointType : OpenStringEnum<PricePointType>
 {
     private PricePointType(string value) : base(value)
     {

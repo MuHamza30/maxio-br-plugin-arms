@@ -13,7 +13,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `SubscriptionId`
 - **Returns**: `InvoiceResponse`
 - **Error**: `ApiException<CreateInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `CreateInvoiceRequest` | `src/MaxioAdvancedBilling/Models/CreateInvoiceRequest.cs` |
 | `InvoiceResponse` | `src/MaxioAdvancedBilling/Models/InvoiceResponse.cs` |
 | `CreateInvoiceError` | `src/MaxioAdvancedBilling/Errors/CreateInvoiceError.cs` |
-| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
+| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
 
 ### DeleteInvoice
 
@@ -30,13 +30,13 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `SubscriptionId`, `Uid`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<DeleteInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeleteInvoiceRequest` | `src/MaxioAdvancedBilling/Requests/Invoices/DeleteInvoiceRequest.cs` |
 | `DeleteInvoiceError` | `src/MaxioAdvancedBilling/Errors/DeleteInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### IssueInvoice
 
@@ -45,7 +45,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `Invoice`
 - **Error**: `ApiException<IssueInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -53,7 +53,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `IssueInvoiceRequest` | `src/MaxioAdvancedBilling/Models/IssueInvoiceRequest.cs` |
 | `Invoice` | `src/MaxioAdvancedBilling/Models/Invoice.cs` |
 | `IssueInvoiceError` | `src/MaxioAdvancedBilling/Errors/IssueInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListConsolidatedInvoiceSegments
 
@@ -123,14 +123,14 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `CustomerChangesPreviewResponse`
 - **Error**: `ApiException<PreviewCustomerInformationChangesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `PreviewCustomerInformationChangesRequest` | `src/MaxioAdvancedBilling/Requests/Invoices/PreviewCustomerInformationChangesRequest.cs` |
 | `CustomerChangesPreviewResponse` | `src/MaxioAdvancedBilling/Models/CustomerChangesPreviewResponse.cs` |
 | `PreviewCustomerInformationChangesError` | `src/MaxioAdvancedBilling/Errors/PreviewCustomerInformationChangesError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadCreditNote
 
@@ -165,7 +165,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `Invoice`
 - **Error**: `ApiException<RecordPaymentForInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -173,7 +173,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `CreateInvoicePaymentRequest` | `src/MaxioAdvancedBilling/Models/CreateInvoicePaymentRequest.cs` |
 | `Invoice` | `src/MaxioAdvancedBilling/Models/Invoice.cs` |
 | `RecordPaymentForInvoiceError` | `src/MaxioAdvancedBilling/Errors/RecordPaymentForInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RecordPaymentForMultipleInvoices
 
@@ -181,7 +181,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `RecordPaymentForMultipleInvoices(RecordPaymentForMultipleInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `MultiInvoicePaymentResponse`
 - **Error**: `ApiException<RecordPaymentForMultipleInvoicesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -189,7 +189,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `CreateMultiInvoicePaymentRequest` | `src/MaxioAdvancedBilling/Models/CreateMultiInvoicePaymentRequest.cs` |
 | `MultiInvoicePaymentResponse` | `src/MaxioAdvancedBilling/Models/MultiInvoicePaymentResponse.cs` |
 | `RecordPaymentForMultipleInvoicesError` | `src/MaxioAdvancedBilling/Errors/RecordPaymentForMultipleInvoicesError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RecordPaymentForSubscription
 
@@ -198,7 +198,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `SubscriptionId`
 - **Returns**: `RecordPaymentResponse`
 - **Error**: `ApiException<RecordPaymentForSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -206,7 +206,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `RecordPaymentRequest` | `src/MaxioAdvancedBilling/Models/RecordPaymentRequest.cs` |
 | `RecordPaymentResponse` | `src/MaxioAdvancedBilling/Models/RecordPaymentResponse.cs` |
 | `RecordPaymentForSubscriptionError` | `src/MaxioAdvancedBilling/Errors/RecordPaymentForSubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RefundInvoice
 
@@ -215,7 +215,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `Invoice`
 - **Error**: `ApiException<RefundInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -223,7 +223,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `RefundInvoiceRequest` | `src/MaxioAdvancedBilling/Models/RefundInvoiceRequest.cs` |
 | `Invoice` | `src/MaxioAdvancedBilling/Models/Invoice.cs` |
 | `RefundInvoiceError` | `src/MaxioAdvancedBilling/Errors/RefundInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReopenInvoice
 
@@ -232,14 +232,14 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `Invoice`
 - **Error**: `ApiException<ReopenInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetObject(out object? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetObject(out object? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ReopenInvoiceRequest` | `src/MaxioAdvancedBilling/Requests/Invoices/ReopenInvoiceRequest.cs` |
 | `Invoice` | `src/MaxioAdvancedBilling/Models/Invoice.cs` |
 | `ReopenInvoiceError` | `src/MaxioAdvancedBilling/Errors/ReopenInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### SendInvoice
 
@@ -248,14 +248,14 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<SendInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SendInvoiceOperationRequest` | `src/MaxioAdvancedBilling/Requests/Invoices/SendInvoiceOperationRequest.cs` |
 | `SendInvoiceRequest` | `src/MaxioAdvancedBilling/Models/SendInvoiceRequest.cs` |
 | `SendInvoiceError` | `src/MaxioAdvancedBilling/Errors/SendInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateCustomerInformation
 
@@ -264,14 +264,14 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `Invoice`
 - **Error**: `ApiException<UpdateCustomerInformationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `UpdateCustomerInformationRequest` | `src/MaxioAdvancedBilling/Requests/Invoices/UpdateCustomerInformationRequest.cs` |
 | `Invoice` | `src/MaxioAdvancedBilling/Models/Invoice.cs` |
 | `UpdateCustomerInformationError` | `src/MaxioAdvancedBilling/Errors/UpdateCustomerInformationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateInvoice
 
@@ -280,7 +280,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `SubscriptionId`, `Uid`
 - **Returns**: `InvoiceResponse`
 - **Error**: `ApiException<UpdateInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [404] · `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404] · `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -288,8 +288,8 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `UpdateInvoiceRequest` | `src/MaxioAdvancedBilling/Models/UpdateInvoiceRequest.cs` |
 | `InvoiceResponse` | `src/MaxioAdvancedBilling/Models/InvoiceResponse.cs` |
 | `UpdateInvoiceError` | `src/MaxioAdvancedBilling/Errors/UpdateInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
-| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
+| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
 
 ### VoidInvoice
 
@@ -298,7 +298,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `Uid`
 - **Returns**: `Invoice`
 - **Error**: `ApiException<VoidInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetObject(out object? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetObject(out object? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -306,5 +306,5 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 | `VoidInvoiceRequest` | `src/MaxioAdvancedBilling/Models/VoidInvoiceRequest.cs` |
 | `Invoice` | `src/MaxioAdvancedBilling/Models/Invoice.cs` |
 | `VoidInvoiceError` | `src/MaxioAdvancedBilling/Errors/VoidInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

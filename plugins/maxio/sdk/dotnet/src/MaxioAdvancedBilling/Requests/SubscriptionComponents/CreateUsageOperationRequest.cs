@@ -16,7 +16,7 @@ public sealed record CreateUsageOperationRequest
     /// <summary>
     /// Either the Advanced Billing id for the component or the component's handle prefixed by <c>handle:</c>
     /// </summary>
-    public required ComponentIdModel ComponentId { get; init; }
+    public required ComponentIdCloneComponentPricePoint ComponentId { get; init; }
 
     public CreateUsageRequest? Body { get; init; }
 }

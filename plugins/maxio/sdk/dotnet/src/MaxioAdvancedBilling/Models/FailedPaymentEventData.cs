@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -29,7 +30,11 @@ public record FailedPaymentEventData
     public string? Memo { get; init; }
 
     [JsonPropertyName("payment_method")]
-    public required InvoicePaymentMethodType PaymentMethod { get; init; }
+    public required InvoicePaymentMethodType PaymentMethod
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The transaction ID of the failed payment.

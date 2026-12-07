@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -12,7 +13,11 @@ public record UpdateInvoiceRequest
     /// Attributes of a draft ad hoc invoice which can be updated. Only the submitted attributes are changed.
     /// </summary>
     [JsonPropertyName("invoice")]
-    public required UpdateInvoice Invoice { get; init; }
+    public required UpdateInvoice Invoice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -171,4 +172,70 @@ public record DebitNote
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(DebitNote? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uid.ValueEquals(other.Uid)
+            && SiteId.ValueEquals(other.SiteId)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && Number.ValueEquals(other.Number)
+            && SequenceNumber.ValueEquals(other.SequenceNumber)
+            && OriginCreditNoteUid.ValueEquals(other.OriginCreditNoteUid)
+            && OriginCreditNoteNumber.ValueEquals(other.OriginCreditNoteNumber)
+            && IssueDate.ValueEquals(other.IssueDate)
+            && AppliedDate.ValueEquals(other.AppliedDate)
+            && DueDate.ValueEquals(other.DueDate)
+            && Status.ValueEquals(other.Status)
+            && Memo.ValueEquals(other.Memo)
+            && Role.ValueEquals(other.Role)
+            && Currency.ValueEquals(other.Currency)
+            && Seller.ValueEquals(other.Seller)
+            && Customer.ValueEquals(other.Customer)
+            && BillingAddress.ValueEquals(other.BillingAddress)
+            && ShippingAddress.ValueEquals(other.ShippingAddress)
+            && LineItems.ValueEquals(other.LineItems)
+            && Discounts.ValueEquals(other.Discounts)
+            && Taxes.ValueEquals(other.Taxes)
+            && Refunds.ValueEquals(other.Refunds)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uid);
+        hash.AddValue(SiteId);
+        hash.AddValue(CustomerId);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(Number);
+        hash.AddValue(SequenceNumber);
+        hash.AddValue(OriginCreditNoteUid);
+        hash.AddValue(OriginCreditNoteNumber);
+        hash.AddValue(IssueDate);
+        hash.AddValue(AppliedDate);
+        hash.AddValue(DueDate);
+        hash.AddValue(Status);
+        hash.AddValue(Memo);
+        hash.AddValue(Role);
+        hash.AddValue(Currency);
+        hash.AddValue(Seller);
+        hash.AddValue(Customer);
+        hash.AddValue(BillingAddress);
+        hash.AddValue(ShippingAddress);
+        hash.AddValue(LineItems);
+        hash.AddValue(Discounts);
+        hash.AddValue(Taxes);
+        hash.AddValue(Refunds);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

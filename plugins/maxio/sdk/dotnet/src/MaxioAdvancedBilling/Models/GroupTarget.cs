@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -13,7 +14,11 @@ public record GroupTarget
     /// The type of object indicated by the id attribute.
     /// </summary>
     [JsonPropertyName("type")]
-    public required GroupTargetType Type { get; init; }
+    public required GroupTargetType Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The id of the target customer or subscription to group the existing subscription with. Ignored and should not be included if type is "self", "parent", or "eldest".

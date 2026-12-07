@@ -13,7 +13,7 @@ Accessor: `client.WalletPurchases` · Source: `src/MaxioAdvancedBilling/Api/Wall
   - required: `WalletId`
 - **Returns**: `WalletPurchaseResultResponse`
 - **Error**: `ApiException<CreateWalletPurchaseError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponse1([NotNullWhen(true)] out WalletErrorResponse1? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.WalletPurchases` · Source: `src/MaxioAdvancedBilling/Api/Wall
 | `CreateWalletPurchaseRequest` | `src/MaxioAdvancedBilling/Models/CreateWalletPurchaseRequest.cs` |
 | `WalletPurchaseResultResponse` | `src/MaxioAdvancedBilling/Models/WalletPurchaseResultResponse.cs` |
 | `CreateWalletPurchaseError` | `src/MaxioAdvancedBilling/Errors/CreateWalletPurchaseError.cs` |
-| `WalletErrorResponse1` | `src/MaxioAdvancedBilling/Models/WalletErrorResponse1.cs` |
+| `WalletErrorResponseModel` | `src/MaxioAdvancedBilling/Models/WalletErrorResponseModel.cs` |
 
 ### PreviewWalletPurchase
 
@@ -30,7 +30,7 @@ Accessor: `client.WalletPurchases` · Source: `src/MaxioAdvancedBilling/Api/Wall
   - required: `WalletId`
 - **Returns**: `WalletPurchasePreviewResponse`
 - **Error**: `ApiException<PreviewWalletPurchaseError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponse1([NotNullWhen(true)] out WalletErrorResponse1? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -38,5 +38,5 @@ Accessor: `client.WalletPurchases` · Source: `src/MaxioAdvancedBilling/Api/Wall
 | `CreateWalletPurchaseRequest` | `src/MaxioAdvancedBilling/Models/CreateWalletPurchaseRequest.cs` |
 | `WalletPurchasePreviewResponse` | `src/MaxioAdvancedBilling/Models/WalletPurchasePreviewResponse.cs` |
 | `PreviewWalletPurchaseError` | `src/MaxioAdvancedBilling/Errors/PreviewWalletPurchaseError.cs` |
-| `WalletErrorResponse1` | `src/MaxioAdvancedBilling/Models/WalletErrorResponse1.cs` |
+| `WalletErrorResponseModel` | `src/MaxioAdvancedBilling/Models/WalletErrorResponseModel.cs` |
 

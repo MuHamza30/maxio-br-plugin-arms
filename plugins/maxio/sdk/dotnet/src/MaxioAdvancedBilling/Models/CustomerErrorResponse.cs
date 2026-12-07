@@ -8,7 +8,7 @@ public record CustomerErrorResponse
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("errors")]
-    public Errors1? Errors { get; init; }
+    public ErrorsCustomerErrorResponse? Errors { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

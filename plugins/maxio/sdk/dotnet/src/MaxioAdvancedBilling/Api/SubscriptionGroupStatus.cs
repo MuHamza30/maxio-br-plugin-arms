@@ -33,7 +33,7 @@ public sealed class SubscriptionGroupStatus
     /// Cancel Delayed Group Cancellation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelDelayedCancellationForGroupError"/> when the server returns an error response.</exception>
@@ -63,7 +63,7 @@ public sealed class SubscriptionGroupStatus
     /// Cancel Grouped Subscriptions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelSubscriptionsInGroupError"/> when the server returns an error response.</exception>
@@ -93,7 +93,7 @@ public sealed class SubscriptionGroupStatus
     /// Initiate Delayed Group Cancellation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="InitiateDelayedCancellationForGroupError"/> when the server returns an error response.</exception>
@@ -123,7 +123,7 @@ public sealed class SubscriptionGroupStatus
     /// Reactivate / Resume Subscription Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ReactivateSubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReactivateSubscriptionGroupError"/> when the server returns an error response.</exception>

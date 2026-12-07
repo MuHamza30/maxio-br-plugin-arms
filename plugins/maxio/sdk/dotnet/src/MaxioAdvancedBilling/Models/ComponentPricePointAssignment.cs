@@ -12,7 +12,7 @@ public record ComponentPricePointAssignment
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price_point")]
-    public PricePoint2? PricePoint { get; init; }
+    public PricePointComponentPricePointAssignment? PricePoint { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -13,14 +13,14 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
   - required: `ProductId`
 - **Returns**: `ProductResponse`
 - **Error**: `ApiException<ArchiveProductError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ArchiveProductRequest` | `src/MaxioAdvancedBilling/Requests/Products/ArchiveProductRequest.cs` |
 | `ProductResponse` | `src/MaxioAdvancedBilling/Models/ProductResponse.cs` |
 | `ArchiveProductError` | `src/MaxioAdvancedBilling/Errors/ArchiveProductError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateProduct
 
@@ -29,7 +29,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
   - required: `ProductFamilyId`
 - **Returns**: `ProductResponse`
 - **Error**: `ApiException<CreateProductError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -37,7 +37,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 | `CreateOrUpdateProductRequest` | `src/MaxioAdvancedBilling/Models/CreateOrUpdateProductRequest.cs` |
 | `ProductResponse` | `src/MaxioAdvancedBilling/Models/ProductResponse.cs` |
 | `CreateProductError` | `src/MaxioAdvancedBilling/Errors/CreateProductError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListProducts
 
@@ -89,7 +89,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
   - required: `ProductId`
 - **Returns**: `ProductResponse`
 - **Error**: `ApiException<UpdateProductError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -97,5 +97,5 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 | `CreateOrUpdateProductRequest` | `src/MaxioAdvancedBilling/Models/CreateOrUpdateProductRequest.cs` |
 | `ProductResponse` | `src/MaxioAdvancedBilling/Models/ProductResponse.cs` |
 | `UpdateProductError` | `src/MaxioAdvancedBilling/Errors/UpdateProductError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

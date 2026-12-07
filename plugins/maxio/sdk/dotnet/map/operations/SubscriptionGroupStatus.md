@@ -13,13 +13,13 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
   - required: `Uid`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<CancelDelayedCancellationForGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CancelDelayedCancellationForGroupRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionGroupStatus/CancelDelayedCancellationForGroupRequest.cs` |
 | `CancelDelayedCancellationForGroupError` | `src/MaxioAdvancedBilling/Errors/CancelDelayedCancellationForGroupError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CancelSubscriptionsInGroup
 
@@ -28,14 +28,14 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
   - required: `Uid`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<CancelSubscriptionsInGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CancelSubscriptionsInGroupRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionGroupStatus/CancelSubscriptionsInGroupRequest.cs` |
 | `CancelGroupedSubscriptionsRequest` | `src/MaxioAdvancedBilling/Models/CancelGroupedSubscriptionsRequest.cs` |
 | `CancelSubscriptionsInGroupError` | `src/MaxioAdvancedBilling/Errors/CancelSubscriptionsInGroupError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### InitiateDelayedCancellationForGroup
 
@@ -44,13 +44,13 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
   - required: `Uid`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<InitiateDelayedCancellationForGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `InitiateDelayedCancellationForGroupRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionGroupStatus/InitiateDelayedCancellationForGroupRequest.cs` |
 | `InitiateDelayedCancellationForGroupError` | `src/MaxioAdvancedBilling/Errors/InitiateDelayedCancellationForGroupError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReactivateSubscriptionGroup
 
@@ -59,7 +59,7 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
   - required: `Uid`
 - **Returns**: `ReactivateSubscriptionGroupResponse`
 - **Error**: `ApiException<ReactivateSubscriptionGroupError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -67,5 +67,5 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
 | `ReactivateSubscriptionGroupRequest` | `src/MaxioAdvancedBilling/Models/ReactivateSubscriptionGroupRequest.cs` |
 | `ReactivateSubscriptionGroupResponse` | `src/MaxioAdvancedBilling/Models/ReactivateSubscriptionGroupResponse.cs` |
 | `ReactivateSubscriptionGroupError` | `src/MaxioAdvancedBilling/Errors/ReactivateSubscriptionGroupError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

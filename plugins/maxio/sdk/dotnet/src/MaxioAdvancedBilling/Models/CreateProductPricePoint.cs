@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -10,7 +11,11 @@ public record CreateProductPricePoint
     /// The product price point name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The product price point API handle
@@ -35,7 +40,11 @@ public record CreateProductPricePoint
     /// A string representing the interval unit for this product price point, either month or day
     /// </summary>
     [JsonPropertyName("interval_unit")]
-    public required IntervalUnit IntervalUnit { get; init; }
+    public required IntervalUnit IntervalUnit
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The product price point trial price, in integer cents

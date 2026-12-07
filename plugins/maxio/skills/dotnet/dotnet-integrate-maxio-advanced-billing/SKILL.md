@@ -1,6 +1,6 @@
 ---
 name: "dotnet-integrate-maxio-advanced-billing"
-description: "MANDATORY FIRST STEP for any Maxio Advanced Billing .NET SDK work in C#: integrating Maxio Advanced Billing, or a Maxio Advanced Billing .NET SDK call that errors or behaves unexpectedly. Load it before opening the SDK map or touching any project file — it sets the plan-first workflow (maxio-advanced-billing-plan.md before any code) and the map-grounding rules. .NET/C# only; never load it for another language."
+description: "MANDATORY FIRST STEP for any Maxio Advanced Billing .NET SDK work in C#: integrating Maxio Advanced Billing, upgrading existing code to a new Maxio Advanced Billing .NET SDK version, or a Maxio Advanced Billing .NET SDK call that errors or behaves unexpectedly. Load it before opening the SDK map or touching any project file — it sets the plan-first workflow (maxio-advanced-billing-plan.md before any code) and the map-grounding rules. .NET/C# only; never load it for another language."
 ---
 
 # Maxio Advanced Billing .NET SDK — Workflow (map + skills)
@@ -31,6 +31,9 @@ However you start it:
 
 ## Workflow
 
+**If the task upgrades existing code to a new SDK version**, load `dotnet-upgrade-maxio-advanced-billing` before you edit anything and follow it.
+It sets the upgrade workflow; the plan-first flow below is for new implementation work.
+
 **If the user opens with a reported SDK error or unexpected Maxio Advanced Billing behaviour** (not new feature work), go straight to *Step 4 — Fixing SDK errors* below — do not run the plan-first flow for a bug report. Otherwise, for implementation work:
 
 ### Step 1 — Plan first: the planner writes `maxio-advanced-billing-plan.md` (always, for any implementation work)
@@ -45,6 +48,7 @@ Your FIRST action, once you have reached the SDK source (the one prerequisite be
 2. From the index, open the **operations pages** for every controller in scope — take signatures (the request record each operation takes, and its required members), return types, error case (A: typed `ApiException<{Operation}Error>` with its `TryGet…` accessors and payload type / B: `ApiException<RawError>`), and pagination — remembering that a block silent on a defaults-table point means the default applies. Where an operation's *semantics* decide what you must pass, that prose is the method's XML `<remarks>` in the `Api/` file the page names, and the per-member docs on its request record: read it there.
 3. Open, scoped, the **declaring source file** for every request/response model you will reference — the operation's **Type sources** table names it — and take field names WITH their `[JsonPropertyName]` wire names, `required` flags, nullability, and the envelope shape. Enum value lists and union accessors come from their declaring files the same way.
 4. Map each in-scope step to the companion skill that governs it, as a trap note (format in §3 below).
+5. **Consult `<plugin-root>/business-rules/` for business knowledge the map does not carry** (the plugin root is the directory holding `skills/`): every business rule Maxio Advanced Billing's own spec and docs state, as Markdown. Open `rules.md`, its index; read `every-request.md`, `background.md` where the scope relies on something Maxio Advanced Billing does on its own (renewals, retries, webhooks), and, under `operations/`, the section for every operation in scope, headed with its route. Plan for each rule that applies to the scope where it changes the plan (a step in §1, the fields a request must carry, or a Blocker in §6 where the plan makes a call Maxio Advanced Billing would refuse) and name the rule's id there. The rules are the source for how Maxio Advanced Billing behaves; the map stays the source for SDK contracts.
 
 #### Prerequisites
 
@@ -88,7 +92,7 @@ The CONTRACT SHEET also carries a **CROSS-OPERATION INVARIANTS** table, directly
 | # | Concern | The decision the plan must record |
 | --- | --- | --- |
 | 1 | **Credential fail-fast** | Where credentials are bound — code, the SDK's own environment variables, a provider or `IConfiguration` — and that the host refuses to start when one is missing or blank, rather than discovering it as an `AuthSchemeException` on the first call in production. The check follows the source: the SDK's variable itself when that supplies the credential, the provider's own source when a provider does. A multi-part credential needs **every** part checked, because a blank part is not a missing one. |
-| 2 | **Secret sourcing & rotation** | Where the secret comes from, and that the DI registration builds the options object **once at registration** and captures it in the singleton — so a rotated secret does not take effect until the process restarts. If rotation without a restart is required, say how. |
+| 2 | **Secret sourcing & rotation** | Where the secret comes from, and that the DI registration builds the options object **once, when the client is first resolved**, and captures it in the singleton — so a rotated secret does not take effect until the process restarts. If rotation without a restart is required, say how. |
 | 3 | **Total timeout budget** | The number the caller actually gets, not the knob — state the budget and where it is enforced. What `Timeout` bounds, and what bounds a whole call: `dotnet-configuration-resilience`. |
 | 4 | **Write-retry ownership** | Which of the scope's writes the SDK may resend and which it may not — the retried verbs are under *Retries* in `dotnet-configuration-resilience`. |
 | 5 | **Idempotency & ambiguous writes** | For each write in scope: its real key — a member of its request record (*Idempotency* in `dotnet-getting-started`) — or that none exists, and then its reconciliation path. The `Idempotency-Key` header every non-GET call sends is **not** a key and must not be cited as one. |

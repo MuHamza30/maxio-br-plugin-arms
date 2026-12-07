@@ -67,6 +67,50 @@ public record Metafields
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(Metafields)} holds no value.");
     }
+
+    public virtual bool Equals(Metafields? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetCreateMetafield(out var value) => other.TryGetCreateMetafield(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetListOfCreateMetafield(out var value) => other.TryGetListOfCreateMetafield(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetCreateMetafield(out var createMetafieldValue))
+        {
+            hash.Add(0);
+            hash.AddValue(createMetafieldValue);
+        }
+        else if (TryGetListOfCreateMetafield(out var listOfCreateMetafieldValue))
+        {
+            hash.Add(1);
+            hash.AddValue(listOfCreateMetafieldValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class MetafieldsConverter : JsonConverter<Metafields>

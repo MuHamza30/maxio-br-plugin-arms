@@ -9,20 +9,20 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class UpdatePaymentProfileError : ApiError
 {
-    private readonly Optional<ErrorStringMapResponse1> _errorStringMapResponse1Value;
+    private readonly Optional<ErrorStringMapResponseModel> _errorStringMapResponseModelValue;
 
     private readonly Optional<RawError> _noContentValue;
 
-    private UpdatePaymentProfileError(Optional<ErrorStringMapResponse1> errorStringMapResponse1Value,
+    private UpdatePaymentProfileError(Optional<ErrorStringMapResponseModel> errorStringMapResponseModelValue,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorStringMapResponse1Value = errorStringMapResponse1Value;
+        _errorStringMapResponseModelValue = errorStringMapResponseModelValue;
         _noContentValue = noContentValue;
     }
 
-    private static UpdatePaymentProfileError AsErrorStringMapResponse1(ErrorStringMapResponse1 value) =>
-        new(Optional<ErrorStringMapResponse1>.Some(value), default, default);
+    private static UpdatePaymentProfileError AsErrorStringMapResponseModel(ErrorStringMapResponseModel value) =>
+        new(Optional<ErrorStringMapResponseModel>.Some(value), default, default);
 
     private static UpdatePaymentProfileError AsNoContent(RawError value) =>
         new(default, Optional<RawError>.Some(value), default);
@@ -30,29 +30,30 @@ public sealed class UpdatePaymentProfileError : ApiError
     private static UpdatePaymentProfileError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorStringMapResponse1([NotNullWhen(true)] out ErrorStringMapResponse1? value) =>
-        _errorStringMapResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value) =>
+        _errorStringMapResponseModelValue.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorStringMapResponse1, TResult> onErrorStringMapResponse1,
+    public TResult Match<TResult>(Func<ErrorStringMapResponseModel, TResult> onErrorStringMapResponseModel,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value) => onErrorStringMapResponse1(
-                errorStringMapResponse1Value),
+            _ when TryGetErrorStringMapResponseModel(
+                out var errorStringMapResponseModelValue) => onErrorStringMapResponseModel(
+                errorStringMapResponseModelValue),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdatePaymentProfileError)} holds no value.")
         };
 
-    public void Match(Action<ErrorStringMapResponse1> onErrorStringMapResponse1,
+    public void Match(Action<ErrorStringMapResponseModel> onErrorStringMapResponseModel,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
     {
-        if (TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value)) onErrorStringMapResponse1(
-            errorStringMapResponse1Value);
+        if (TryGetErrorStringMapResponseModel(out var errorStringMapResponseModelValue)) onErrorStringMapResponseModel(
+            errorStringMapResponseModelValue);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdatePaymentProfileError)} holds no value.");
@@ -62,7 +63,7 @@ public sealed class UpdatePaymentProfileError : ApiError
         response.StatusCode switch
         {
             404 => response.RawBody().As(AsNoContent),
-            422 => response.Json<ErrorStringMapResponse1>().As(AsErrorStringMapResponse1),
+            422 => response.Json<ErrorStringMapResponseModel>().As(AsErrorStringMapResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

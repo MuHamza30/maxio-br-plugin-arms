@@ -13,11 +13,19 @@ public record Event
     public required long Id { get; init; }
 
     [JsonPropertyName("key")]
-    public required EventKey Key { get; init; }
+    public required EventKey Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("message")]
     [MinLength(1)]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("subscription_id")]
     public required int? SubscriptionId { get; init; }

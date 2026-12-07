@@ -34,7 +34,7 @@ public sealed class SubscriptionInvoiceAccount
     /// Create Prepayment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CreatePrepaymentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreatePrepaymentError"/> when the server returns an error response.</exception>
@@ -79,7 +79,7 @@ public sealed class SubscriptionInvoiceAccount
     /// Deduct Service Credit
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeductServiceCreditError"/> when the server returns an error response.</exception>
@@ -106,7 +106,7 @@ public sealed class SubscriptionInvoiceAccount
     /// Issue Service Credit
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ServiceCredit"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="IssueServiceCreditError"/> when the server returns an error response.</exception>
@@ -133,7 +133,7 @@ public sealed class SubscriptionInvoiceAccount
     /// List Prepayments
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PrepaymentsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListPrepaymentsError"/> when the server returns an error response.</exception>
@@ -164,7 +164,7 @@ public sealed class SubscriptionInvoiceAccount
     /// List Service Credits
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ListServiceCreditsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListServiceCreditsError"/> when the server returns an error response.</exception>
@@ -195,7 +195,7 @@ public sealed class SubscriptionInvoiceAccount
     /// Read Account Balances
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AccountBalances"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -222,7 +222,7 @@ public sealed class SubscriptionInvoiceAccount
     /// Refund Prepayment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PrepaymentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RefundPrepaymentError"/> when the server returns an error response.</exception>

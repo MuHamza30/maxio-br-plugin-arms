@@ -13,14 +13,14 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `SubscriptionId`, `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
 - **Error**: `ApiException<ChangeSubscriptionDefaultPaymentProfileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ChangeSubscriptionDefaultPaymentProfileRequest` | `src/MaxioAdvancedBilling/Requests/PaymentProfiles/ChangeSubscriptionDefaultPaymentProfileRequest.cs` |
 | `PaymentProfileResponse` | `src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs` |
 | `ChangeSubscriptionDefaultPaymentProfileError` | `src/MaxioAdvancedBilling/Errors/ChangeSubscriptionDefaultPaymentProfileError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ChangeSubscriptionGroupDefaultPaymentProfile
 
@@ -29,14 +29,14 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `Uid`, `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
 - **Error**: `ApiException<ChangeSubscriptionGroupDefaultPaymentProfileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ChangeSubscriptionGroupDefaultPaymentProfileRequest` | `src/MaxioAdvancedBilling/Requests/PaymentProfiles/ChangeSubscriptionGroupDefaultPaymentProfileRequest.cs` |
 | `PaymentProfileResponse` | `src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs` |
 | `ChangeSubscriptionGroupDefaultPaymentProfileError` | `src/MaxioAdvancedBilling/Errors/ChangeSubscriptionGroupDefaultPaymentProfileError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreatePaymentProfile
 
@@ -44,7 +44,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `CreatePaymentProfile(CreatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PaymentProfileResponse`
 - **Error**: `ApiException<CreatePaymentProfileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -52,7 +52,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 | `CreatePaymentProfileRequest` | `src/MaxioAdvancedBilling/Models/CreatePaymentProfileRequest.cs` |
 | `PaymentProfileResponse` | `src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs` |
 | `CreatePaymentProfileError` | `src/MaxioAdvancedBilling/Errors/CreatePaymentProfileError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### DeleteSubscriptionGroupPaymentProfile
 
@@ -85,13 +85,13 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `PaymentProfileId`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<DeleteUnusedPaymentProfileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeleteUnusedPaymentProfileRequest` | `src/MaxioAdvancedBilling/Requests/PaymentProfiles/DeleteUnusedPaymentProfileRequest.cs` |
 | `DeleteUnusedPaymentProfileError` | `src/MaxioAdvancedBilling/Errors/DeleteUnusedPaymentProfileError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListPaymentProfiles
 
@@ -113,14 +113,14 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `ChargifyToken`
 - **Returns**: `GetOneTimeTokenRequest`
 - **Error**: `ApiException<ReadOneTimeTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ReadOneTimeTokenRequest` | `src/MaxioAdvancedBilling/Requests/PaymentProfiles/ReadOneTimeTokenRequest.cs` |
 | `GetOneTimeTokenRequest` | `src/MaxioAdvancedBilling/Models/GetOneTimeTokenRequest.cs` |
 | `ReadOneTimeTokenError` | `src/MaxioAdvancedBilling/Errors/ReadOneTimeTokenError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadPaymentProfile
 
@@ -144,13 +144,13 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<SendRequestUpdatePaymentEmailError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `SendRequestUpdatePaymentEmailRequest` | `src/MaxioAdvancedBilling/Requests/PaymentProfiles/SendRequestUpdatePaymentEmailRequest.cs` |
 | `SendRequestUpdatePaymentEmailError` | `src/MaxioAdvancedBilling/Errors/SendRequestUpdatePaymentEmailError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdatePaymentProfile
 
@@ -159,7 +159,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
 - **Error**: `ApiException<UpdatePaymentProfileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorStringMapResponse1([NotNullWhen(true)] out ErrorStringMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -167,7 +167,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 | `UpdatePaymentProfileRequest` | `src/MaxioAdvancedBilling/Models/UpdatePaymentProfileRequest.cs` |
 | `PaymentProfileResponse` | `src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs` |
 | `UpdatePaymentProfileError` | `src/MaxioAdvancedBilling/Errors/UpdatePaymentProfileError.cs` |
-| `ErrorStringMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorStringMapResponse1.cs` |
+| `ErrorStringMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorStringMapResponseModel.cs` |
 
 ### VerifyBankAccount
 
@@ -176,7 +176,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
   - required: `BankAccountId`
 - **Returns**: `BankAccountResponse`
 - **Error**: `ApiException<VerifyBankAccountError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -184,5 +184,5 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 | `BankAccountVerificationRequest` | `src/MaxioAdvancedBilling/Models/BankAccountVerificationRequest.cs` |
 | `BankAccountResponse` | `src/MaxioAdvancedBilling/Models/BankAccountResponse.cs` |
 | `VerifyBankAccountError` | `src/MaxioAdvancedBilling/Errors/VerifyBankAccountError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -147,4 +148,70 @@ public record ComponentPricePoint
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ComponentPricePoint? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Type.ValueEquals(other.Type)
+            && Default.ValueEquals(other.Default)
+            && Name.ValueEquals(other.Name)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && ComponentId.ValueEquals(other.ComponentId)
+            && Handle.ValueEquals(other.Handle)
+            && ArchivedAt.ValueEquals(other.ArchivedAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Prices.ValueEquals(other.Prices)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && TaxIncluded.ValueEquals(other.TaxIncluded)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && CurrencyPrices.ValueEquals(other.CurrencyPrices)
+            && OveragePrices.ValueEquals(other.OveragePrices)
+            && OveragePricingScheme.ValueEquals(other.OveragePricingScheme)
+            && RenewPrepaidAllocation.ValueEquals(other.RenewPrepaidAllocation)
+            && RolloverPrepaidRemainder.ValueEquals(other.RolloverPrepaidRemainder)
+            && ExpirationInterval.ValueEquals(other.ExpirationInterval)
+            && ExpirationIntervalUnit.ValueEquals(other.ExpirationIntervalUnit)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Type);
+        hash.AddValue(Default);
+        hash.AddValue(Name);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(ComponentId);
+        hash.AddValue(Handle);
+        hash.AddValue(ArchivedAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Prices);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(TaxIncluded);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(CurrencyPrices);
+        hash.AddValue(OveragePrices);
+        hash.AddValue(OveragePricingScheme);
+        hash.AddValue(RenewPrepaidAllocation);
+        hash.AddValue(RolloverPrepaidRemainder);
+        hash.AddValue(ExpirationInterval);
+        hash.AddValue(ExpirationIntervalUnit);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

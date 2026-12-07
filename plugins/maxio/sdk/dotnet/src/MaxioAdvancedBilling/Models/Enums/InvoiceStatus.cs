@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The current status of the invoice. See <see href="https://maxio.zendesk.com/hc/en-us/articles/24252287829645-Advanced-Billing-Invoices-Overview#invoice-statuses">Invoice Statuses</see> for more.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<InvoiceStatus>))]
-public sealed record InvoiceStatus : OpenStringEnum<InvoiceStatus>
+public sealed class InvoiceStatus : OpenStringEnum<InvoiceStatus>
 {
     private InvoiceStatus(string value) : base(value)
     {

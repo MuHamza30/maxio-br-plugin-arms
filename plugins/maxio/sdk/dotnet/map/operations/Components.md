@@ -13,14 +13,14 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`, `ComponentId`
 - **Returns**: `Component`
 - **Error**: `ApiException<ArchiveComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ArchiveComponentRequest` | `src/MaxioAdvancedBilling/Requests/Components/ArchiveComponentRequest.cs` |
 | `Component` | `src/MaxioAdvancedBilling/Models/Component.cs` |
 | `ArchiveComponentError` | `src/MaxioAdvancedBilling/Errors/ArchiveComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateEventBasedComponent
 
@@ -29,7 +29,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<CreateEventBasedComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -37,7 +37,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `CreateEbbComponent` | `src/MaxioAdvancedBilling/Models/CreateEbbComponent.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `CreateEventBasedComponentError` | `src/MaxioAdvancedBilling/Errors/CreateEventBasedComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateMeteredComponent
 
@@ -46,7 +46,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<CreateMeteredComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -54,7 +54,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `CreateMeteredComponent` | `src/MaxioAdvancedBilling/Models/CreateMeteredComponent.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `CreateMeteredComponentError` | `src/MaxioAdvancedBilling/Errors/CreateMeteredComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateOnOffComponent
 
@@ -63,7 +63,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<CreateOnOffComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -71,7 +71,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `CreateOnOffComponent` | `src/MaxioAdvancedBilling/Models/CreateOnOffComponent.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `CreateOnOffComponentError` | `src/MaxioAdvancedBilling/Errors/CreateOnOffComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreatePrepaidUsageComponent
 
@@ -80,7 +80,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<CreatePrepaidUsageComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -88,7 +88,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `CreatePrepaidComponent` | `src/MaxioAdvancedBilling/Models/CreatePrepaidComponent.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `CreatePrepaidUsageComponentError` | `src/MaxioAdvancedBilling/Errors/CreatePrepaidUsageComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateQuantityBasedComponent
 
@@ -97,7 +97,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<CreateQuantityBasedComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -105,7 +105,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `CreateQuantityBasedComponent` | `src/MaxioAdvancedBilling/Models/CreateQuantityBasedComponent.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `CreateQuantityBasedComponentError` | `src/MaxioAdvancedBilling/Errors/CreateQuantityBasedComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### FindComponent
 
@@ -173,7 +173,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ComponentId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<UpdateComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -181,7 +181,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `UpdateComponentRequest` | `src/MaxioAdvancedBilling/Models/UpdateComponentRequest.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `UpdateComponentError` | `src/MaxioAdvancedBilling/Errors/UpdateComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateProductFamilyComponent
 
@@ -190,7 +190,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`, `ComponentId`
 - **Returns**: `ComponentResponse`
 - **Error**: `ApiException<UpdateProductFamilyComponentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -198,5 +198,5 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 | `UpdateComponentRequest` | `src/MaxioAdvancedBilling/Models/UpdateComponentRequest.cs` |
 | `ComponentResponse` | `src/MaxioAdvancedBilling/Models/ComponentResponse.cs` |
 | `UpdateProductFamilyComponentError` | `src/MaxioAdvancedBilling/Errors/UpdateProductFamilyComponentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

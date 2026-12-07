@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The vault that stores the payment profile with the provided <c>vault_token</c>. Use <c>bogus</c> for testing.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<AllVaults>))]
-public sealed record AllVaults : OpenStringEnum<AllVaults>
+public sealed class AllVaults : OpenStringEnum<AllVaults>
 {
     private AllVaults(string value) : base(value)
     {

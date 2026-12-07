@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The process used to cancel the subscription, if the subscription has been canceled. It is nil if the subscription's state is not canceled.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CancellationMethod>))]
-public sealed record CancellationMethod : OpenStringEnum<CancellationMethod>
+public sealed class CancellationMethod : OpenStringEnum<CancellationMethod>
 {
     private CancellationMethod(string value) : base(value)
     {

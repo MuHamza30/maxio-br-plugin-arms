@@ -13,7 +13,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ListSegmentsResponse`
 - **Error**: `ApiException<BulkCreateSegmentsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegment1([NotNullWhen(true)] out EventBasedBillingSegment1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentModel([NotNullWhen(true)] out EventBasedBillingSegmentModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 | `BulkCreateSegments` | `src/MaxioAdvancedBilling/Models/BulkCreateSegments.cs` |
 | `ListSegmentsResponse` | `src/MaxioAdvancedBilling/Models/ListSegmentsResponse.cs` |
 | `BulkCreateSegmentsError` | `src/MaxioAdvancedBilling/Errors/BulkCreateSegmentsError.cs` |
-| `EventBasedBillingSegment1` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegment1.cs` |
+| `EventBasedBillingSegmentModel` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegmentModel.cs` |
 
 ### BulkUpdateSegments
 
@@ -30,7 +30,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ListSegmentsResponse`
 - **Error**: `ApiException<BulkUpdateSegmentsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegment1([NotNullWhen(true)] out EventBasedBillingSegment1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentModel([NotNullWhen(true)] out EventBasedBillingSegmentModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -38,7 +38,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 | `BulkUpdateSegments` | `src/MaxioAdvancedBilling/Models/BulkUpdateSegments.cs` |
 | `ListSegmentsResponse` | `src/MaxioAdvancedBilling/Models/ListSegmentsResponse.cs` |
 | `BulkUpdateSegmentsError` | `src/MaxioAdvancedBilling/Errors/BulkUpdateSegmentsError.cs` |
-| `EventBasedBillingSegment1` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegment1.cs` |
+| `EventBasedBillingSegmentModel` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegmentModel.cs` |
 
 ### CreateSegment
 
@@ -47,7 +47,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `SegmentResponse`
 - **Error**: `ApiException<CreateSegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentErrors1([NotNullWhen(true)] out EventBasedBillingSegmentErrors1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentErrorsModel([NotNullWhen(true)] out EventBasedBillingSegmentErrorsModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -55,7 +55,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 | `CreateSegmentRequest` | `src/MaxioAdvancedBilling/Models/CreateSegmentRequest.cs` |
 | `SegmentResponse` | `src/MaxioAdvancedBilling/Models/SegmentResponse.cs` |
 | `CreateSegmentError` | `src/MaxioAdvancedBilling/Errors/CreateSegmentError.cs` |
-| `EventBasedBillingSegmentErrors1` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegmentErrors1.cs` |
+| `EventBasedBillingSegmentErrorsModel` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegmentErrorsModel.cs` |
 
 ### DeleteSegment
 
@@ -79,7 +79,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`
 - **Returns**: `ListSegmentsResponse`
 - **Error**: `ApiException<ListSegmentsForPricePointError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingListSegmentsErrors1([NotNullWhen(true)] out EventBasedBillingListSegmentsErrors1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint([NotNullWhen(true)] out EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -87,7 +87,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 | `ListSegmentsFilter` | `src/MaxioAdvancedBilling/Models/ListSegmentsFilter.cs` |
 | `ListSegmentsResponse` | `src/MaxioAdvancedBilling/Models/ListSegmentsResponse.cs` |
 | `ListSegmentsForPricePointError` | `src/MaxioAdvancedBilling/Errors/ListSegmentsForPricePointError.cs` |
-| `EventBasedBillingListSegmentsErrors1` | `src/MaxioAdvancedBilling/Models/EventBasedBillingListSegmentsErrors1.cs` |
+| `EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint` | `src/MaxioAdvancedBilling/Models/EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint.cs` |
 
 ### UpdateSegment
 
@@ -96,7 +96,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
   - required: `ComponentId`, `PricePointId`, `Id`
 - **Returns**: `SegmentResponse`
 - **Error**: `ApiException<UpdateSegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentErrors1([NotNullWhen(true)] out EventBasedBillingSegmentErrors1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentErrorsModel([NotNullWhen(true)] out EventBasedBillingSegmentErrorsModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -104,5 +104,5 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 | `UpdateSegmentRequest` | `src/MaxioAdvancedBilling/Models/UpdateSegmentRequest.cs` |
 | `SegmentResponse` | `src/MaxioAdvancedBilling/Models/SegmentResponse.cs` |
 | `UpdateSegmentError` | `src/MaxioAdvancedBilling/Errors/UpdateSegmentError.cs` |
-| `EventBasedBillingSegmentErrors1` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegmentErrors1.cs` |
+| `EventBasedBillingSegmentErrorsModel` | `src/MaxioAdvancedBilling/Models/EventBasedBillingSegmentErrorsModel.cs` |
 

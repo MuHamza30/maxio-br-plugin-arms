@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,7 +10,11 @@ public record ComponentPricePointCurrencyOverageResponse
     /// Extends a component price point with currency overage prices.
     /// </summary>
     [JsonPropertyName("price_point")]
-    public required CurrencyOveragePrices PricePoint { get; init; }
+    public required CurrencyOveragePrices PricePoint
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -40,4 +42,40 @@ public record SubscriptionGroupSignupFailureData
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SubscriptionGroupSignupFailureData? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return PayerId.ValueEquals(other.PayerId)
+            && PayerReference.ValueEquals(other.PayerReference)
+            && PaymentProfileId.ValueEquals(other.PaymentProfileId)
+            && PaymentCollectionMethod.ValueEquals(other.PaymentCollectionMethod)
+            && PayerAttributes.ValueEquals(other.PayerAttributes)
+            && CreditCardAttributes.ValueEquals(other.CreditCardAttributes)
+            && BankAccountAttributes.ValueEquals(other.BankAccountAttributes)
+            && Subscriptions.ValueEquals(other.Subscriptions)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(PayerId);
+        hash.AddValue(PayerReference);
+        hash.AddValue(PaymentProfileId);
+        hash.AddValue(PaymentCollectionMethod);
+        hash.AddValue(PayerAttributes);
+        hash.AddValue(CreditCardAttributes);
+        hash.AddValue(BankAccountAttributes);
+        hash.AddValue(Subscriptions);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

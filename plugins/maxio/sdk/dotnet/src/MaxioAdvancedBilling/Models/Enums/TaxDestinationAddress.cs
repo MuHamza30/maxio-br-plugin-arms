@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TaxDestinationAddress>))]
-public sealed record TaxDestinationAddress : OpenStringEnum<TaxDestinationAddress>
+public sealed class TaxDestinationAddress : OpenStringEnum<TaxDestinationAddress>
 {
     private TaxDestinationAddress(string value) : base(value)
     {

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ProformaInvoiceDiscountSourceType>))]
-public sealed record ProformaInvoiceDiscountSourceType : OpenStringEnum<ProformaInvoiceDiscountSourceType>
+public sealed class ProformaInvoiceDiscountSourceType : OpenStringEnum<ProformaInvoiceDiscountSourceType>
 {
     private ProformaInvoiceDiscountSourceType(string value) : base(value)
     {

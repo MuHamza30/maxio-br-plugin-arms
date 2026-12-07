@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SubscriptionListDateField>))]
-public sealed record SubscriptionListDateField : OpenStringEnum<SubscriptionListDateField>
+public sealed class SubscriptionListDateField : OpenStringEnum<SubscriptionListDateField>
 {
     private SubscriptionListDateField(string value) : base(value)
     {

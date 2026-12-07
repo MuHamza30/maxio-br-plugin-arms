@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<DiscountType>))]
-public sealed record DiscountType : OpenStringEnum<DiscountType>
+public sealed class DiscountType : OpenStringEnum<DiscountType>
 {
     private DiscountType(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The identifier for the pricing scheme. See <see href="https://help.chargify.com/products/product-components.html">Product Components</see> for an overview of pricing schemes.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PricingScheme>))]
-public sealed record PricingScheme : OpenStringEnum<PricingScheme>
+public sealed class PricingScheme : OpenStringEnum<PricingScheme>
 {
     private PricingScheme(string value) : base(value)
     {

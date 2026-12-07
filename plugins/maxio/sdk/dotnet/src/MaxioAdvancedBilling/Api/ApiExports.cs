@@ -33,7 +33,7 @@ public sealed class ApiExports
     /// <summary>
     /// Create Invoices Export
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchJobResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ExportInvoicesError"/> when the server returns an error response.</exception>
@@ -58,7 +58,7 @@ public sealed class ApiExports
     /// <summary>
     /// Create Proforma Invoices Export
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchJobResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ExportProformaInvoicesError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class ApiExports
     /// <summary>
     /// Create Subscriptions Export
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchJobResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ExportSubscriptionsError"/> when the server returns an error response.</exception>
@@ -109,7 +109,7 @@ public sealed class ApiExports
     /// List Exported Invoices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Invoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListExportedInvoicesError"/> when the server returns an error response.</exception>
@@ -139,7 +139,7 @@ public sealed class ApiExports
     /// List Exported Proforma Invoices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListExportedProformaInvoicesError"/> when the server returns an error response.</exception>
@@ -169,7 +169,7 @@ public sealed class ApiExports
     /// List Exported Subscriptions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Subscription"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListExportedSubscriptionsError"/> when the server returns an error response.</exception>
@@ -199,7 +199,7 @@ public sealed class ApiExports
     /// Read Invoices Export
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchJobResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadInvoicesExportError"/> when the server returns an error response.</exception>
@@ -226,7 +226,7 @@ public sealed class ApiExports
     /// Read Proforma Invoices Export
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchJobResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadProformaInvoicesExportError"/> when the server returns an error response.</exception>
@@ -253,7 +253,7 @@ public sealed class ApiExports
     /// Read Subscriptions Export
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchJobResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadSubscriptionsExportError"/> when the server returns an error response.</exception>

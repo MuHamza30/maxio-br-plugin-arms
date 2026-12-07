@@ -63,6 +63,50 @@ public record EnumModel
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(EnumModel)} holds no value.");
     }
+
+    public virtual bool Equals(EnumModel? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetString(out var value) => other.TryGetString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetListOfString(out var value) => other.TryGetListOfString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetString(out var stringValue))
+        {
+            hash.Add(0);
+            hash.AddValue(stringValue);
+        }
+        else if (TryGetListOfString(out var listOfStringValue))
+        {
+            hash.Add(1);
+            hash.AddValue(listOfStringValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class EnumModelConverter : JsonConverter<EnumModel>

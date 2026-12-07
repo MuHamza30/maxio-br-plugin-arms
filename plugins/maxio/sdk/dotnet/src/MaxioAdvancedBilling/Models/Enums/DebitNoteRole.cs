@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The role of the debit note.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DebitNoteRole>))]
-public sealed record DebitNoteRole : OpenStringEnum<DebitNoteRole>
+public sealed class DebitNoteRole : OpenStringEnum<DebitNoteRole>
 {
     private DebitNoteRole(string value) : base(value)
     {

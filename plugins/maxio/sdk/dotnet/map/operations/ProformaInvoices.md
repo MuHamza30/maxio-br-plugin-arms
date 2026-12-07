@@ -13,13 +13,13 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `Uid`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<CreateConsolidatedProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CreateConsolidatedProformaInvoiceRequest` | `src/MaxioAdvancedBilling/Requests/ProformaInvoices/CreateConsolidatedProformaInvoiceRequest.cs` |
 | `CreateConsolidatedProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/CreateConsolidatedProformaInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateProformaInvoice
 
@@ -28,14 +28,14 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `SubscriptionId`
 - **Returns**: `ProformaInvoice`
 - **Error**: `ApiException<CreateProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CreateProformaInvoiceRequest` | `src/MaxioAdvancedBilling/Requests/ProformaInvoices/CreateProformaInvoiceRequest.cs` |
 | `ProformaInvoice` | `src/MaxioAdvancedBilling/Models/ProformaInvoice.cs` |
 | `CreateProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/CreateProformaInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateSignupProformaInvoice
 
@@ -43,7 +43,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `CreateSignupProformaInvoice(CreateSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ProformaInvoice`
 - **Error**: `ApiException<CreateSignupProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetProformaBadRequestErrorResponse1([NotNullWhen(true)] out ProformaBadRequestErrorResponse1? value)` [400] · `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetProformaBadRequestErrorResponseModel([NotNullWhen(true)] out ProformaBadRequestErrorResponseModel? value)` [400] · `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -51,8 +51,8 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 | `CreateSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/CreateSubscriptionRequest.cs` |
 | `ProformaInvoice` | `src/MaxioAdvancedBilling/Models/ProformaInvoice.cs` |
 | `CreateSignupProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/CreateSignupProformaInvoiceError.cs` |
-| `ProformaBadRequestErrorResponse1` | `src/MaxioAdvancedBilling/Models/ProformaBadRequestErrorResponse1.cs` |
-| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
+| `ProformaBadRequestErrorResponseModel` | `src/MaxioAdvancedBilling/Models/ProformaBadRequestErrorResponseModel.cs` |
+| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
 
 ### DeliverProformaInvoice
 
@@ -61,7 +61,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `ProformaInvoiceUid`
 - **Returns**: `ProformaInvoice`
 - **Error**: `ApiException<DeliverProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -69,7 +69,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 | `DeliverProformaInvoiceRequest` | `src/MaxioAdvancedBilling/Models/DeliverProformaInvoiceRequest.cs` |
 | `ProformaInvoice` | `src/MaxioAdvancedBilling/Models/ProformaInvoice.cs` |
 | `DeliverProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/DeliverProformaInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListProformaInvoices
 
@@ -110,14 +110,14 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `SubscriptionId`
 - **Returns**: `ProformaInvoice`
 - **Error**: `ApiException<PreviewProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `PreviewProformaInvoiceRequest` | `src/MaxioAdvancedBilling/Requests/ProformaInvoices/PreviewProformaInvoiceRequest.cs` |
 | `ProformaInvoice` | `src/MaxioAdvancedBilling/Models/ProformaInvoice.cs` |
 | `PreviewProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/PreviewProformaInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### PreviewSignupProformaInvoice
 
@@ -126,7 +126,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `SignupProformaPreviewResponse`
 - **Error**: `ApiException<PreviewSignupProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetProformaBadRequestErrorResponse1([NotNullWhen(true)] out ProformaBadRequestErrorResponse1? value)` [400] · `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetProformaBadRequestErrorResponseModel([NotNullWhen(true)] out ProformaBadRequestErrorResponseModel? value)` [400] · `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -135,8 +135,8 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 | `CreateSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/CreateSubscriptionRequest.cs` |
 | `SignupProformaPreviewResponse` | `src/MaxioAdvancedBilling/Models/SignupProformaPreviewResponse.cs` |
 | `PreviewSignupProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/PreviewSignupProformaInvoiceError.cs` |
-| `ProformaBadRequestErrorResponse1` | `src/MaxioAdvancedBilling/Models/ProformaBadRequestErrorResponse1.cs` |
-| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
+| `ProformaBadRequestErrorResponseModel` | `src/MaxioAdvancedBilling/Models/ProformaBadRequestErrorResponseModel.cs` |
+| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
 
 ### ReadProformaInvoice
 
@@ -160,7 +160,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `ProformaInvoiceUid`
 - **Returns**: `ProformaInvoice`
 - **Error**: `ApiException<VoidProformaInvoiceError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -168,5 +168,5 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 | `VoidInvoiceRequest` | `src/MaxioAdvancedBilling/Models/VoidInvoiceRequest.cs` |
 | `ProformaInvoice` | `src/MaxioAdvancedBilling/Models/ProformaInvoice.cs` |
 | `VoidProformaInvoiceError` | `src/MaxioAdvancedBilling/Errors/VoidProformaInvoiceError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<QScope>))]
-public sealed record QScope : OpenStringEnum<QScope>
+public sealed class QScope : OpenStringEnum<QScope>
 {
     private QScope(string value) : base(value)
     {

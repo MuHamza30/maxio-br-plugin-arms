@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -165,4 +166,70 @@ public record Wallet
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Wallet? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && OwnerType.ValueEquals(other.OwnerType)
+            && OwnerId.ValueEquals(other.OwnerId)
+            && Name.ValueEquals(other.Name)
+            && WalletProductId.ValueEquals(other.WalletProductId)
+            && WalletProductName.ValueEquals(other.WalletProductName)
+            && Unit.ValueEquals(other.Unit)
+            && PricePointId.ValueEquals(other.PricePointId)
+            && Balance.ValueEquals(other.Balance)
+            && PostedBalance.ValueEquals(other.PostedBalance)
+            && Meter.ValueEquals(other.Meter)
+            && MeteredThroughAt.ValueEquals(other.MeteredThroughAt)
+            && MeteredRecheckAfterSeconds.ValueEquals(other.MeteredRecheckAfterSeconds)
+            && MeteredStale.ValueEquals(other.MeteredStale)
+            && Status.ValueEquals(other.Status)
+            && DepletionPolicy.ValueEquals(other.DepletionPolicy)
+            && HardStopOverflow.ValueEquals(other.HardStopOverflow)
+            && Origin.ValueEquals(other.Origin)
+            && FeatureKey.ValueEquals(other.FeatureKey)
+            && Grants.ValueEquals(other.Grants)
+            && RecurringFunding.ValueEquals(other.RecurringFunding)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(OwnerType);
+        hash.AddValue(OwnerId);
+        hash.AddValue(Name);
+        hash.AddValue(WalletProductId);
+        hash.AddValue(WalletProductName);
+        hash.AddValue(Unit);
+        hash.AddValue(PricePointId);
+        hash.AddValue(Balance);
+        hash.AddValue(PostedBalance);
+        hash.AddValue(Meter);
+        hash.AddValue(MeteredThroughAt);
+        hash.AddValue(MeteredRecheckAfterSeconds);
+        hash.AddValue(MeteredStale);
+        hash.AddValue(Status);
+        hash.AddValue(DepletionPolicy);
+        hash.AddValue(HardStopOverflow);
+        hash.AddValue(Origin);
+        hash.AddValue(FeatureKey);
+        hash.AddValue(Grants);
+        hash.AddValue(RecurringFunding);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

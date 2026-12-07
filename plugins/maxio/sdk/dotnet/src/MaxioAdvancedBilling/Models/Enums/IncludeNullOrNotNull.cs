@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Allows to filter by <c>not_null</c> or <c>null</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<IncludeNullOrNotNull>))]
-public sealed record IncludeNullOrNotNull : OpenStringEnum<IncludeNullOrNotNull>
+public sealed class IncludeNullOrNotNull : OpenStringEnum<IncludeNullOrNotNull>
 {
     private IncludeNullOrNotNull(string value) : base(value)
     {

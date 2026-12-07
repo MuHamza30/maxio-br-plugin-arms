@@ -9,55 +9,57 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class ReadBillingPortalLinkError : ApiError
 {
-    private readonly Optional<ErrorListResponse1> _errorListResponse1Value;
+    private readonly Optional<ErrorListResponseModel> _errorListResponseModelValue;
 
-    private readonly Optional<TooManyManagementLinkRequestsError1> _tooManyManagementLinkRequestsError1Value;
+    private readonly Optional<TooManyManagementLinkRequestsErrorReadBillingPortalLink> _tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue;
 
-    private ReadBillingPortalLinkError(Optional<ErrorListResponse1> errorListResponse1Value,
-        Optional<TooManyManagementLinkRequestsError1> tooManyManagementLinkRequestsError1Value,
+    private ReadBillingPortalLinkError(Optional<ErrorListResponseModel> errorListResponseModelValue,
+        Optional<TooManyManagementLinkRequestsErrorReadBillingPortalLink> tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorListResponse1Value = errorListResponse1Value;
-        _tooManyManagementLinkRequestsError1Value = tooManyManagementLinkRequestsError1Value;
+        _errorListResponseModelValue = errorListResponseModelValue;
+        _tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue =
+            tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue;
     }
 
-    private static ReadBillingPortalLinkError AsErrorListResponse1(ErrorListResponse1 value) =>
-        new(Optional<ErrorListResponse1>.Some(value), default, default);
+    private static ReadBillingPortalLinkError AsErrorListResponseModel(ErrorListResponseModel value) =>
+        new(Optional<ErrorListResponseModel>.Some(value), default, default);
 
-    private static ReadBillingPortalLinkError AsTooManyManagementLinkRequestsError1(TooManyManagementLinkRequestsError1 value) =>
-        new(default, Optional<TooManyManagementLinkRequestsError1>.Some(value), default);
+    private static ReadBillingPortalLinkError AsTooManyManagementLinkRequestsErrorReadBillingPortalLink(TooManyManagementLinkRequestsErrorReadBillingPortalLink value) =>
+        new(default, Optional<TooManyManagementLinkRequestsErrorReadBillingPortalLink>.Some(value), default);
 
     private static ReadBillingPortalLinkError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value) =>
-        _errorListResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value) =>
+        _errorListResponseModelValue.TryGetValue(out value);
 
-    public bool TryGetTooManyManagementLinkRequestsError1([NotNullWhen(true)] out TooManyManagementLinkRequestsError1? value) =>
-        _tooManyManagementLinkRequestsError1Value.TryGetValue(out value);
+    public bool TryGetTooManyManagementLinkRequestsErrorReadBillingPortalLink([NotNullWhen(true)] out TooManyManagementLinkRequestsErrorReadBillingPortalLink? value) =>
+        _tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorListResponse1, TResult> onErrorListResponse1,
-        Func<TooManyManagementLinkRequestsError1, TResult> onTooManyManagementLinkRequestsError1,
+    public TResult Match<TResult>(Func<ErrorListResponseModel, TResult> onErrorListResponseModel,
+        Func<TooManyManagementLinkRequestsErrorReadBillingPortalLink, TResult> onTooManyManagementLinkRequestsErrorReadBillingPortalLink,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorListResponse1(out var errorListResponse1Value) => onErrorListResponse1(
-                errorListResponse1Value),
-            _ when TryGetTooManyManagementLinkRequestsError1(
-                out var tooManyManagementLinkRequestsError1Value) => onTooManyManagementLinkRequestsError1(
-                tooManyManagementLinkRequestsError1Value),
+            _ when TryGetErrorListResponseModel(out var errorListResponseModelValue) => onErrorListResponseModel(
+                errorListResponseModelValue),
+            _ when TryGetTooManyManagementLinkRequestsErrorReadBillingPortalLink(
+                out var tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue) => onTooManyManagementLinkRequestsErrorReadBillingPortalLink(
+                tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ReadBillingPortalLinkError)} holds no value.")
         };
 
-    public void Match(Action<ErrorListResponse1> onErrorListResponse1,
-        Action<TooManyManagementLinkRequestsError1> onTooManyManagementLinkRequestsError1,
+    public void Match(Action<ErrorListResponseModel> onErrorListResponseModel,
+        Action<TooManyManagementLinkRequestsErrorReadBillingPortalLink> onTooManyManagementLinkRequestsErrorReadBillingPortalLink,
         Action<RawError> otherwise)
     {
-        if (TryGetErrorListResponse1(out var errorListResponse1Value)) onErrorListResponse1(errorListResponse1Value);
-        else if (TryGetTooManyManagementLinkRequestsError1(
-            out var tooManyManagementLinkRequestsError1Value)) onTooManyManagementLinkRequestsError1(
-            tooManyManagementLinkRequestsError1Value);
+        if (TryGetErrorListResponseModel(out var errorListResponseModelValue)) onErrorListResponseModel(
+            errorListResponseModelValue);
+        else if (TryGetTooManyManagementLinkRequestsErrorReadBillingPortalLink(
+            out var tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue)) onTooManyManagementLinkRequestsErrorReadBillingPortalLink(
+            tooManyManagementLinkRequestsErrorReadBillingPortalLinkValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ReadBillingPortalLinkError)} holds no value.");
     }
@@ -65,8 +67,9 @@ public sealed class ReadBillingPortalLinkError : ApiError
     private static Task<ReadBillingPortalLinkError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ErrorListResponse1>().As(AsErrorListResponse1),
-            429 => response.Json<TooManyManagementLinkRequestsError1>().As(AsTooManyManagementLinkRequestsError1),
+            422 => response.Json<ErrorListResponseModel>().As(AsErrorListResponseModel),
+            429 => response.Json<TooManyManagementLinkRequestsErrorReadBillingPortalLink>().As(
+                AsTooManyManagementLinkRequestsErrorReadBillingPortalLink),
             _ => response.RawBody().As(AsFallback)
         };
 

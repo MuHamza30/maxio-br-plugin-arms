@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<WebhookStatus>))]
-public sealed record WebhookStatus : OpenStringEnum<WebhookStatus>
+public sealed class WebhookStatus : OpenStringEnum<WebhookStatus>
 {
     private WebhookStatus(string value) : base(value)
     {

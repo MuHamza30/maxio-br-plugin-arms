@@ -7,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record CreditAccountBalanceChanged
 {
     [JsonPropertyName("reason")]
-    public required string Reason { get; init; }
+    public required string Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("service_credit_account_balance_in_cents")]
     public required long ServiceCreditAccountBalanceInCents { get; init; }
@@ -16,7 +20,11 @@ public record CreditAccountBalanceChanged
     public required long ServiceCreditBalanceChangeInCents { get; init; }
 
     [JsonPropertyName("currency_code")]
-    public required string CurrencyCode { get; init; }
+    public required string CurrencyCode
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("at_time")]
     public required DateTimeOffset AtTime { get; init; }

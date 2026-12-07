@@ -14,13 +14,13 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Query params (wire ← C#)**: `remove_from_catalog` ← `RemoveFromCatalog`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<ArchiveFeatureTemplateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ArchiveFeatureTemplateRequest` | `src/MaxioAdvancedBilling/Requests/FeatureTemplates/ArchiveFeatureTemplateRequest.cs` |
 | `ArchiveFeatureTemplateError` | `src/MaxioAdvancedBilling/Errors/ArchiveFeatureTemplateError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateFeatureTemplate
 
@@ -28,7 +28,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Signature**: `CreateFeatureTemplate(CreateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `FeatureTemplateResponse`
 - **Error**: `ApiException<CreateFeatureTemplateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -36,7 +36,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 | `CreateFeatureTemplateRequest` | `src/MaxioAdvancedBilling/Models/CreateFeatureTemplateRequest.cs` |
 | `FeatureTemplateResponse` | `src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs` |
 | `CreateFeatureTemplateError` | `src/MaxioAdvancedBilling/Errors/CreateFeatureTemplateError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListFeatureTemplates
 
@@ -45,18 +45,18 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `status` ← `Status`, `q` ← `Q`, `kind` ← `Kind`, `updated_from` ← `UpdatedFrom`, `updated_to` ← `UpdatedTo`, `sort_by` ← `SortBy`, `sort_direction` ← `SortDirection`
 - **Returns**: `FeatureTemplatesListResponse`
 - **Error**: `ApiException<ListFeatureTemplatesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ListFeatureTemplatesRequest` | `src/MaxioAdvancedBilling/Requests/FeatureTemplates/ListFeatureTemplatesRequest.cs` |
-| `Status1` | `src/MaxioAdvancedBilling/Models/Enums/Status1.cs` |
+| `StatusArchived` | `src/MaxioAdvancedBilling/Models/Enums/StatusArchived.cs` |
 | `Kind` | `src/MaxioAdvancedBilling/Models/Enums/Kind.cs` |
 | `SortBy` | `src/MaxioAdvancedBilling/Models/Enums/SortBy.cs` |
 | `SortDirection` | `src/MaxioAdvancedBilling/Models/Enums/SortDirection.cs` |
 | `FeatureTemplatesListResponse` | `src/MaxioAdvancedBilling/Models/FeatureTemplatesListResponse.cs` |
 | `ListFeatureTemplatesError` | `src/MaxioAdvancedBilling/Errors/ListFeatureTemplatesError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadFeatureTemplate
 
@@ -65,14 +65,14 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
   - required: `Id`
 - **Returns**: `FeatureTemplateResponse`
 - **Error**: `ApiException<ReadFeatureTemplateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ReadFeatureTemplateRequest` | `src/MaxioAdvancedBilling/Requests/FeatureTemplates/ReadFeatureTemplateRequest.cs` |
 | `FeatureTemplateResponse` | `src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs` |
 | `ReadFeatureTemplateError` | `src/MaxioAdvancedBilling/Errors/ReadFeatureTemplateError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### RestoreFeatureTemplate
 
@@ -81,14 +81,14 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
   - required: `Id`
 - **Returns**: `FeatureTemplateResponse`
 - **Error**: `ApiException<RestoreFeatureTemplateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RestoreFeatureTemplateRequest` | `src/MaxioAdvancedBilling/Requests/FeatureTemplates/RestoreFeatureTemplateRequest.cs` |
 | `FeatureTemplateResponse` | `src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs` |
 | `RestoreFeatureTemplateError` | `src/MaxioAdvancedBilling/Errors/RestoreFeatureTemplateError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateFeatureTemplate
 
@@ -97,7 +97,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
   - required: `Id`
 - **Returns**: `FeatureTemplateResponse`
 - **Error**: `ApiException<UpdateFeatureTemplateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -105,5 +105,5 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 | `UpdateFeatureTemplateRequest` | `src/MaxioAdvancedBilling/Models/UpdateFeatureTemplateRequest.cs` |
 | `FeatureTemplateResponse` | `src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs` |
 | `UpdateFeatureTemplateError` | `src/MaxioAdvancedBilling/Errors/UpdateFeatureTemplateError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

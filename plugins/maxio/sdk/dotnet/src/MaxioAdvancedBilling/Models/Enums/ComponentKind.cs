@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// A handle for the component type
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ComponentKind>))]
-public sealed record ComponentKind : OpenStringEnum<ComponentKind>
+public sealed class ComponentKind : OpenStringEnum<ComponentKind>
 {
     private ComponentKind(string value) : base(value)
     {

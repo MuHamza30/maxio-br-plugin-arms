@@ -13,7 +13,7 @@ Accessor: `client.SubscriptionProducts` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<MigrateSubscriptionProductError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.SubscriptionProducts` · Source: `src/MaxioAdvancedBilling/Api
 | `SubscriptionProductMigrationRequest` | `src/MaxioAdvancedBilling/Models/SubscriptionProductMigrationRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `MigrateSubscriptionProductError` | `src/MaxioAdvancedBilling/Errors/MigrateSubscriptionProductError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### PreviewSubscriptionProductMigration
 
@@ -30,7 +30,7 @@ Accessor: `client.SubscriptionProducts` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionMigrationPreviewResponse`
 - **Error**: `ApiException<PreviewSubscriptionProductMigrationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -38,5 +38,5 @@ Accessor: `client.SubscriptionProducts` · Source: `src/MaxioAdvancedBilling/Api
 | `SubscriptionMigrationPreviewRequest` | `src/MaxioAdvancedBilling/Models/SubscriptionMigrationPreviewRequest.cs` |
 | `SubscriptionMigrationPreviewResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionMigrationPreviewResponse.cs` |
 | `PreviewSubscriptionProductMigrationError` | `src/MaxioAdvancedBilling/Errors/PreviewSubscriptionProductMigrationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

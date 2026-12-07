@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -97,4 +99,64 @@ public record Site
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Site? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Subdomain.ValueEquals(other.Subdomain)
+            && Currency.ValueEquals(other.Currency)
+            && SellerId.ValueEquals(other.SellerId)
+            && NonPrimaryCurrencies.ValueEquals(other.NonPrimaryCurrencies)
+            && RelationshipInvoicingEnabled.ValueEquals(other.RelationshipInvoicingEnabled)
+            && ScheduleSubscriptionCancellationEnabled.ValueEquals(other.ScheduleSubscriptionCancellationEnabled)
+            && CustomerHierarchyEnabled.ValueEquals(other.CustomerHierarchyEnabled)
+            && WhopaysEnabled.ValueEquals(other.WhopaysEnabled)
+            && WhopaysDefaultPayer.ValueEquals(other.WhopaysDefaultPayer)
+            && AllocationSettings.ValueEquals(other.AllocationSettings)
+            && DefaultPaymentCollectionMethod.ValueEquals(other.DefaultPaymentCollectionMethod)
+            && OrganizationAddress.ValueEquals(other.OrganizationAddress)
+            && TaxConfiguration.ValueEquals(other.TaxConfiguration)
+            && NetTerms.ValueEquals(other.NetTerms)
+            && MultiFrequencyEnabled.ValueEquals(other.MultiFrequencyEnabled)
+            && AutoRenewalsEnabled.ValueEquals(other.AutoRenewalsEnabled)
+            && PortalEnabled.ValueEquals(other.PortalEnabled)
+            && Test.ValueEquals(other.Test)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Subdomain);
+        hash.AddValue(Currency);
+        hash.AddValue(SellerId);
+        hash.AddValue(NonPrimaryCurrencies);
+        hash.AddValue(RelationshipInvoicingEnabled);
+        hash.AddValue(ScheduleSubscriptionCancellationEnabled);
+        hash.AddValue(CustomerHierarchyEnabled);
+        hash.AddValue(WhopaysEnabled);
+        hash.AddValue(WhopaysDefaultPayer);
+        hash.AddValue(AllocationSettings);
+        hash.AddValue(DefaultPaymentCollectionMethod);
+        hash.AddValue(OrganizationAddress);
+        hash.AddValue(TaxConfiguration);
+        hash.AddValue(NetTerms);
+        hash.AddValue(MultiFrequencyEnabled);
+        hash.AddValue(AutoRenewalsEnabled);
+        hash.AddValue(PortalEnabled);
+        hash.AddValue(Test);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

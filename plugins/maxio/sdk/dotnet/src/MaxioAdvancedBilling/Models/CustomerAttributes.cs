@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -127,7 +129,11 @@ public record CustomerAttributes
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metafields")]
-    public IReadOnlyDictionary<string, string>? Metafields { get; init; }
+    public IReadOnlyDictionary<string, string>? Metafields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The parent ID in Chargify if applicable. Parent is another Customer object.
@@ -152,4 +158,66 @@ public record CustomerAttributes
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CustomerAttributes? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && Email.ValueEquals(other.Email)
+            && CcEmails.ValueEquals(other.CcEmails)
+            && Organization.ValueEquals(other.Organization)
+            && Reference.ValueEquals(other.Reference)
+            && Address.ValueEquals(other.Address)
+            && Address2.ValueEquals(other.Address2)
+            && City.ValueEquals(other.City)
+            && State.ValueEquals(other.State)
+            && Zip.ValueEquals(other.Zip)
+            && Country.ValueEquals(other.Country)
+            && Phone.ValueEquals(other.Phone)
+            && Verified.ValueEquals(other.Verified)
+            && TaxExempt.ValueEquals(other.TaxExempt)
+            && Surcharging.ValueEquals(other.Surcharging)
+            && VatNumber.ValueEquals(other.VatNumber)
+            && Metafields.ValueEquals(other.Metafields)
+            && ParentId.ValueEquals(other.ParentId)
+            && SalesforceId.ValueEquals(other.SalesforceId)
+            && DefaultAutoRenewalProfileId.ValueEquals(other.DefaultAutoRenewalProfileId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(Email);
+        hash.AddValue(CcEmails);
+        hash.AddValue(Organization);
+        hash.AddValue(Reference);
+        hash.AddValue(Address);
+        hash.AddValue(Address2);
+        hash.AddValue(City);
+        hash.AddValue(State);
+        hash.AddValue(Zip);
+        hash.AddValue(Country);
+        hash.AddValue(Phone);
+        hash.AddValue(Verified);
+        hash.AddValue(TaxExempt);
+        hash.AddValue(Surcharging);
+        hash.AddValue(VatNumber);
+        hash.AddValue(Metafields);
+        hash.AddValue(ParentId);
+        hash.AddValue(SalesforceId);
+        hash.AddValue(DefaultAutoRenewalProfileId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -34,7 +34,7 @@ public sealed class SubscriptionGroups
     /// Add Subscription to Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class SubscriptionGroups
     /// Create Subscription Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateSubscriptionGroupError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class SubscriptionGroups
     /// Delete Subscription Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DeleteSubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteSubscriptionGroupError"/> when the server returns an error response.</exception>
@@ -132,7 +132,7 @@ public sealed class SubscriptionGroups
     /// Find Subscription Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullSubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="FindSubscriptionGroupError"/> when the server returns an error response.</exception>
@@ -162,7 +162,7 @@ public sealed class SubscriptionGroups
     /// List Subscription Groups
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ListSubscriptionGroupsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -199,7 +199,7 @@ public sealed class SubscriptionGroups
     /// Read Subscription Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FullSubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -232,7 +232,7 @@ public sealed class SubscriptionGroups
     /// Remove Subscription from Group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RemoveSubscriptionFromGroupError"/> when the server returns an error response.</exception>
@@ -259,7 +259,7 @@ public sealed class SubscriptionGroups
     /// Subscription Group Signup
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionGroupSignupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SignupWithSubscriptionGroupError"/> when the server returns an error response.</exception>
@@ -300,7 +300,7 @@ public sealed class SubscriptionGroups
     /// Update Subscription Group Members
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionGroupResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateSubscriptionGroupMembersError"/> when the server returns an error response.</exception>

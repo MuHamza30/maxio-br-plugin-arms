@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The type of payment method used. Defaults to other.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<InvoicePaymentMethodType>))]
-public sealed record InvoicePaymentMethodType : OpenStringEnum<InvoicePaymentMethodType>
+public sealed class InvoicePaymentMethodType : OpenStringEnum<InvoicePaymentMethodType>
 {
     private InvoicePaymentMethodType(string value) : base(value)
     {

@@ -37,7 +37,7 @@ public sealed class FeatureTemplates
     /// Archive Feature Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ArchiveFeatureTemplateError"/> when the server returns an error response.</exception>
@@ -67,7 +67,7 @@ public sealed class FeatureTemplates
     /// Create Feature Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureTemplateResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateFeatureTemplateError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class FeatureTemplates
     /// List Feature Templates
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureTemplatesListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListFeatureTemplatesError"/> when the server returns an error response.</exception>
@@ -134,7 +134,7 @@ public sealed class FeatureTemplates
     /// Read Feature Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureTemplateResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadFeatureTemplateError"/> when the server returns an error response.</exception>
@@ -161,7 +161,7 @@ public sealed class FeatureTemplates
     /// Restore Feature Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureTemplateResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RestoreFeatureTemplateError"/> when the server returns an error response.</exception>
@@ -188,7 +188,7 @@ public sealed class FeatureTemplates
     /// Update Feature Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeatureTemplateResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateFeatureTemplateError"/> when the server returns an error response.</exception>

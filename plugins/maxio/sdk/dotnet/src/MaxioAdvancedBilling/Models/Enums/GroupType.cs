@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<GroupType>))]
-public sealed record GroupType : OpenStringEnum<GroupType>
+public sealed class GroupType : OpenStringEnum<GroupType>
 {
     private GroupType(string value) : base(value)
     {

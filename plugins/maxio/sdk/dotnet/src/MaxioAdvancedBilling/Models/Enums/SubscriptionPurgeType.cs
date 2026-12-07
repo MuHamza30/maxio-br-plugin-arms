@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SubscriptionPurgeType>))]
-public sealed record SubscriptionPurgeType : OpenStringEnum<SubscriptionPurgeType>
+public sealed class SubscriptionPurgeType : OpenStringEnum<SubscriptionPurgeType>
 {
     private SubscriptionPurgeType(string value) : base(value)
     {

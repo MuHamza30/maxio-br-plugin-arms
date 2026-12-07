@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -65,4 +67,52 @@ public record InvoiceTax
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(InvoiceTax? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uid.ValueEquals(other.Uid)
+            && Title.ValueEquals(other.Title)
+            && Description.ValueEquals(other.Description)
+            && SourceType.ValueEquals(other.SourceType)
+            && SourceId.ValueEquals(other.SourceId)
+            && Percentage.ValueEquals(other.Percentage)
+            && TaxableAmount.ValueEquals(other.TaxableAmount)
+            && TaxAmount.ValueEquals(other.TaxAmount)
+            && TransactionId.ValueEquals(other.TransactionId)
+            && LineItemBreakouts.ValueEquals(other.LineItemBreakouts)
+            && TaxComponentBreakouts.ValueEquals(other.TaxComponentBreakouts)
+            && EuVat.ValueEquals(other.EuVat)
+            && Type.ValueEquals(other.Type)
+            && TaxExemptAmount.ValueEquals(other.TaxExemptAmount)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uid);
+        hash.AddValue(Title);
+        hash.AddValue(Description);
+        hash.AddValue(SourceType);
+        hash.AddValue(SourceId);
+        hash.AddValue(Percentage);
+        hash.AddValue(TaxableAmount);
+        hash.AddValue(TaxAmount);
+        hash.AddValue(TransactionId);
+        hash.AddValue(LineItemBreakouts);
+        hash.AddValue(TaxComponentBreakouts);
+        hash.AddValue(EuVat);
+        hash.AddValue(Type);
+        hash.AddValue(TaxExemptAmount);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

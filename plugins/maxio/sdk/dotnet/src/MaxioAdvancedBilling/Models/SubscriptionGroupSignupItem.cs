@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -92,8 +94,58 @@ public record SubscriptionGroupSignupItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metafields")]
-    public IReadOnlyDictionary<string, string>? Metafields { get; init; }
+    public IReadOnlyDictionary<string, string>? Metafields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SubscriptionGroupSignupItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ProductHandle.ValueEquals(other.ProductHandle)
+            && ProductId.ValueEquals(other.ProductId)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && ProductPricePointHandle.ValueEquals(other.ProductPricePointHandle)
+            && OfferId.ValueEquals(other.OfferId)
+            && Reference.ValueEquals(other.Reference)
+            && Primary.ValueEquals(other.Primary)
+            && Currency.ValueEquals(other.Currency)
+            && CouponCodes.ValueEquals(other.CouponCodes)
+            && Components.ValueEquals(other.Components)
+            && CustomPrice.ValueEquals(other.CustomPrice)
+            && CalendarBilling.ValueEquals(other.CalendarBilling)
+            && Metafields.ValueEquals(other.Metafields)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ProductHandle);
+        hash.AddValue(ProductId);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(ProductPricePointHandle);
+        hash.AddValue(OfferId);
+        hash.AddValue(Reference);
+        hash.AddValue(Primary);
+        hash.AddValue(Currency);
+        hash.AddValue(CouponCodes);
+        hash.AddValue(Components);
+        hash.AddValue(CustomPrice);
+        hash.AddValue(CalendarBilling);
+        hash.AddValue(Metafields);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -12,7 +12,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Signature**: `CreateEndpoint(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `EndpointResponse`
 - **Error**: `ApiException<CreateEndpointError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -20,7 +20,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 | `CreateOrUpdateEndpointRequest` | `src/MaxioAdvancedBilling/Models/CreateOrUpdateEndpointRequest.cs` |
 | `EndpointResponse` | `src/MaxioAdvancedBilling/Models/EndpointResponse.cs` |
 | `CreateEndpointError` | `src/MaxioAdvancedBilling/Errors/CreateEndpointError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### EnableWebhooks
 
@@ -81,7 +81,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
   - required: `EndpointId`
 - **Returns**: `EndpointResponse`
 - **Error**: `ApiException<UpdateEndpointError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -89,5 +89,5 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 | `CreateOrUpdateEndpointRequest` | `src/MaxioAdvancedBilling/Models/CreateOrUpdateEndpointRequest.cs` |
 | `EndpointResponse` | `src/MaxioAdvancedBilling/Models/EndpointResponse.cs` |
 | `UpdateEndpointError` | `src/MaxioAdvancedBilling/Errors/UpdateEndpointError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

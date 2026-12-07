@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Indicates how a trial is handled when the trial period ends and there is no credit card on file. For <c>no_obligation</c>, the subscription transitions to a Trial Ended state. Maxio will not send any emails or statements. For <c>payment_expected</c>, the subscription transitions to a Past Due state. Maxio will send normal dunning emails and statements according to your other settings.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TrialType>))]
-public sealed record TrialType : OpenStringEnum<TrialType>
+public sealed class TrialType : OpenStringEnum<TrialType>
 {
     private TrialType(string value) : base(value)
     {

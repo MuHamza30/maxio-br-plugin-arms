@@ -1,6 +1,5 @@
 using System.Net.Http;
 using System.Net.Http.Headers;
-using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Core.Request;
@@ -24,9 +23,9 @@ internal sealed class BinaryRequest : IRequest
     public static BinaryRequest Create(BinaryContent? binaryContent, string declaredMediaType) =>
         new(binaryContent, declaredMediaType);
 
-    public HttpContent Get()
+    public HttpContent? Get()
     {
-        if (_binaryContent is null) return HttpContent.None;
+        if (_binaryContent is null) return null;
 
         var content = new StreamContent(new NonDisposingStream(_binaryContent.Stream));
         content.Headers.ContentType =

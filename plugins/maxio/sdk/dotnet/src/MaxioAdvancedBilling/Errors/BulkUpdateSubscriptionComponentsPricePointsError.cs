@@ -9,38 +9,42 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class BulkUpdateSubscriptionComponentsPricePointsError : ApiError
 {
-    private readonly Optional<ComponentPricePointError1> _componentPricePointError1Value;
+    private readonly Optional<ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints> _componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue;
 
-    private BulkUpdateSubscriptionComponentsPricePointsError(Optional<ComponentPricePointError1> componentPricePointError1Value,
+    private BulkUpdateSubscriptionComponentsPricePointsError(Optional<ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints> componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _componentPricePointError1Value = componentPricePointError1Value;
+        _componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue =
+            componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue;
     }
 
-    private static BulkUpdateSubscriptionComponentsPricePointsError AsComponentPricePointError1(ComponentPricePointError1 value) =>
-        new(Optional<ComponentPricePointError1>.Some(value), default);
+    private static BulkUpdateSubscriptionComponentsPricePointsError AsComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints value) =>
+        new(Optional<ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints>.Some(value), default);
 
     private static BulkUpdateSubscriptionComponentsPricePointsError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetComponentPricePointError1([NotNullWhen(true)] out ComponentPricePointError1? value) =>
-        _componentPricePointError1Value.TryGetValue(out value);
+    public bool TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints([NotNullWhen(true)] out ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints? value) =>
+        _componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ComponentPricePointError1, TResult> onComponentPricePointError1,
+    public TResult Match<TResult>(Func<ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints, TResult> onComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetComponentPricePointError1(
-                out var componentPricePointError1Value) => onComponentPricePointError1(componentPricePointError1Value),
+            _ when TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(
+                out var componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue) => onComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(
+                componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException(
                 $"{nameof(BulkUpdateSubscriptionComponentsPricePointsError)} holds no value.")
         };
 
-    public void Match(Action<ComponentPricePointError1> onComponentPricePointError1, Action<RawError> otherwise)
+    public void Match(Action<ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints> onComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints,
+        Action<RawError> otherwise)
     {
-        if (TryGetComponentPricePointError1(out var componentPricePointError1Value)) onComponentPricePointError1(
-            componentPricePointError1Value);
+        if (TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(
+            out var componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue)) onComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(
+            componentPricePointErrorBulkUpdateSubscriptionComponentsPricePointsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException(
             $"{nameof(BulkUpdateSubscriptionComponentsPricePointsError)} holds no value.");
@@ -49,7 +53,8 @@ public sealed class BulkUpdateSubscriptionComponentsPricePointsError : ApiError
     private static Task<BulkUpdateSubscriptionComponentsPricePointsError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ComponentPricePointError1>().As(AsComponentPricePointError1),
+            422 => response.Json<ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints>().As(
+                AsComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints),
             _ => response.RawBody().As(AsFallback)
         };
 

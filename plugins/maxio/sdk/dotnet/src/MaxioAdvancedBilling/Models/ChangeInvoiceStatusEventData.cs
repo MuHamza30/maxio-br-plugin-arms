@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -27,13 +28,21 @@ public record ChangeInvoiceStatusEventData
     /// The status of the invoice before any changes occurred. See <see href="https://maxio.zendesk.com/hc/en-us/articles/24252287829645-Advanced-Billing-Invoices-Overview#invoice-statuses">Invoice Statuses</see> for more.
     /// </summary>
     [JsonPropertyName("from_status")]
-    public required InvoiceStatus FromStatus { get; init; }
+    public required InvoiceStatus FromStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The updated status of the invoice after changes have been made. See <see href="https://maxio.zendesk.com/hc/en-us/articles/24252287829645-Advanced-Billing-Invoices-Overview#invoice-statuses">Invoice Statuses</see> for more.
     /// </summary>
     [JsonPropertyName("to_status")]
-    public required InvoiceStatus ToStatus { get; init; }
+    public required InvoiceStatus ToStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("consolidation_level")]

@@ -13,7 +13,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<ActivateSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 | `ActivateSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/ActivateSubscriptionRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `ActivateSubscriptionError` | `src/MaxioAdvancedBilling/Errors/ActivateSubscriptionError.cs` |
-| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
+| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
 
 ### ApplyCouponsToSubscription
 
@@ -31,7 +31,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Query params (wire ← C#)**: `code` ← `Code`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<ApplyCouponsToSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSubscriptionAddCouponError1([NotNullWhen(true)] out SubscriptionAddCouponError1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription([NotNullWhen(true)] out SubscriptionAddCouponErrorApplyCouponsToSubscription? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -39,7 +39,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 | `AddCouponsRequest` | `src/MaxioAdvancedBilling/Models/AddCouponsRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `ApplyCouponsToSubscriptionError` | `src/MaxioAdvancedBilling/Errors/ApplyCouponsToSubscriptionError.cs` |
-| `SubscriptionAddCouponError1` | `src/MaxioAdvancedBilling/Models/SubscriptionAddCouponError1.cs` |
+| `SubscriptionAddCouponErrorApplyCouponsToSubscription` | `src/MaxioAdvancedBilling/Models/SubscriptionAddCouponErrorApplyCouponsToSubscription.cs` |
 
 ### CreateSubscription
 
@@ -47,7 +47,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `CreateSubscription(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<CreateSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -55,7 +55,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 | `CreateSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/CreateSubscriptionRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `CreateSubscriptionError` | `src/MaxioAdvancedBilling/Errors/CreateSubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### FindSubscription
 
@@ -86,9 +86,9 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 | `SubscriptionSort` | `src/MaxioAdvancedBilling/Models/Enums/SubscriptionSort.cs` |
 | `SortingDirection` | `src/MaxioAdvancedBilling/Models/Enums/SortingDirection.cs` |
 | `SubscriptionStateFilter` | `src/MaxioAdvancedBilling/Models/Enums/SubscriptionStateFilter.cs` |
-| `Product1` | `src/MaxioAdvancedBilling/Models/AnyOf/Product1.cs` |
+| `ProductListSubscriptions` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductListSubscriptions.cs` |
 | `QScope` | `src/MaxioAdvancedBilling/Models/Enums/QScope.cs` |
-| `CollectionMethod1` | `src/MaxioAdvancedBilling/Models/Enums/CollectionMethod1.cs` |
+| `CollectionMethodListSubscriptions` | `src/MaxioAdvancedBilling/Models/Enums/CollectionMethodListSubscriptions.cs` |
 | `SubscriptionDateField` | `src/MaxioAdvancedBilling/Models/Enums/SubscriptionDateField.cs` |
 | `GroupStatus` | `src/MaxioAdvancedBilling/Models/Enums/GroupStatus.cs` |
 | `SubscriptionListInclude` | `src/MaxioAdvancedBilling/Models/Enums/SubscriptionListInclude.cs` |
@@ -101,14 +101,14 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<OverrideSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `OverrideSubscriptionOperationRequest` | `src/MaxioAdvancedBilling/Requests/Subscriptions/OverrideSubscriptionOperationRequest.cs` |
 | `OverrideSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/OverrideSubscriptionRequest.cs` |
 | `OverrideSubscriptionError` | `src/MaxioAdvancedBilling/Errors/OverrideSubscriptionError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### PreviewSubscription
 
@@ -163,13 +163,13 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Query params (wire ← C#)**: `coupon_code` ← `CouponCode`
 - **Returns**: `string`
 - **Error**: `ApiException<RemoveCouponFromSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSubscriptionRemoveCouponErrors1([NotNullWhen(true)] out SubscriptionRemoveCouponErrors1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription([NotNullWhen(true)] out SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RemoveCouponFromSubscriptionRequest` | `src/MaxioAdvancedBilling/Requests/Subscriptions/RemoveCouponFromSubscriptionRequest.cs` |
 | `RemoveCouponFromSubscriptionError` | `src/MaxioAdvancedBilling/Errors/RemoveCouponFromSubscriptionError.cs` |
-| `SubscriptionRemoveCouponErrors1` | `src/MaxioAdvancedBilling/Models/SubscriptionRemoveCouponErrors1.cs` |
+| `SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription` | `src/MaxioAdvancedBilling/Models/SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription.cs` |
 
 ### UpdatePrepaidSubscriptionConfiguration
 
@@ -195,7 +195,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
 - **Error**: `ApiException<UpdateSubscriptionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -203,5 +203,5 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 | `UpdateSubscriptionRequest` | `src/MaxioAdvancedBilling/Models/UpdateSubscriptionRequest.cs` |
 | `SubscriptionResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs` |
 | `UpdateSubscriptionError` | `src/MaxioAdvancedBilling/Errors/UpdateSubscriptionError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

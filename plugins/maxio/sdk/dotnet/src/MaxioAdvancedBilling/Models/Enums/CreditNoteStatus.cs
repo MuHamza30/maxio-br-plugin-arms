@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Current status of the credit note.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CreditNoteStatus>))]
-public sealed record CreditNoteStatus : OpenStringEnum<CreditNoteStatus>
+public sealed class CreditNoteStatus : OpenStringEnum<CreditNoteStatus>
 {
     private CreditNoteStatus(string value) : base(value)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,7 +10,11 @@ namespace MaxioAdvancedBilling.Models;
 public record CreateWalletProductRequest
 {
     [JsonPropertyName("wallet_product")]
-    public required WalletProduct WalletProduct { get; init; }
+    public required WalletProduct WalletProduct
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

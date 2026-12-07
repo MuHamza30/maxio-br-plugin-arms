@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -433,4 +434,148 @@ public record Subscription
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Subscription? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && State.ValueEquals(other.State)
+            && BalanceInCents.ValueEquals(other.BalanceInCents)
+            && TotalRevenueInCents.ValueEquals(other.TotalRevenueInCents)
+            && ProductPriceInCents.ValueEquals(other.ProductPriceInCents)
+            && ProductVersionNumber.ValueEquals(other.ProductVersionNumber)
+            && CurrentPeriodEndsAt.ValueEquals(other.CurrentPeriodEndsAt)
+            && NextAssessmentAt.ValueEquals(other.NextAssessmentAt)
+            && TrialStartedAt.ValueEquals(other.TrialStartedAt)
+            && TrialEndedAt.ValueEquals(other.TrialEndedAt)
+            && ActivatedAt.ValueEquals(other.ActivatedAt)
+            && ExpiresAt.ValueEquals(other.ExpiresAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && CancellationMessage.ValueEquals(other.CancellationMessage)
+            && CancellationMethod.ValueEquals(other.CancellationMethod)
+            && CancelAtEndOfPeriod.ValueEquals(other.CancelAtEndOfPeriod)
+            && CanceledAt.ValueEquals(other.CanceledAt)
+            && CurrentPeriodStartedAt.ValueEquals(other.CurrentPeriodStartedAt)
+            && PreviousState.ValueEquals(other.PreviousState)
+            && SignupPaymentId.ValueEquals(other.SignupPaymentId)
+            && SignupRevenue.ValueEquals(other.SignupRevenue)
+            && DelayedCancelAt.ValueEquals(other.DelayedCancelAt)
+            && CouponCode.ValueEquals(other.CouponCode)
+            && SnapDay.ValueEquals(other.SnapDay)
+            && PaymentCollectionMethod.ValueEquals(other.PaymentCollectionMethod)
+            && Customer.ValueEquals(other.Customer)
+            && Product.ValueEquals(other.Product)
+            && CreditCard.ValueEquals(other.CreditCard)
+            && Group.ValueEquals(other.Group)
+            && BankAccount.ValueEquals(other.BankAccount)
+            && PaymentType.ValueEquals(other.PaymentType)
+            && ReferralCode.ValueEquals(other.ReferralCode)
+            && NextProductId.ValueEquals(other.NextProductId)
+            && NextProductHandle.ValueEquals(other.NextProductHandle)
+            && CouponUseCount.ValueEquals(other.CouponUseCount)
+            && CouponUsesAllowed.ValueEquals(other.CouponUsesAllowed)
+            && ReasonCode.ValueEquals(other.ReasonCode)
+            && AutomaticallyResumeAt.ValueEquals(other.AutomaticallyResumeAt)
+            && CouponCodes.ValueEquals(other.CouponCodes)
+            && OfferId.ValueEquals(other.OfferId)
+            && PayerId.ValueEquals(other.PayerId)
+            && CurrentBillingAmountInCents.ValueEquals(other.CurrentBillingAmountInCents)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && ProductPricePointType.ValueEquals(other.ProductPricePointType)
+            && NextProductPricePointId.ValueEquals(other.NextProductPricePointId)
+            && NetTerms.ValueEquals(other.NetTerms)
+            && StoredCredentialTransactionId.ValueEquals(other.StoredCredentialTransactionId)
+            && Reference.ValueEquals(other.Reference)
+            && OnHoldAt.ValueEquals(other.OnHoldAt)
+            && PrepaidDunning.ValueEquals(other.PrepaidDunning)
+            && Coupons.ValueEquals(other.Coupons)
+            && DunningCommunicationDelayEnabled.ValueEquals(other.DunningCommunicationDelayEnabled)
+            && DunningCommunicationDelayTimeZone.ValueEquals(other.DunningCommunicationDelayTimeZone)
+            && ReceivesInvoiceEmails.ValueEquals(other.ReceivesInvoiceEmails)
+            && Locale.ValueEquals(other.Locale)
+            && Currency.ValueEquals(other.Currency)
+            && ScheduledCancellationAt.ValueEquals(other.ScheduledCancellationAt)
+            && CreditBalanceInCents.ValueEquals(other.CreditBalanceInCents)
+            && PrepaymentBalanceInCents.ValueEquals(other.PrepaymentBalanceInCents)
+            && PrepaidConfiguration.ValueEquals(other.PrepaidConfiguration)
+            && SelfServicePageToken.ValueEquals(other.SelfServicePageToken)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(State);
+        hash.AddValue(BalanceInCents);
+        hash.AddValue(TotalRevenueInCents);
+        hash.AddValue(ProductPriceInCents);
+        hash.AddValue(ProductVersionNumber);
+        hash.AddValue(CurrentPeriodEndsAt);
+        hash.AddValue(NextAssessmentAt);
+        hash.AddValue(TrialStartedAt);
+        hash.AddValue(TrialEndedAt);
+        hash.AddValue(ActivatedAt);
+        hash.AddValue(ExpiresAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(CancellationMessage);
+        hash.AddValue(CancellationMethod);
+        hash.AddValue(CancelAtEndOfPeriod);
+        hash.AddValue(CanceledAt);
+        hash.AddValue(CurrentPeriodStartedAt);
+        hash.AddValue(PreviousState);
+        hash.AddValue(SignupPaymentId);
+        hash.AddValue(SignupRevenue);
+        hash.AddValue(DelayedCancelAt);
+        hash.AddValue(CouponCode);
+        hash.AddValue(SnapDay);
+        hash.AddValue(PaymentCollectionMethod);
+        hash.AddValue(Customer);
+        hash.AddValue(Product);
+        hash.AddValue(CreditCard);
+        hash.AddValue(Group);
+        hash.AddValue(BankAccount);
+        hash.AddValue(PaymentType);
+        hash.AddValue(ReferralCode);
+        hash.AddValue(NextProductId);
+        hash.AddValue(NextProductHandle);
+        hash.AddValue(CouponUseCount);
+        hash.AddValue(CouponUsesAllowed);
+        hash.AddValue(ReasonCode);
+        hash.AddValue(AutomaticallyResumeAt);
+        hash.AddValue(CouponCodes);
+        hash.AddValue(OfferId);
+        hash.AddValue(PayerId);
+        hash.AddValue(CurrentBillingAmountInCents);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(ProductPricePointType);
+        hash.AddValue(NextProductPricePointId);
+        hash.AddValue(NetTerms);
+        hash.AddValue(StoredCredentialTransactionId);
+        hash.AddValue(Reference);
+        hash.AddValue(OnHoldAt);
+        hash.AddValue(PrepaidDunning);
+        hash.AddValue(Coupons);
+        hash.AddValue(DunningCommunicationDelayEnabled);
+        hash.AddValue(DunningCommunicationDelayTimeZone);
+        hash.AddValue(ReceivesInvoiceEmails);
+        hash.AddValue(Locale);
+        hash.AddValue(Currency);
+        hash.AddValue(ScheduledCancellationAt);
+        hash.AddValue(CreditBalanceInCents);
+        hash.AddValue(PrepaymentBalanceInCents);
+        hash.AddValue(PrepaidConfiguration);
+        hash.AddValue(SelfServicePageToken);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

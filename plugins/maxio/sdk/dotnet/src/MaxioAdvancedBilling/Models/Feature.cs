@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -10,13 +11,21 @@ public record Feature
     /// A unique, lowercase, underscore-separated identifier for the feature. Immutable once set.
     /// </summary>
     [JsonPropertyName("key")]
-    public required string Key { get; init; }
+    public required string Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The display name of the feature.
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("description")]
@@ -29,7 +38,11 @@ public record Feature
     /// - <c>service_right</c>: a free-form value (text, boolean, or number) that isn't a simple access flag or a metered limit.
     /// </summary>
     [JsonPropertyName("kind")]
-    public required FeatureKind Kind { get; init; }
+    public required FeatureKind Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Required when <c>kind</c> is <c>usage_limit</c>.

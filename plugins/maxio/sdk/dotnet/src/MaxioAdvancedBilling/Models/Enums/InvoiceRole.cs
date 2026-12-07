@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<InvoiceRole>))]
-public sealed record InvoiceRole : OpenStringEnum<InvoiceRole>
+public sealed class InvoiceRole : OpenStringEnum<InvoiceRole>
 {
     private InvoiceRole(string value) : base(value)
     {

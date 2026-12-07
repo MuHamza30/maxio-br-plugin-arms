@@ -7,7 +7,11 @@ namespace MaxioAdvancedBilling.Models;
 public record TooManyManagementLinkRequests
 {
     [JsonPropertyName("error")]
-    public required string Error { get; init; }
+    public required string Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("new_link_available_at")]
     public required DateTimeOffset NewLinkAvailableAt { get; init; }

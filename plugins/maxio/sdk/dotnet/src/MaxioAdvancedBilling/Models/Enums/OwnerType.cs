@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The polymorphic owner type. <c>subscription</c> is the only value currently supported.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<OwnerType>))]
-public sealed record OwnerType : OpenStringEnum<OwnerType>
+public sealed class OwnerType : OpenStringEnum<OwnerType>
 {
     private OwnerType(string value) : base(value)
     {

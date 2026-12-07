@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 using MaxioAdvancedBilling.Models.Enums;
@@ -40,7 +42,11 @@ public record CreateSegment
     /// The identifier for the pricing scheme. See <see href="https://help.chargify.com/products/product-components.html">Product Components</see> for an overview of pricing schemes.
     /// </summary>
     [JsonPropertyName("pricing_scheme")]
-    public required PricingScheme PricingScheme { get; init; }
+    public required PricingScheme PricingScheme
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("prices")]
@@ -48,4 +54,36 @@ public record CreateSegment
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CreateSegment? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return SegmentProperty1Value.ValueEquals(other.SegmentProperty1Value)
+            && SegmentProperty2Value.ValueEquals(other.SegmentProperty2Value)
+            && SegmentProperty3Value.ValueEquals(other.SegmentProperty3Value)
+            && SegmentProperty4Value.ValueEquals(other.SegmentProperty4Value)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && Prices.ValueEquals(other.Prices)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(SegmentProperty1Value);
+        hash.AddValue(SegmentProperty2Value);
+        hash.AddValue(SegmentProperty3Value);
+        hash.AddValue(SegmentProperty4Value);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(Prices);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

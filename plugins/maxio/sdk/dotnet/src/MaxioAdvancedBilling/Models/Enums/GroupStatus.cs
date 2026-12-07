@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<GroupStatus>))]
-public sealed record GroupStatus : OpenStringEnum<GroupStatus>
+public sealed class GroupStatus : OpenStringEnum<GroupStatus>
 {
     private GroupStatus(string value) : base(value)
     {

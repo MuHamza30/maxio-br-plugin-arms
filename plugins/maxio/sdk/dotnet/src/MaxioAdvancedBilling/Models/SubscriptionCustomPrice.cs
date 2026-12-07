@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
@@ -28,13 +29,21 @@ public record SubscriptionCustomPrice
     /// Required if using <c>custom_price</c> attribute.
     /// </summary>
     [JsonPropertyName("price_in_cents")]
-    public required PriceInCents PriceInCents { get; init; }
+    public required PriceInCents PriceInCents
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Required if using <c>custom_price</c> attribute.
     /// </summary>
     [JsonPropertyName("interval")]
-    public required Interval Interval { get; init; }
+    public required Interval Interval
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Required if using <c>custom_price</c> attribute.

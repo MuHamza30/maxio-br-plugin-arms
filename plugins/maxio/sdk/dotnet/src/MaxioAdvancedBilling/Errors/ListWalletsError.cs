@@ -11,48 +11,48 @@ public sealed class ListWalletsError : ApiError
 {
     private readonly Optional<RawError> _noContentValue;
 
-    private readonly Optional<WalletErrorResponse1> _walletErrorResponse1Value;
+    private readonly Optional<WalletErrorResponseModel> _walletErrorResponseModelValue;
 
     private ListWalletsError(Optional<RawError> noContentValue,
-        Optional<WalletErrorResponse1> walletErrorResponse1Value,
+        Optional<WalletErrorResponseModel> walletErrorResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _noContentValue = noContentValue;
-        _walletErrorResponse1Value = walletErrorResponse1Value;
+        _walletErrorResponseModelValue = walletErrorResponseModelValue;
     }
 
     private static ListWalletsError AsNoContent(RawError value) =>
         new(Optional<RawError>.Some(value), default, default);
 
-    private static ListWalletsError AsWalletErrorResponse1(WalletErrorResponse1 value) =>
-        new(default, Optional<WalletErrorResponse1>.Some(value), default);
+    private static ListWalletsError AsWalletErrorResponseModel(WalletErrorResponseModel value) =>
+        new(default, Optional<WalletErrorResponseModel>.Some(value), default);
 
     private static ListWalletsError AsFallback(RawError value) => new(default, default, Optional<RawError>.Some(value));
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public bool TryGetWalletErrorResponse1([NotNullWhen(true)] out WalletErrorResponse1? value) =>
-        _walletErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value) =>
+        _walletErrorResponseModelValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<RawError, TResult> onNoContent,
-        Func<WalletErrorResponse1, TResult> onWalletErrorResponse1,
+        Func<WalletErrorResponseModel, TResult> onWalletErrorResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
-            _ when TryGetWalletErrorResponse1(out var walletErrorResponse1Value) => onWalletErrorResponse1(
-                walletErrorResponse1Value),
+            _ when TryGetWalletErrorResponseModel(out var walletErrorResponseModelValue) => onWalletErrorResponseModel(
+                walletErrorResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ListWalletsError)} holds no value.")
         };
 
     public void Match(Action<RawError> onNoContent,
-        Action<WalletErrorResponse1> onWalletErrorResponse1,
+        Action<WalletErrorResponseModel> onWalletErrorResponseModel,
         Action<RawError> otherwise)
     {
         if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
-        else if (TryGetWalletErrorResponse1(out var walletErrorResponse1Value)) onWalletErrorResponse1(
-            walletErrorResponse1Value);
+        else if (TryGetWalletErrorResponseModel(out var walletErrorResponseModelValue)) onWalletErrorResponseModel(
+            walletErrorResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ListWalletsError)} holds no value.");
     }
@@ -61,7 +61,7 @@ public sealed class ListWalletsError : ApiError
         response.StatusCode switch
         {
             403 => response.RawBody().As(AsNoContent),
-            422 => response.Json<WalletErrorResponse1>().As(AsWalletErrorResponse1),
+            422 => response.Json<WalletErrorResponseModel>().As(AsWalletErrorResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

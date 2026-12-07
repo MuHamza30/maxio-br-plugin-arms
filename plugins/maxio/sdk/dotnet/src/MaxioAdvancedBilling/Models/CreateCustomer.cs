@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -7,13 +8,25 @@ namespace MaxioAdvancedBilling.Models;
 public record CreateCustomer
 {
     [JsonPropertyName("first_name")]
-    public required string FirstName { get; init; }
+    public required string FirstName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("last_name")]
-    public required string LastName { get; init; }
+    public required string LastName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("email")]
-    public required string Email { get; init; }
+    public required string Email
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("cc_emails")]

@@ -9,48 +9,49 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class ReopenInvoiceError : ApiError
 {
-    private readonly Optional<ErrorListResponse1> _errorListResponse1Value;
+    private readonly Optional<ErrorListResponseModel> _errorListResponseModelValue;
 
     private readonly Optional<object?> _objectValue;
 
-    private ReopenInvoiceError(Optional<ErrorListResponse1> errorListResponse1Value,
+    private ReopenInvoiceError(Optional<ErrorListResponseModel> errorListResponseModelValue,
         Optional<object?> objectValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorListResponse1Value = errorListResponse1Value;
+        _errorListResponseModelValue = errorListResponseModelValue;
         _objectValue = objectValue;
     }
 
-    private static ReopenInvoiceError AsErrorListResponse1(ErrorListResponse1 value) =>
-        new(Optional<ErrorListResponse1>.Some(value), default, default);
+    private static ReopenInvoiceError AsErrorListResponseModel(ErrorListResponseModel value) =>
+        new(Optional<ErrorListResponseModel>.Some(value), default, default);
 
     private static ReopenInvoiceError AsObject(object? value) => new(default, Optional<object?>.Some(value), default);
 
     private static ReopenInvoiceError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value) =>
-        _errorListResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value) =>
+        _errorListResponseModelValue.TryGetValue(out value);
 
     public bool TryGetObject(out object? value) => _objectValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorListResponse1, TResult> onErrorListResponse1,
+    public TResult Match<TResult>(Func<ErrorListResponseModel, TResult> onErrorListResponseModel,
         Func<object?, TResult> onObject,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorListResponse1(out var errorListResponse1Value) => onErrorListResponse1(
-                errorListResponse1Value),
+            _ when TryGetErrorListResponseModel(out var errorListResponseModelValue) => onErrorListResponseModel(
+                errorListResponseModelValue),
             _ when TryGetObject(out var objectValue) => onObject(objectValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ReopenInvoiceError)} holds no value.")
         };
 
-    public void Match(Action<ErrorListResponse1> onErrorListResponse1,
+    public void Match(Action<ErrorListResponseModel> onErrorListResponseModel,
         Action<object?> onObject,
         Action<RawError> otherwise)
     {
-        if (TryGetErrorListResponse1(out var errorListResponse1Value)) onErrorListResponse1(errorListResponse1Value);
+        if (TryGetErrorListResponseModel(out var errorListResponseModelValue)) onErrorListResponseModel(
+            errorListResponseModelValue);
         else if (TryGetObject(out var objectValue)) onObject(objectValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ReopenInvoiceError)} holds no value.");
@@ -60,7 +61,7 @@ public sealed class ReopenInvoiceError : ApiError
         response.StatusCode switch
         {
             404 => response.Json<object?>().As(AsObject),
-            422 => response.Json<ErrorListResponse1>().As(AsErrorListResponse1),
+            422 => response.Json<ErrorListResponseModel>().As(AsErrorListResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

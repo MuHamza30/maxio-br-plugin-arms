@@ -33,7 +33,7 @@ public sealed class SubscriptionStatus
     /// Cancel Delayed Cancellation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DelayedCancellationResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelDelayedCancellationError"/> when the server returns an error response.</exception>
@@ -63,7 +63,7 @@ public sealed class SubscriptionStatus
     /// Cancel Dunning
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelDunningError"/> when the server returns an error response.</exception>
@@ -90,7 +90,7 @@ public sealed class SubscriptionStatus
     /// Cancel Subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelSubscriptionError"/> when the server returns an error response.</exception>
@@ -118,7 +118,7 @@ public sealed class SubscriptionStatus
     /// Initiate Delayed Cancellation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DelayedCancellationResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="InitiateDelayedCancellationError"/> when the server returns an error response.</exception>
@@ -145,7 +145,7 @@ public sealed class SubscriptionStatus
     /// Hold / Pause Subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PauseSubscriptionError"/> when the server returns an error response.</exception>
@@ -178,7 +178,7 @@ public sealed class SubscriptionStatus
     /// Preview Renewal
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RenewalPreviewResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreviewRenewalError"/> when the server returns an error response.</exception>
@@ -235,7 +235,7 @@ public sealed class SubscriptionStatus
     /// Reactivate Subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReactivateSubscriptionError"/> when the server returns an error response.</exception>
@@ -481,7 +481,7 @@ public sealed class SubscriptionStatus
     /// Resume Subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResumeSubscriptionError"/> when the server returns an error response.</exception>
@@ -508,7 +508,7 @@ public sealed class SubscriptionStatus
     /// Retry Subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RetrySubscriptionError"/> when the server returns an error response.</exception>
@@ -544,7 +544,7 @@ public sealed class SubscriptionStatus
     /// Update Automatic Subscription Resumption
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SubscriptionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateAutomaticSubscriptionResumptionError"/> when the server returns an error response.</exception>

@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// Applicable only to stackable coupons. For <c>compound</c>, Percentage-based discounts will be calculated against the remaining price, after prior discounts have been calculated. For <c>full-price</c>, Percentage-based discounts will always be calculated against the original item price, before other discounts are applied.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CompoundingStrategy>))]
-public sealed record CompoundingStrategy : OpenStringEnum<CompoundingStrategy>
+public sealed class CompoundingStrategy : OpenStringEnum<CompoundingStrategy>
 {
     private CompoundingStrategy(string value) : base(value)
     {

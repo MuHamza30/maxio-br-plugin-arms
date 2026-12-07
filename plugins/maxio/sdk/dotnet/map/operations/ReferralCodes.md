@@ -14,12 +14,12 @@ Accessor: `client.ReferralCodes` · Source: `src/MaxioAdvancedBilling/Api/Referr
 - **Query params (wire ← C#)**: `code` ← `Code`
 - **Returns**: `ReferralValidationResponse`
 - **Error**: `ApiException<ValidateReferralCodeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleStringErrorResponse1([NotNullWhen(true)] out SingleStringErrorResponse1? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleStringErrorResponseModel([NotNullWhen(true)] out SingleStringErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ValidateReferralCodeRequest` | `src/MaxioAdvancedBilling/Requests/ReferralCodes/ValidateReferralCodeRequest.cs` |
 | `ReferralValidationResponse` | `src/MaxioAdvancedBilling/Models/ReferralValidationResponse.cs` |
 | `ValidateReferralCodeError` | `src/MaxioAdvancedBilling/Errors/ValidateReferralCodeError.cs` |
-| `SingleStringErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleStringErrorResponse1.cs` |
+| `SingleStringErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleStringErrorResponseModel.cs` |
 

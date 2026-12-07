@@ -12,13 +12,13 @@ Accessor: `client.ApiExports` · Source: `src/MaxioAdvancedBilling/Api/ApiExport
 - **Signature**: `ExportInvoices(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchJobResponse`
 - **Error**: `ApiException<ExportInvoicesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `BatchJobResponse` | `src/MaxioAdvancedBilling/Models/BatchJobResponse.cs` |
 | `ExportInvoicesError` | `src/MaxioAdvancedBilling/Errors/ExportInvoicesError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### ExportProformaInvoices
 
@@ -26,13 +26,13 @@ Accessor: `client.ApiExports` · Source: `src/MaxioAdvancedBilling/Api/ApiExport
 - **Signature**: `ExportProformaInvoices(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchJobResponse`
 - **Error**: `ApiException<ExportProformaInvoicesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `BatchJobResponse` | `src/MaxioAdvancedBilling/Models/BatchJobResponse.cs` |
 | `ExportProformaInvoicesError` | `src/MaxioAdvancedBilling/Errors/ExportProformaInvoicesError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### ExportSubscriptions
 
@@ -40,13 +40,13 @@ Accessor: `client.ApiExports` · Source: `src/MaxioAdvancedBilling/Api/ApiExport
 - **Signature**: `ExportSubscriptions(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchJobResponse`
 - **Error**: `ApiException<ExportSubscriptionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `BatchJobResponse` | `src/MaxioAdvancedBilling/Models/BatchJobResponse.cs` |
 | `ExportSubscriptionsError` | `src/MaxioAdvancedBilling/Errors/ExportSubscriptionsError.cs` |
-| `SingleErrorResponse1` | `src/MaxioAdvancedBilling/Models/SingleErrorResponse1.cs` |
+| `SingleErrorResponseModel` | `src/MaxioAdvancedBilling/Models/SingleErrorResponseModel.cs` |
 
 ### ListExportedInvoices
 

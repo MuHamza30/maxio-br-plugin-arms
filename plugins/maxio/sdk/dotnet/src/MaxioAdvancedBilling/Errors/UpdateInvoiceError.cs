@@ -9,54 +9,55 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class UpdateInvoiceError : ApiError
 {
-    private readonly Optional<ErrorArrayMapResponse1> _errorArrayMapResponse1Value;
+    private readonly Optional<ErrorArrayMapResponseModel> _errorArrayMapResponseModelValue;
 
-    private readonly Optional<ErrorListResponse1> _errorListResponse1Value;
+    private readonly Optional<ErrorListResponseModel> _errorListResponseModelValue;
 
-    private UpdateInvoiceError(Optional<ErrorArrayMapResponse1> errorArrayMapResponse1Value,
-        Optional<ErrorListResponse1> errorListResponse1Value,
+    private UpdateInvoiceError(Optional<ErrorArrayMapResponseModel> errorArrayMapResponseModelValue,
+        Optional<ErrorListResponseModel> errorListResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorArrayMapResponse1Value = errorArrayMapResponse1Value;
-        _errorListResponse1Value = errorListResponse1Value;
+        _errorArrayMapResponseModelValue = errorArrayMapResponseModelValue;
+        _errorListResponseModelValue = errorListResponseModelValue;
     }
 
-    private static UpdateInvoiceError AsErrorArrayMapResponse1(ErrorArrayMapResponse1 value) =>
-        new(Optional<ErrorArrayMapResponse1>.Some(value), default, default);
+    private static UpdateInvoiceError AsErrorArrayMapResponseModel(ErrorArrayMapResponseModel value) =>
+        new(Optional<ErrorArrayMapResponseModel>.Some(value), default, default);
 
-    private static UpdateInvoiceError AsErrorListResponse1(ErrorListResponse1 value) =>
-        new(default, Optional<ErrorListResponse1>.Some(value), default);
+    private static UpdateInvoiceError AsErrorListResponseModel(ErrorListResponseModel value) =>
+        new(default, Optional<ErrorListResponseModel>.Some(value), default);
 
     private static UpdateInvoiceError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value) =>
-        _errorArrayMapResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value) =>
+        _errorArrayMapResponseModelValue.TryGetValue(out value);
 
-    public bool TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value) =>
-        _errorListResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value) =>
+        _errorListResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorArrayMapResponse1, TResult> onErrorArrayMapResponse1,
-        Func<ErrorListResponse1, TResult> onErrorListResponse1,
+    public TResult Match<TResult>(Func<ErrorArrayMapResponseModel, TResult> onErrorArrayMapResponseModel,
+        Func<ErrorListResponseModel, TResult> onErrorListResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value) => onErrorArrayMapResponse1(
-                errorArrayMapResponse1Value),
-            _ when TryGetErrorListResponse1(out var errorListResponse1Value) => onErrorListResponse1(
-                errorListResponse1Value),
+            _ when TryGetErrorArrayMapResponseModel(
+                out var errorArrayMapResponseModelValue) => onErrorArrayMapResponseModel(
+                errorArrayMapResponseModelValue),
+            _ when TryGetErrorListResponseModel(out var errorListResponseModelValue) => onErrorListResponseModel(
+                errorListResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateInvoiceError)} holds no value.")
         };
 
-    public void Match(Action<ErrorArrayMapResponse1> onErrorArrayMapResponse1,
-        Action<ErrorListResponse1> onErrorListResponse1,
+    public void Match(Action<ErrorArrayMapResponseModel> onErrorArrayMapResponseModel,
+        Action<ErrorListResponseModel> onErrorListResponseModel,
         Action<RawError> otherwise)
     {
-        if (TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value)) onErrorArrayMapResponse1(
-            errorArrayMapResponse1Value);
-        else if (TryGetErrorListResponse1(out var errorListResponse1Value)) onErrorListResponse1(
-            errorListResponse1Value);
+        if (TryGetErrorArrayMapResponseModel(out var errorArrayMapResponseModelValue)) onErrorArrayMapResponseModel(
+            errorArrayMapResponseModelValue);
+        else if (TryGetErrorListResponseModel(out var errorListResponseModelValue)) onErrorListResponseModel(
+            errorListResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateInvoiceError)} holds no value.");
     }
@@ -64,8 +65,8 @@ public sealed class UpdateInvoiceError : ApiError
     private static Task<UpdateInvoiceError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            404 => response.Json<ErrorListResponse1>().As(AsErrorListResponse1),
-            422 => response.Json<ErrorArrayMapResponse1>().As(AsErrorArrayMapResponse1),
+            404 => response.Json<ErrorListResponseModel>().As(AsErrorListResponseModel),
+            422 => response.Json<ErrorArrayMapResponseModel>().As(AsErrorArrayMapResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

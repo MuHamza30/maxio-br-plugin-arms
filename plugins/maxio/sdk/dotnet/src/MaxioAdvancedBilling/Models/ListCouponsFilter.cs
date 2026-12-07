@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -75,4 +76,42 @@ public record ListCouponsFilter
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ListCouponsFilter? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return DateField.ValueEquals(other.DateField)
+            && StartDate.ValueEquals(other.StartDate)
+            && EndDate.ValueEquals(other.EndDate)
+            && StartDatetime.ValueEquals(other.StartDatetime)
+            && EndDatetime.ValueEquals(other.EndDatetime)
+            && Ids.ValueEquals(other.Ids)
+            && Codes.ValueEquals(other.Codes)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && IncludeArchived.ValueEquals(other.IncludeArchived)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(DateField);
+        hash.AddValue(StartDate);
+        hash.AddValue(EndDate);
+        hash.AddValue(StartDatetime);
+        hash.AddValue(EndDatetime);
+        hash.AddValue(Ids);
+        hash.AddValue(Codes);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(IncludeArchived);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

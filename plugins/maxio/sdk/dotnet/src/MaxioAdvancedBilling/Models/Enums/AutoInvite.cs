@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(IntEnumConverter<AutoInvite>))]
-public sealed record AutoInvite : OpenIntEnum<AutoInvite>
+public sealed class AutoInvite : OpenIntEnum<AutoInvite>
 {
     private AutoInvite(long value) : base(value)
     {

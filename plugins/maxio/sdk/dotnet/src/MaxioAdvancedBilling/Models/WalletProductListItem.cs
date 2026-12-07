@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -268,4 +269,102 @@ public record WalletProductListItem
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WalletProductListItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Handle.ValueEquals(other.Handle)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && UnitName.ValueEquals(other.UnitName)
+            && UnitPrice.ValueEquals(other.UnitPrice)
+            && ProductFamilyId.ValueEquals(other.ProductFamilyId)
+            && ProductFamilyName.ValueEquals(other.ProductFamilyName)
+            && ProductFamilyHandle.ValueEquals(other.ProductFamilyHandle)
+            && PricePerUnitInCents.ValueEquals(other.PricePerUnitInCents)
+            && Kind.ValueEquals(other.Kind)
+            && Archived.ValueEquals(other.Archived)
+            && Description.ValueEquals(other.Description)
+            && DefaultPricePointId.ValueEquals(other.DefaultPricePointId)
+            && OveragePrices.ValueEquals(other.OveragePrices)
+            && Prices.ValueEquals(other.Prices)
+            && PricePointCount.ValueEquals(other.PricePointCount)
+            && PricePointsUrl.ValueEquals(other.PricePointsUrl)
+            && DefaultPricePointName.ValueEquals(other.DefaultPricePointName)
+            && Taxable.ValueEquals(other.Taxable)
+            && TaxCode.ValueEquals(other.TaxCode)
+            && Recurring.ValueEquals(other.Recurring)
+            && UpgradeCharge.ValueEquals(other.UpgradeCharge)
+            && DowngradeCredit.ValueEquals(other.DowngradeCredit)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && ArchivedAt.ValueEquals(other.ArchivedAt)
+            && HideDateRangeOnInvoice.ValueEquals(other.HideDateRangeOnInvoice)
+            && AllowFractionalQuantities.ValueEquals(other.AllowFractionalQuantities)
+            && ItemCategory.ValueEquals(other.ItemCategory)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && AccountingCode.ValueEquals(other.AccountingCode)
+            && EventBasedBillingMetricId.ValueEquals(other.EventBasedBillingMetricId)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && UnspscCode.ValueEquals(other.UnspscCode)
+            && Features.ValueEquals(other.Features)
+            && UsedBy.ValueEquals(other.UsedBy)
+            && PricePointSummary.ValueEquals(other.PricePointSummary)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Handle);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(UnitName);
+        hash.AddValue(UnitPrice);
+        hash.AddValue(ProductFamilyId);
+        hash.AddValue(ProductFamilyName);
+        hash.AddValue(ProductFamilyHandle);
+        hash.AddValue(PricePerUnitInCents);
+        hash.AddValue(Kind);
+        hash.AddValue(Archived);
+        hash.AddValue(Description);
+        hash.AddValue(DefaultPricePointId);
+        hash.AddValue(OveragePrices);
+        hash.AddValue(Prices);
+        hash.AddValue(PricePointCount);
+        hash.AddValue(PricePointsUrl);
+        hash.AddValue(DefaultPricePointName);
+        hash.AddValue(Taxable);
+        hash.AddValue(TaxCode);
+        hash.AddValue(Recurring);
+        hash.AddValue(UpgradeCharge);
+        hash.AddValue(DowngradeCredit);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(ArchivedAt);
+        hash.AddValue(HideDateRangeOnInvoice);
+        hash.AddValue(AllowFractionalQuantities);
+        hash.AddValue(ItemCategory);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(AccountingCode);
+        hash.AddValue(EventBasedBillingMetricId);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(UnspscCode);
+        hash.AddValue(Features);
+        hash.AddValue(UsedBy);
+        hash.AddValue(PricePointSummary);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

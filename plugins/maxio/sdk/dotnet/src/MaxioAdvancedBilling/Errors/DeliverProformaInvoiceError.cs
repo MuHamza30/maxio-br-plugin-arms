@@ -9,20 +9,20 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class DeliverProformaInvoiceError : ApiError
 {
-    private readonly Optional<ErrorListResponse1> _errorListResponse1Value;
+    private readonly Optional<ErrorListResponseModel> _errorListResponseModelValue;
 
     private readonly Optional<RawError> _noContentValue;
 
-    private DeliverProformaInvoiceError(Optional<ErrorListResponse1> errorListResponse1Value,
+    private DeliverProformaInvoiceError(Optional<ErrorListResponseModel> errorListResponseModelValue,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorListResponse1Value = errorListResponse1Value;
+        _errorListResponseModelValue = errorListResponseModelValue;
         _noContentValue = noContentValue;
     }
 
-    private static DeliverProformaInvoiceError AsErrorListResponse1(ErrorListResponse1 value) =>
-        new(Optional<ErrorListResponse1>.Some(value), default, default);
+    private static DeliverProformaInvoiceError AsErrorListResponseModel(ErrorListResponseModel value) =>
+        new(Optional<ErrorListResponseModel>.Some(value), default, default);
 
     private static DeliverProformaInvoiceError AsNoContent(RawError value) =>
         new(default, Optional<RawError>.Some(value), default);
@@ -30,28 +30,29 @@ public sealed class DeliverProformaInvoiceError : ApiError
     private static DeliverProformaInvoiceError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value) =>
-        _errorListResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value) =>
+        _errorListResponseModelValue.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorListResponse1, TResult> onErrorListResponse1,
+    public TResult Match<TResult>(Func<ErrorListResponseModel, TResult> onErrorListResponseModel,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorListResponse1(out var errorListResponse1Value) => onErrorListResponse1(
-                errorListResponse1Value),
+            _ when TryGetErrorListResponseModel(out var errorListResponseModelValue) => onErrorListResponseModel(
+                errorListResponseModelValue),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(DeliverProformaInvoiceError)} holds no value.")
         };
 
-    public void Match(Action<ErrorListResponse1> onErrorListResponse1,
+    public void Match(Action<ErrorListResponseModel> onErrorListResponseModel,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
     {
-        if (TryGetErrorListResponse1(out var errorListResponse1Value)) onErrorListResponse1(errorListResponse1Value);
+        if (TryGetErrorListResponseModel(out var errorListResponseModelValue)) onErrorListResponseModel(
+            errorListResponseModelValue);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(DeliverProformaInvoiceError)} holds no value.");
@@ -61,7 +62,7 @@ public sealed class DeliverProformaInvoiceError : ApiError
         response.StatusCode switch
         {
             404 => response.RawBody().As(AsNoContent),
-            422 => response.Json<ErrorListResponse1>().As(AsErrorListResponse1),
+            422 => response.Json<ErrorListResponseModel>().As(AsErrorListResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

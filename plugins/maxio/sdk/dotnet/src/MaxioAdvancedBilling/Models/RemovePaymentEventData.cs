@@ -20,7 +20,11 @@ public record RemovePaymentEventData
     /// Memo of the original payment
     /// </summary>
     [JsonPropertyName("memo")]
-    public required string Memo { get; init; }
+    public required string Memo
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Full amount of the original payment
@@ -33,7 +37,11 @@ public record RemovePaymentEventData
     /// Applied amount of the original payment
     /// </summary>
     [JsonPropertyName("applied_amount")]
-    public required string AppliedAmount { get; init; }
+    public required string AppliedAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Transaction time of the original payment, in ISO 8601 format, i.e. "2019-06-07T17:20:06Z"
@@ -45,7 +53,11 @@ public record RemovePaymentEventData
     /// A nested data structure detailing the method of payment
     /// </summary>
     [JsonPropertyName("payment_method")]
-    public required InvoiceEventPayment PaymentMethod { get; init; }
+    public required InvoiceEventPayment PaymentMethod
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The flag that shows whether the original payment was a prepayment or not

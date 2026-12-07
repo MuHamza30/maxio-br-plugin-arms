@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -12,13 +13,21 @@ public record RefundInvoice
     /// The amount to be refunded in decimal format as a string. Example: "10.50". Must not exceed the remaining refundable balance of the payment.
     /// </summary>
     [JsonPropertyName("amount")]
-    public required string Amount { get; init; }
+    public required string Amount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A description that will be attached to the refund
     /// </summary>
     [JsonPropertyName("memo")]
-    public required string Memo { get; init; }
+    public required string Memo
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The ID of the payment to be refunded

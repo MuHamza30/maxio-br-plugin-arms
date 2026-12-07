@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 
@@ -46,7 +47,7 @@ public record UpdateSubscription
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("snap_day")]
-    public SnapDay1? SnapDay { get; init; }
+    public SnapDayUpdateSubscription? SnapDay { get; init; }
 
     /// <summary>
     /// (Optional) Set this attribute to a future date/time to update a subscription in the Awaiting Signup Date state, to Awaiting Signup. In the Awaiting Signup state, a subscription behaves like any other. It can be canceled, allocated to, or have its billing date changed, etc. When the <c>initial_billing_at</c> date hits, the subscription will transition to the expected state. If the product has a trial, the subscription will enter a trial, otherwise it will go active. Setup fees will be respected either before or after the trial, as configured on the price point. If the payment is due at the initial_billing_at and it fails the subscription will be immediately canceled. You can omit the initial_billing_at date to activate the subscription immediately. See the <see href="https://maxio.zendesk.com/hc/en-us/articles/24251489107213-Advanced-Billing-Subscription-Imports#date-format">subscription import</see> documentation for more information about Date/Time formats.
@@ -90,7 +91,7 @@ public record UpdateSubscription
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("net_terms")]
-    public NetTerms1? NetTerms { get; init; }
+    public NetTermsUpdateSubscription? NetTerms { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("stored_credential_transaction_id")]
@@ -144,4 +145,70 @@ public record UpdateSubscription
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(UpdateSubscription? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return CreditCardAttributes.ValueEquals(other.CreditCardAttributes)
+            && ProductHandle.ValueEquals(other.ProductHandle)
+            && ProductId.ValueEquals(other.ProductId)
+            && ProductChangeDelayed.ValueEquals(other.ProductChangeDelayed)
+            && NextProductId.ValueEquals(other.NextProductId)
+            && NextProductPricePointId.ValueEquals(other.NextProductPricePointId)
+            && SnapDay.ValueEquals(other.SnapDay)
+            && InitialBillingAt.ValueEquals(other.InitialBillingAt)
+            && DeferSignup.ValueEquals(other.DeferSignup)
+            && NextBillingAt.ValueEquals(other.NextBillingAt)
+            && BrandingThemeId.ValueEquals(other.BrandingThemeId)
+            && ExpiresAt.ValueEquals(other.ExpiresAt)
+            && PaymentCollectionMethod.ValueEquals(other.PaymentCollectionMethod)
+            && ReceivesInvoiceEmails.ValueEquals(other.ReceivesInvoiceEmails)
+            && NetTerms.ValueEquals(other.NetTerms)
+            && StoredCredentialTransactionId.ValueEquals(other.StoredCredentialTransactionId)
+            && Reference.ValueEquals(other.Reference)
+            && CustomPrice.ValueEquals(other.CustomPrice)
+            && Components.ValueEquals(other.Components)
+            && DunningCommunicationDelayEnabled.ValueEquals(other.DunningCommunicationDelayEnabled)
+            && DunningCommunicationDelayTimeZone.ValueEquals(other.DunningCommunicationDelayTimeZone)
+            && ProductPricePointId.ValueEquals(other.ProductPricePointId)
+            && ProductPricePointHandle.ValueEquals(other.ProductPricePointHandle)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(CreditCardAttributes);
+        hash.AddValue(ProductHandle);
+        hash.AddValue(ProductId);
+        hash.AddValue(ProductChangeDelayed);
+        hash.AddValue(NextProductId);
+        hash.AddValue(NextProductPricePointId);
+        hash.AddValue(SnapDay);
+        hash.AddValue(InitialBillingAt);
+        hash.AddValue(DeferSignup);
+        hash.AddValue(NextBillingAt);
+        hash.AddValue(BrandingThemeId);
+        hash.AddValue(ExpiresAt);
+        hash.AddValue(PaymentCollectionMethod);
+        hash.AddValue(ReceivesInvoiceEmails);
+        hash.AddValue(NetTerms);
+        hash.AddValue(StoredCredentialTransactionId);
+        hash.AddValue(Reference);
+        hash.AddValue(CustomPrice);
+        hash.AddValue(Components);
+        hash.AddValue(DunningCommunicationDelayEnabled);
+        hash.AddValue(DunningCommunicationDelayTimeZone);
+        hash.AddValue(ProductPricePointId);
+        hash.AddValue(ProductPricePointHandle);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

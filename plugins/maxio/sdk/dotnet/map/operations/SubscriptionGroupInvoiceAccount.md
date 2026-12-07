@@ -13,7 +13,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
   - required: `Uid`
 - **Returns**: `SubscriptionGroupPrepaymentResponse`
 - **Error**: `ApiException<CreateSubscriptionGroupPrepaymentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,7 +21,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
 | `SubscriptionGroupPrepaymentRequest` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupPrepaymentRequest.cs` |
 | `SubscriptionGroupPrepaymentResponse` | `src/MaxioAdvancedBilling/Models/SubscriptionGroupPrepaymentResponse.cs` |
 | `CreateSubscriptionGroupPrepaymentError` | `src/MaxioAdvancedBilling/Errors/CreateSubscriptionGroupPrepaymentError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### DeductSubscriptionGroupServiceCredit
 
@@ -30,7 +30,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
   - required: `Uid`
 - **Returns**: `ServiceCredit`
 - **Error**: `ApiException<DeductSubscriptionGroupServiceCreditError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -38,7 +38,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
 | `DeductServiceCreditRequest` | `src/MaxioAdvancedBilling/Models/DeductServiceCreditRequest.cs` |
 | `ServiceCredit` | `src/MaxioAdvancedBilling/Models/ServiceCredit.cs` |
 | `DeductSubscriptionGroupServiceCreditError` | `src/MaxioAdvancedBilling/Errors/DeductSubscriptionGroupServiceCreditError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### IssueSubscriptionGroupServiceCredit
 
@@ -47,7 +47,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
   - required: `Uid`
 - **Returns**: `ServiceCreditResponse`
 - **Error**: `ApiException<IssueSubscriptionGroupServiceCreditError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -55,7 +55,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
 | `IssueServiceCreditRequest` | `src/MaxioAdvancedBilling/Models/IssueServiceCreditRequest.cs` |
 | `ServiceCreditResponse` | `src/MaxioAdvancedBilling/Models/ServiceCreditResponse.cs` |
 | `IssueSubscriptionGroupServiceCreditError` | `src/MaxioAdvancedBilling/Errors/IssueSubscriptionGroupServiceCreditError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListPrepaymentsForSubscriptionGroup
 

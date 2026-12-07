@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// 'proforma' value is deprecated in favor of proforma_adhoc and proforma_automatic.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ProformaInvoiceRole>))]
-public sealed record ProformaInvoiceRole : OpenStringEnum<ProformaInvoiceRole>
+public sealed class ProformaInvoiceRole : OpenStringEnum<ProformaInvoiceRole>
 {
     private ProformaInvoiceRole(string value) : base(value)
     {

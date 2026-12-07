@@ -13,7 +13,7 @@ Accessor: `client.WalletAdjustments` · Source: `src/MaxioAdvancedBilling/Api/Wa
   - required: `WalletId`
 - **Returns**: `WalletGrantResultResponse`
 - **Error**: `ApiException<CreateWalletAdjustmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponse1([NotNullWhen(true)] out WalletErrorResponse1? value)` [404, 409, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 409, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,5 +21,5 @@ Accessor: `client.WalletAdjustments` · Source: `src/MaxioAdvancedBilling/Api/Wa
 | `CreateWalletAdjustmentRequest` | `src/MaxioAdvancedBilling/Models/CreateWalletAdjustmentRequest.cs` |
 | `WalletGrantResultResponse` | `src/MaxioAdvancedBilling/Models/WalletGrantResultResponse.cs` |
 | `CreateWalletAdjustmentError` | `src/MaxioAdvancedBilling/Errors/CreateWalletAdjustmentError.cs` |
-| `WalletErrorResponse1` | `src/MaxioAdvancedBilling/Models/WalletErrorResponse1.cs` |
+| `WalletErrorResponseModel` | `src/MaxioAdvancedBilling/Models/WalletErrorResponseModel.cs` |
 

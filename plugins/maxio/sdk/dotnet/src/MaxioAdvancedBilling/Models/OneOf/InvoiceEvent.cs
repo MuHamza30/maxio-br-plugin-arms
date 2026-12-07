@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models.OneOf;
@@ -559,6 +560,144 @@ public record InvoiceEvent
             voidRemainderEventValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(InvoiceEvent)} holds no value.");
+    }
+
+    public virtual bool Equals(InvoiceEvent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetApplyCreditNoteEvent(out var value) => other.TryGetApplyCreditNoteEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetApplyDebitNoteEvent(out var value) => other.TryGetApplyDebitNoteEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetApplyPaymentEvent(out var value) => other.TryGetApplyPaymentEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetBackportInvoiceEvent(out var value) => other.TryGetBackportInvoiceEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetChangeChargebackStatusEvent(out var value) => other.TryGetChangeChargebackStatusEvent(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetChangeInvoiceCollectionMethodEvent(
+                out var value) => other.TryGetChangeInvoiceCollectionMethodEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetChangeInvoiceStatusEvent(out var value) => other.TryGetChangeInvoiceStatusEvent(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetCreateCreditNoteEvent(out var value) => other.TryGetCreateCreditNoteEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetCreateDebitNoteEvent(out var value) => other.TryGetCreateDebitNoteEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetFailedPaymentEvent(out var value) => other.TryGetFailedPaymentEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetIssueInvoiceEvent(out var value) => other.TryGetIssueInvoiceEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetRefundInvoiceEvent(out var value) => other.TryGetRefundInvoiceEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetRemovePaymentEvent(out var value) => other.TryGetRemovePaymentEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetVoidInvoiceEvent(out var value) => other.TryGetVoidInvoiceEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetVoidRemainderEvent(out var value) => other.TryGetVoidRemainderEvent(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetApplyCreditNoteEvent(out var applyCreditNoteEventValue))
+        {
+            hash.Add(0);
+            hash.AddValue(applyCreditNoteEventValue);
+        }
+        else if (TryGetApplyDebitNoteEvent(out var applyDebitNoteEventValue))
+        {
+            hash.Add(1);
+            hash.AddValue(applyDebitNoteEventValue);
+        }
+        else if (TryGetApplyPaymentEvent(out var applyPaymentEventValue))
+        {
+            hash.Add(2);
+            hash.AddValue(applyPaymentEventValue);
+        }
+        else if (TryGetBackportInvoiceEvent(out var backportInvoiceEventValue))
+        {
+            hash.Add(3);
+            hash.AddValue(backportInvoiceEventValue);
+        }
+        else if (TryGetChangeChargebackStatusEvent(out var changeChargebackStatusEventValue))
+        {
+            hash.Add(4);
+            hash.AddValue(changeChargebackStatusEventValue);
+        }
+        else if (TryGetChangeInvoiceCollectionMethodEvent(out var changeInvoiceCollectionMethodEventValue))
+        {
+            hash.Add(5);
+            hash.AddValue(changeInvoiceCollectionMethodEventValue);
+        }
+        else if (TryGetChangeInvoiceStatusEvent(out var changeInvoiceStatusEventValue))
+        {
+            hash.Add(6);
+            hash.AddValue(changeInvoiceStatusEventValue);
+        }
+        else if (TryGetCreateCreditNoteEvent(out var createCreditNoteEventValue))
+        {
+            hash.Add(7);
+            hash.AddValue(createCreditNoteEventValue);
+        }
+        else if (TryGetCreateDebitNoteEvent(out var createDebitNoteEventValue))
+        {
+            hash.Add(8);
+            hash.AddValue(createDebitNoteEventValue);
+        }
+        else if (TryGetFailedPaymentEvent(out var failedPaymentEventValue))
+        {
+            hash.Add(9);
+            hash.AddValue(failedPaymentEventValue);
+        }
+        else if (TryGetIssueInvoiceEvent(out var issueInvoiceEventValue))
+        {
+            hash.Add(10);
+            hash.AddValue(issueInvoiceEventValue);
+        }
+        else if (TryGetRefundInvoiceEvent(out var refundInvoiceEventValue))
+        {
+            hash.Add(11);
+            hash.AddValue(refundInvoiceEventValue);
+        }
+        else if (TryGetRemovePaymentEvent(out var removePaymentEventValue))
+        {
+            hash.Add(12);
+            hash.AddValue(removePaymentEventValue);
+        }
+        else if (TryGetVoidInvoiceEvent(out var voidInvoiceEventValue))
+        {
+            hash.Add(13);
+            hash.AddValue(voidInvoiceEventValue);
+        }
+        else if (TryGetVoidRemainderEvent(out var voidRemainderEventValue))
+        {
+            hash.Add(14);
+            hash.AddValue(voidRemainderEventValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(15);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

@@ -9,56 +9,57 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class PreviewSignupProformaInvoiceError : ApiError
 {
-    private readonly Optional<ErrorArrayMapResponse1> _errorArrayMapResponse1Value;
+    private readonly Optional<ErrorArrayMapResponseModel> _errorArrayMapResponseModelValue;
 
-    private readonly Optional<ProformaBadRequestErrorResponse1> _proformaBadRequestErrorResponse1Value;
+    private readonly Optional<ProformaBadRequestErrorResponseModel> _proformaBadRequestErrorResponseModelValue;
 
-    private PreviewSignupProformaInvoiceError(Optional<ErrorArrayMapResponse1> errorArrayMapResponse1Value,
-        Optional<ProformaBadRequestErrorResponse1> proformaBadRequestErrorResponse1Value,
+    private PreviewSignupProformaInvoiceError(Optional<ErrorArrayMapResponseModel> errorArrayMapResponseModelValue,
+        Optional<ProformaBadRequestErrorResponseModel> proformaBadRequestErrorResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorArrayMapResponse1Value = errorArrayMapResponse1Value;
-        _proformaBadRequestErrorResponse1Value = proformaBadRequestErrorResponse1Value;
+        _errorArrayMapResponseModelValue = errorArrayMapResponseModelValue;
+        _proformaBadRequestErrorResponseModelValue = proformaBadRequestErrorResponseModelValue;
     }
 
-    private static PreviewSignupProformaInvoiceError AsErrorArrayMapResponse1(ErrorArrayMapResponse1 value) =>
-        new(Optional<ErrorArrayMapResponse1>.Some(value), default, default);
+    private static PreviewSignupProformaInvoiceError AsErrorArrayMapResponseModel(ErrorArrayMapResponseModel value) =>
+        new(Optional<ErrorArrayMapResponseModel>.Some(value), default, default);
 
-    private static PreviewSignupProformaInvoiceError AsProformaBadRequestErrorResponse1(ProformaBadRequestErrorResponse1 value) =>
-        new(default, Optional<ProformaBadRequestErrorResponse1>.Some(value), default);
+    private static PreviewSignupProformaInvoiceError AsProformaBadRequestErrorResponseModel(ProformaBadRequestErrorResponseModel value) =>
+        new(default, Optional<ProformaBadRequestErrorResponseModel>.Some(value), default);
 
     private static PreviewSignupProformaInvoiceError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value) =>
-        _errorArrayMapResponse1Value.TryGetValue(out value);
+    public bool TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value) =>
+        _errorArrayMapResponseModelValue.TryGetValue(out value);
 
-    public bool TryGetProformaBadRequestErrorResponse1([NotNullWhen(true)] out ProformaBadRequestErrorResponse1? value) =>
-        _proformaBadRequestErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetProformaBadRequestErrorResponseModel([NotNullWhen(true)] out ProformaBadRequestErrorResponseModel? value) =>
+        _proformaBadRequestErrorResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorArrayMapResponse1, TResult> onErrorArrayMapResponse1,
-        Func<ProformaBadRequestErrorResponse1, TResult> onProformaBadRequestErrorResponse1,
+    public TResult Match<TResult>(Func<ErrorArrayMapResponseModel, TResult> onErrorArrayMapResponseModel,
+        Func<ProformaBadRequestErrorResponseModel, TResult> onProformaBadRequestErrorResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value) => onErrorArrayMapResponse1(
-                errorArrayMapResponse1Value),
-            _ when TryGetProformaBadRequestErrorResponse1(
-                out var proformaBadRequestErrorResponse1Value) => onProformaBadRequestErrorResponse1(
-                proformaBadRequestErrorResponse1Value),
+            _ when TryGetErrorArrayMapResponseModel(
+                out var errorArrayMapResponseModelValue) => onErrorArrayMapResponseModel(
+                errorArrayMapResponseModelValue),
+            _ when TryGetProformaBadRequestErrorResponseModel(
+                out var proformaBadRequestErrorResponseModelValue) => onProformaBadRequestErrorResponseModel(
+                proformaBadRequestErrorResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(PreviewSignupProformaInvoiceError)} holds no value.")
         };
 
-    public void Match(Action<ErrorArrayMapResponse1> onErrorArrayMapResponse1,
-        Action<ProformaBadRequestErrorResponse1> onProformaBadRequestErrorResponse1,
+    public void Match(Action<ErrorArrayMapResponseModel> onErrorArrayMapResponseModel,
+        Action<ProformaBadRequestErrorResponseModel> onProformaBadRequestErrorResponseModel,
         Action<RawError> otherwise)
     {
-        if (TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value)) onErrorArrayMapResponse1(
-            errorArrayMapResponse1Value);
-        else if (TryGetProformaBadRequestErrorResponse1(
-            out var proformaBadRequestErrorResponse1Value)) onProformaBadRequestErrorResponse1(
-            proformaBadRequestErrorResponse1Value);
+        if (TryGetErrorArrayMapResponseModel(out var errorArrayMapResponseModelValue)) onErrorArrayMapResponseModel(
+            errorArrayMapResponseModelValue);
+        else if (TryGetProformaBadRequestErrorResponseModel(
+            out var proformaBadRequestErrorResponseModelValue)) onProformaBadRequestErrorResponseModel(
+            proformaBadRequestErrorResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(PreviewSignupProformaInvoiceError)} holds no value.");
     }
@@ -66,8 +67,8 @@ public sealed class PreviewSignupProformaInvoiceError : ApiError
     private static Task<PreviewSignupProformaInvoiceError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<ProformaBadRequestErrorResponse1>().As(AsProformaBadRequestErrorResponse1),
-            422 => response.Json<ErrorArrayMapResponse1>().As(AsErrorArrayMapResponse1),
+            400 => response.Json<ProformaBadRequestErrorResponseModel>().As(AsProformaBadRequestErrorResponseModel),
+            422 => response.Json<ErrorArrayMapResponseModel>().As(AsErrorArrayMapResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

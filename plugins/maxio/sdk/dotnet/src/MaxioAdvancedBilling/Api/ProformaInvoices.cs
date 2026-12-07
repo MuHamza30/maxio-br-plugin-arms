@@ -34,7 +34,7 @@ public sealed class ProformaInvoices
     /// Create Consolidated Proforma Invoices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateConsolidatedProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -70,7 +70,7 @@ public sealed class ProformaInvoices
     /// Create Proforma Invoice
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -106,7 +106,7 @@ public sealed class ProformaInvoices
     /// Create signup proforma invoice
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateSignupProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -139,7 +139,7 @@ public sealed class ProformaInvoices
     /// Deliver Proforma Invoice
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeliverProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -172,7 +172,7 @@ public sealed class ProformaInvoices
     /// List Subscription Proforma Invoices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ListProformaInvoicesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -212,7 +212,7 @@ public sealed class ProformaInvoices
     /// List Subscription Group Proforma Invoices
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ListProformaInvoicesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListSubscriptionGroupProformaInvoicesError"/> when the server returns an error response.</exception>
@@ -249,7 +249,7 @@ public sealed class ProformaInvoices
     /// Preview Proforma Invoice
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreviewProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -285,7 +285,7 @@ public sealed class ProformaInvoices
     /// Create signup proforma preview
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SignupProformaPreviewResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreviewSignupProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -318,7 +318,7 @@ public sealed class ProformaInvoices
     /// Read Proforma Invoice
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ReadProformaInvoiceError"/> when the server returns an error response.</exception>
@@ -351,7 +351,7 @@ public sealed class ProformaInvoices
     /// Void Proforma Invoice
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProformaInvoice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="VoidProformaInvoiceError"/> when the server returns an error response.</exception>

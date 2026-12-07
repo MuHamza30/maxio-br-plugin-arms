@@ -9,40 +9,41 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class ListMrrPerSubscriptionError : ApiError
 {
-    private readonly Optional<SubscriptionsMrrErrorResponse1> _subscriptionsMrrErrorResponse1Value;
+    private readonly Optional<SubscriptionsMrrErrorResponseListMrrPerSubscription> _subscriptionsMrrErrorResponseListMrrPerSubscriptionValue;
 
-    private ListMrrPerSubscriptionError(Optional<SubscriptionsMrrErrorResponse1> subscriptionsMrrErrorResponse1Value,
+    private ListMrrPerSubscriptionError(Optional<SubscriptionsMrrErrorResponseListMrrPerSubscription> subscriptionsMrrErrorResponseListMrrPerSubscriptionValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _subscriptionsMrrErrorResponse1Value = subscriptionsMrrErrorResponse1Value;
+        _subscriptionsMrrErrorResponseListMrrPerSubscriptionValue =
+            subscriptionsMrrErrorResponseListMrrPerSubscriptionValue;
     }
 
-    private static ListMrrPerSubscriptionError AsSubscriptionsMrrErrorResponse1(SubscriptionsMrrErrorResponse1 value) =>
-        new(Optional<SubscriptionsMrrErrorResponse1>.Some(value), default);
+    private static ListMrrPerSubscriptionError AsSubscriptionsMrrErrorResponseListMrrPerSubscription(SubscriptionsMrrErrorResponseListMrrPerSubscription value) =>
+        new(Optional<SubscriptionsMrrErrorResponseListMrrPerSubscription>.Some(value), default);
 
     private static ListMrrPerSubscriptionError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSubscriptionsMrrErrorResponse1([NotNullWhen(true)] out SubscriptionsMrrErrorResponse1? value) =>
-        _subscriptionsMrrErrorResponse1Value.TryGetValue(out value);
+    public bool TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription([NotNullWhen(true)] out SubscriptionsMrrErrorResponseListMrrPerSubscription? value) =>
+        _subscriptionsMrrErrorResponseListMrrPerSubscriptionValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SubscriptionsMrrErrorResponse1, TResult> onSubscriptionsMrrErrorResponse1,
+    public TResult Match<TResult>(Func<SubscriptionsMrrErrorResponseListMrrPerSubscription, TResult> onSubscriptionsMrrErrorResponseListMrrPerSubscription,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSubscriptionsMrrErrorResponse1(
-                out var subscriptionsMrrErrorResponse1Value) => onSubscriptionsMrrErrorResponse1(
-                subscriptionsMrrErrorResponse1Value),
+            _ when TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription(
+                out var subscriptionsMrrErrorResponseListMrrPerSubscriptionValue) => onSubscriptionsMrrErrorResponseListMrrPerSubscription(
+                subscriptionsMrrErrorResponseListMrrPerSubscriptionValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ListMrrPerSubscriptionError)} holds no value.")
         };
 
-    public void Match(Action<SubscriptionsMrrErrorResponse1> onSubscriptionsMrrErrorResponse1,
+    public void Match(Action<SubscriptionsMrrErrorResponseListMrrPerSubscription> onSubscriptionsMrrErrorResponseListMrrPerSubscription,
         Action<RawError> otherwise)
     {
-        if (TryGetSubscriptionsMrrErrorResponse1(
-            out var subscriptionsMrrErrorResponse1Value)) onSubscriptionsMrrErrorResponse1(
-            subscriptionsMrrErrorResponse1Value);
+        if (TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription(
+            out var subscriptionsMrrErrorResponseListMrrPerSubscriptionValue)) onSubscriptionsMrrErrorResponseListMrrPerSubscription(
+            subscriptionsMrrErrorResponseListMrrPerSubscriptionValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ListMrrPerSubscriptionError)} holds no value.");
     }
@@ -50,7 +51,8 @@ public sealed class ListMrrPerSubscriptionError : ApiError
     private static Task<ListMrrPerSubscriptionError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<SubscriptionsMrrErrorResponse1>().As(AsSubscriptionsMrrErrorResponse1),
+            400 => response.Json<SubscriptionsMrrErrorResponseListMrrPerSubscription>().As(
+                AsSubscriptionsMrrErrorResponseListMrrPerSubscription),
             _ => response.RawBody().As(AsFallback)
         };
 

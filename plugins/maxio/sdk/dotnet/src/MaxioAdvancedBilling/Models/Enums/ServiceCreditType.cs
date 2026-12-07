@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// The type of entry
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ServiceCreditType>))]
-public sealed record ServiceCreditType : OpenStringEnum<ServiceCreditType>
+public sealed class ServiceCreditType : OpenStringEnum<ServiceCreditType>
 {
     private ServiceCreditType(string value) : base(value)
     {

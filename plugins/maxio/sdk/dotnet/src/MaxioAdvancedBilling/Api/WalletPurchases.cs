@@ -33,7 +33,7 @@ public sealed class WalletPurchases
     /// Create Wallet Purchase
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletPurchaseResultResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateWalletPurchaseError"/> when the server returns an error response.</exception>
@@ -63,7 +63,7 @@ public sealed class WalletPurchases
     /// Preview Wallet Purchase
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WalletPurchasePreviewResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PreviewWalletPurchaseError"/> when the server returns an error response.</exception>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -82,4 +83,48 @@ public record FullSubscriptionGroupResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FullSubscriptionGroupResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Uid.ValueEquals(other.Uid)
+            && Scheme.ValueEquals(other.Scheme)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && PaymentProfileId.ValueEquals(other.PaymentProfileId)
+            && SubscriptionIds.ValueEquals(other.SubscriptionIds)
+            && PrimarySubscriptionId.ValueEquals(other.PrimarySubscriptionId)
+            && NextAssessmentAt.ValueEquals(other.NextAssessmentAt)
+            && State.ValueEquals(other.State)
+            && CancelAtEndOfPeriod.ValueEquals(other.CancelAtEndOfPeriod)
+            && CurrentBillingAmountInCents.ValueEquals(other.CurrentBillingAmountInCents)
+            && Customer.ValueEquals(other.Customer)
+            && AccountBalances.ValueEquals(other.AccountBalances)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Uid);
+        hash.AddValue(Scheme);
+        hash.AddValue(CustomerId);
+        hash.AddValue(PaymentProfileId);
+        hash.AddValue(SubscriptionIds);
+        hash.AddValue(PrimarySubscriptionId);
+        hash.AddValue(NextAssessmentAt);
+        hash.AddValue(State);
+        hash.AddValue(CancelAtEndOfPeriod);
+        hash.AddValue(CurrentBillingAmountInCents);
+        hash.AddValue(Customer);
+        hash.AddValue(AccountBalances);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

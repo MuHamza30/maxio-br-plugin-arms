@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
 
@@ -65,4 +66,50 @@ public record AllocationPreview
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(AllocationPreview? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return StartDate.ValueEquals(other.StartDate)
+            && EndDate.ValueEquals(other.EndDate)
+            && SubtotalInCents.ValueEquals(other.SubtotalInCents)
+            && TotalTaxInCents.ValueEquals(other.TotalTaxInCents)
+            && TotalDiscountInCents.ValueEquals(other.TotalDiscountInCents)
+            && TotalInCents.ValueEquals(other.TotalInCents)
+            && Direction.ValueEquals(other.Direction)
+            && ProrationScheme.ValueEquals(other.ProrationScheme)
+            && LineItems.ValueEquals(other.LineItems)
+            && AccrueCharge.ValueEquals(other.AccrueCharge)
+            && Allocations.ValueEquals(other.Allocations)
+            && PeriodType.ValueEquals(other.PeriodType)
+            && ExistingBalanceInCents.ValueEquals(other.ExistingBalanceInCents)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(StartDate);
+        hash.AddValue(EndDate);
+        hash.AddValue(SubtotalInCents);
+        hash.AddValue(TotalTaxInCents);
+        hash.AddValue(TotalDiscountInCents);
+        hash.AddValue(TotalInCents);
+        hash.AddValue(Direction);
+        hash.AddValue(ProrationScheme);
+        hash.AddValue(LineItems);
+        hash.AddValue(AccrueCharge);
+        hash.AddValue(Allocations);
+        hash.AddValue(PeriodType);
+        hash.AddValue(ExistingBalanceInCents);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

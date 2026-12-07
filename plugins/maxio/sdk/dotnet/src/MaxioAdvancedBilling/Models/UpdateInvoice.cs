@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -75,4 +76,42 @@ public record UpdateInvoice
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(UpdateInvoice? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return LineItems.ValueEquals(other.LineItems)
+            && IssueDate.ValueEquals(other.IssueDate)
+            && NetTerms.ValueEquals(other.NetTerms)
+            && PaymentInstructions.ValueEquals(other.PaymentInstructions)
+            && Memo.ValueEquals(other.Memo)
+            && SellerAddress.ValueEquals(other.SellerAddress)
+            && BillingAddress.ValueEquals(other.BillingAddress)
+            && ShippingAddress.ValueEquals(other.ShippingAddress)
+            && Coupons.ValueEquals(other.Coupons)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(LineItems);
+        hash.AddValue(IssueDate);
+        hash.AddValue(NetTerms);
+        hash.AddValue(PaymentInstructions);
+        hash.AddValue(Memo);
+        hash.AddValue(SellerAddress);
+        hash.AddValue(BillingAddress);
+        hash.AddValue(ShippingAddress);
+        hash.AddValue(Coupons);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

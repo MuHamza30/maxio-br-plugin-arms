@@ -17,7 +17,7 @@ namespace MaxioAdvancedBilling.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<EntityIdentifierKind>))]
-public sealed record EntityIdentifierKind : OpenStringEnum<EntityIdentifierKind>
+public sealed class EntityIdentifierKind : OpenStringEnum<EntityIdentifierKind>
 {
     private EntityIdentifierKind(string value) : base(value)
     {

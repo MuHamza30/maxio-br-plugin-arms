@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.Enums;
@@ -24,31 +25,51 @@ public record IssueInvoiceEventData
     /// </para>
     /// </summary>
     [JsonPropertyName("consolidation_level")]
-    public required InvoiceConsolidationLevel ConsolidationLevel { get; init; }
+    public required InvoiceConsolidationLevel ConsolidationLevel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The status of the invoice before event occurrence. See <see href="https://maxio.zendesk.com/hc/en-us/articles/24252287829645-Advanced-Billing-Invoices-Overview#invoice-statuses">Invoice Statuses</see> for more.
     /// </summary>
     [JsonPropertyName("from_status")]
-    public required InvoiceStatus FromStatus { get; init; }
+    public required InvoiceStatus FromStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The status of the invoice after event occurrence. See <see href="https://maxio.zendesk.com/hc/en-us/articles/24252287829645-Advanced-Billing-Invoices-Overview#invoice-statuses">Invoice Statuses</see> for more.
     /// </summary>
     [JsonPropertyName("to_status")]
-    public required InvoiceStatus ToStatus { get; init; }
+    public required InvoiceStatus ToStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Amount due on the invoice, which is <c>total_amount - credit_amount - paid_amount</c>.
     /// </summary>
     [JsonPropertyName("due_amount")]
-    public required string DueAmount { get; init; }
+    public required string DueAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The invoice total, which is <c>subtotal_amount - discount_amount + tax_amount</c>.'
     /// </summary>
     [JsonPropertyName("total_amount")]
-    public required string TotalAmount { get; init; }
+    public required string TotalAmount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

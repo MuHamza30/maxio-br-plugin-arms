@@ -19,14 +19,14 @@ public record UpdateInvoiceItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("quantity")]
-    public Quantity3? Quantity { get; init; }
+    public QuantityCreateInvoiceItem? Quantity { get; init; }
 
     /// <summary>
     /// The unit_price can contain up to 8 decimal places. e.g., 1.00 or 0.0012 or 0.00000065. If you submit a value with more than 8 decimal places, we will round it down to the 8th decimal place.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_price")]
-    public UnitPrice7? UnitPrice { get; init; }
+    public UnitPriceCreateInvoiceItem? UnitPrice { get; init; }
 
     /// <summary>
     /// Set to true to automatically calculate taxes. Site must be configured to use and calculate taxes. If using AvaTax, a tax_code parameter must also be sent.
@@ -61,21 +61,21 @@ public record UpdateInvoiceItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("product_id")]
-    public ProductId? ProductId { get; init; }
+    public ProductIdCreateInvoiceItem? ProductId { get; init; }
 
     /// <summary>
     /// Component handle or component id.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("component_id")]
-    public ComponentId3? ComponentId { get; init; }
+    public ComponentIdCreateInvoiceItem? ComponentId { get; init; }
 
     /// <summary>
     /// Price point handle or id. For component.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price_point_id")]
-    public PricePointId4? PricePointId { get; init; }
+    public PricePointIdCreateInvoiceItem? PricePointId { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("product_price_point_id")]

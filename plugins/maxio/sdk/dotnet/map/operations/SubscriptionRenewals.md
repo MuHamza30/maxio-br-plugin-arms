@@ -13,14 +13,14 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
 - **Error**: `ApiException<CancelScheduledRenewalConfigurationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CancelScheduledRenewalConfigurationRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionRenewals/CancelScheduledRenewalConfigurationRequest.cs` |
 | `ScheduledRenewalConfigurationResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs` |
 | `CancelScheduledRenewalConfigurationError` | `src/MaxioAdvancedBilling/Errors/CancelScheduledRenewalConfigurationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateScheduledRenewalConfiguration
 
@@ -29,7 +29,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
 - **Error**: `ApiException<CreateScheduledRenewalConfigurationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -37,7 +37,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 | `ScheduledRenewalConfigurationRequest` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationRequest.cs` |
 | `ScheduledRenewalConfigurationResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs` |
 | `CreateScheduledRenewalConfigurationError` | `src/MaxioAdvancedBilling/Errors/CreateScheduledRenewalConfigurationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### CreateScheduledRenewalConfigurationItem
 
@@ -46,7 +46,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `ScheduledRenewalsConfigurationId`
 - **Returns**: `ScheduledRenewalConfigurationItemResponse`
 - **Error**: `ApiException<CreateScheduledRenewalConfigurationItemError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -54,7 +54,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 | `ScheduledRenewalConfigurationItemRequest` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationItemRequest.cs` |
 | `ScheduledRenewalConfigurationItemResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationItemResponse.cs` |
 | `CreateScheduledRenewalConfigurationItemError` | `src/MaxioAdvancedBilling/Errors/CreateScheduledRenewalConfigurationItemError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### DeleteScheduledRenewalConfigurationItem
 
@@ -63,13 +63,13 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `ScheduledRenewalsConfigurationId`, `Id`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<DeleteScheduledRenewalConfigurationItemError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeleteScheduledRenewalConfigurationItemRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionRenewals/DeleteScheduledRenewalConfigurationItemRequest.cs` |
 | `DeleteScheduledRenewalConfigurationItemError` | `src/MaxioAdvancedBilling/Errors/DeleteScheduledRenewalConfigurationItemError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ListScheduledRenewalConfigurations
 
@@ -93,14 +93,14 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
 - **Error**: `ApiException<LockInScheduledRenewalImmediatelyError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `LockInScheduledRenewalImmediatelyRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionRenewals/LockInScheduledRenewalImmediatelyRequest.cs` |
 | `ScheduledRenewalConfigurationResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs` |
 | `LockInScheduledRenewalImmediatelyError` | `src/MaxioAdvancedBilling/Errors/LockInScheduledRenewalImmediatelyError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### ReadScheduledRenewalConfiguration
 
@@ -122,7 +122,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
 - **Error**: `ApiException<ScheduleScheduledRenewalLockInError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -130,7 +130,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 | `ScheduledRenewalLockInRequest` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalLockInRequest.cs` |
 | `ScheduledRenewalConfigurationResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs` |
 | `ScheduleScheduledRenewalLockInError` | `src/MaxioAdvancedBilling/Errors/ScheduleScheduledRenewalLockInError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UnpublishScheduledRenewalConfiguration
 
@@ -139,14 +139,14 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
 - **Error**: `ApiException<UnpublishScheduledRenewalConfigurationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `UnpublishScheduledRenewalConfigurationRequest` | `src/MaxioAdvancedBilling/Requests/SubscriptionRenewals/UnpublishScheduledRenewalConfigurationRequest.cs` |
 | `ScheduledRenewalConfigurationResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs` |
 | `UnpublishScheduledRenewalConfigurationError` | `src/MaxioAdvancedBilling/Errors/UnpublishScheduledRenewalConfigurationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateScheduledRenewalConfiguration
 
@@ -155,7 +155,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
 - **Error**: `ApiException<UpdateScheduledRenewalConfigurationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -163,7 +163,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 | `ScheduledRenewalConfigurationRequest` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationRequest.cs` |
 | `ScheduledRenewalConfigurationResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs` |
 | `UpdateScheduledRenewalConfigurationError` | `src/MaxioAdvancedBilling/Errors/UpdateScheduledRenewalConfigurationError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 
 ### UpdateScheduledRenewalConfigurationItem
 
@@ -172,7 +172,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`, `ScheduledRenewalsConfigurationId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationItemResponse`
 - **Error**: `ApiException<UpdateScheduledRenewalConfigurationItemError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -180,5 +180,5 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 | `ScheduledRenewalUpdateRequest` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalUpdateRequest.cs` |
 | `ScheduledRenewalConfigurationItemResponse` | `src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationItemResponse.cs` |
 | `UpdateScheduledRenewalConfigurationItemError` | `src/MaxioAdvancedBilling/Errors/UpdateScheduledRenewalConfigurationItemError.cs` |
-| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
+| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
 

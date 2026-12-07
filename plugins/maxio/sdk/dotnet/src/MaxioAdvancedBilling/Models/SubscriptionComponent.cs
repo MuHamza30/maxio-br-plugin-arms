@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 using MaxioAdvancedBilling.Models.Enums;
@@ -37,7 +38,7 @@ public record SubscriptionComponent
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_balance")]
-    public UnitBalance1? UnitBalance { get; init; }
+    public UnitBalanceSubscriptionComponent? UnitBalance { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("currency")]
@@ -48,7 +49,7 @@ public record SubscriptionComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("allocated_quantity")]
-    public AllocatedQuantity2? AllocatedQuantity { get; init; }
+    public AllocatedQuantitySubscriptionComponent? AllocatedQuantity { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("pricing_scheme")]
@@ -163,4 +164,88 @@ public record SubscriptionComponent
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SubscriptionComponent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Kind.ValueEquals(other.Kind)
+            && UnitName.ValueEquals(other.UnitName)
+            && Enabled.ValueEquals(other.Enabled)
+            && UnitBalance.ValueEquals(other.UnitBalance)
+            && Currency.ValueEquals(other.Currency)
+            && AllocatedQuantity.ValueEquals(other.AllocatedQuantity)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && ComponentId.ValueEquals(other.ComponentId)
+            && ComponentHandle.ValueEquals(other.ComponentHandle)
+            && SubscriptionId.ValueEquals(other.SubscriptionId)
+            && Recurring.ValueEquals(other.Recurring)
+            && UpgradeCharge.ValueEquals(other.UpgradeCharge)
+            && DowngradeCredit.ValueEquals(other.DowngradeCredit)
+            && ArchivedAt.ValueEquals(other.ArchivedAt)
+            && PricePointId.ValueEquals(other.PricePointId)
+            && PricePointHandle.ValueEquals(other.PricePointHandle)
+            && PricePointType.ValueEquals(other.PricePointType)
+            && PricePointName.ValueEquals(other.PricePointName)
+            && ProductFamilyId.ValueEquals(other.ProductFamilyId)
+            && ProductFamilyHandle.ValueEquals(other.ProductFamilyHandle)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && UseSiteExchangeRate.ValueEquals(other.UseSiteExchangeRate)
+            && Description.ValueEquals(other.Description)
+            && AllowFractionalQuantities.ValueEquals(other.AllowFractionalQuantities)
+            && Subscription.ValueEquals(other.Subscription)
+            && HistoricUsages.ValueEquals(other.HistoricUsages)
+            && DisplayOnHostedPage.ValueEquals(other.DisplayOnHostedPage)
+            && Interval.ValueEquals(other.Interval)
+            && IntervalUnit.ValueEquals(other.IntervalUnit)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Kind);
+        hash.AddValue(UnitName);
+        hash.AddValue(Enabled);
+        hash.AddValue(UnitBalance);
+        hash.AddValue(Currency);
+        hash.AddValue(AllocatedQuantity);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(ComponentId);
+        hash.AddValue(ComponentHandle);
+        hash.AddValue(SubscriptionId);
+        hash.AddValue(Recurring);
+        hash.AddValue(UpgradeCharge);
+        hash.AddValue(DowngradeCredit);
+        hash.AddValue(ArchivedAt);
+        hash.AddValue(PricePointId);
+        hash.AddValue(PricePointHandle);
+        hash.AddValue(PricePointType);
+        hash.AddValue(PricePointName);
+        hash.AddValue(ProductFamilyId);
+        hash.AddValue(ProductFamilyHandle);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(UseSiteExchangeRate);
+        hash.AddValue(Description);
+        hash.AddValue(AllowFractionalQuantities);
+        hash.AddValue(Subscription);
+        hash.AddValue(HistoricUsages);
+        hash.AddValue(DisplayOnHostedPage);
+        hash.AddValue(Interval);
+        hash.AddValue(IntervalUnit);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

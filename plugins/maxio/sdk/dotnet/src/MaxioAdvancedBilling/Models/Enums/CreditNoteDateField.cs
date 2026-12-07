@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CreditNoteDateField>))]
-public sealed record CreditNoteDateField : OpenStringEnum<CreditNoteDateField>
+public sealed class CreditNoteDateField : OpenStringEnum<CreditNoteDateField>
 {
     private CreditNoteDateField(string value) : base(value)
     {

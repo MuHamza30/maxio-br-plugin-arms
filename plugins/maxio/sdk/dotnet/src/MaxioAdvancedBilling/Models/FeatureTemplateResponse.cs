@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
 
@@ -9,7 +10,11 @@ public record FeatureTemplateResponse
     /// A feature that can be granted to subscribers, defined once at the site level and then attached to products or components.
     /// </summary>
     [JsonPropertyName("feature")]
-    public required FeatureTemplate Feature { get; init; }
+    public required FeatureTemplate Feature
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

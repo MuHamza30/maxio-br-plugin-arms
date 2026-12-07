@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using MaxioAdvancedBilling.Core.Models;
@@ -11,14 +12,22 @@ public record Adjustment
     /// Signed: positive adds units to the grant, negative removes them. Bounded below by the grant's <c>posted_remaining</c> (a correction can't drive it negative) and above by the grant's <c>original</c> (a correction can't credit past what was originally granted). An out-of-bounds value is rejected rather than clamped. Zero is rejected. Without a <c>grant_id</c> (an overdraft correction), the amount must be positive, can't exceed the usage the overdraft entry still records, and can't exceed the overdraft the wallet still owes. Encoded as a decimal string with at most 8 fractional digits. Send fractional values as strings: a JSON number with a decimal point is rejected with <c>422</c>, because a double-precision float may already have lost precision before the request arrives.
     /// </summary>
     [JsonPropertyName("amount")]
-    public required Amount7 Amount { get; init; }
+    public required AmountAdjustment Amount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Required. Lands on the resulting ledger row's <c>memo</c>.
     /// </summary>
     [JsonPropertyName("reason")]
     [MaxLength(255)]
-    public required string Reason { get; init; }
+    public required string Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The grant to correct. Must belong to this wallet. Required unless <c>source_transaction_id</c> names an overdraft entry (a <c>debit</c> with no <c>grant_id</c>, written when an <c>allow_negative</c> wallet consumes past its grants). For an overdraft entry, omit it: sending one returns <c>422</c>, and the correction credits the wallet's outstanding overdraft instead of any grant.

@@ -13,53 +13,97 @@ namespace MaxioAdvancedBilling.Models.AnyOf;
 [JsonConverter(typeof(UnitPriceConverter))]
 public record UnitPrice
 {
-    private readonly Optional<double> _doubleValue;
-
     private readonly Optional<string> _stringValue;
+
+    private readonly Optional<double> _doubleValue;
 
     private readonly Optional<UnknownArm> _unknownValue;
 
-    private UnitPrice(Optional<double> doubleValue, Optional<string> stringValue, Optional<UnknownArm> unknownValue)
+    private UnitPrice(Optional<string> stringValue, Optional<double> doubleValue, Optional<UnknownArm> unknownValue)
     {
-        _doubleValue = doubleValue;
         _stringValue = stringValue;
+        _doubleValue = doubleValue;
         _unknownValue = unknownValue;
     }
 
-    public static UnitPrice Double(double value) => new(Optional<double>.Some(value), default, default);
+    public static UnitPrice String(string value) => new(Optional<string>.Some(value), default, default);
 
-    public static UnitPrice String(string value) => new(default, Optional<string>.Some(value), default);
+    public static UnitPrice Double(double value) => new(default, Optional<double>.Some(value), default);
 
     internal static UnitPrice Unknown(JsonElement value) =>
         new(default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
 
-    public bool TryGetDouble(out double value) => _doubleValue.TryGetValue(out value);
-
     public bool TryGetString([NotNullWhen(true)] out string? value) => _stringValue.TryGetValue(out value);
+
+    public bool TryGetDouble(out double value) => _doubleValue.TryGetValue(out value);
 
     public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
 
-    public static implicit operator UnitPrice(double value) => Double(value);
-
     public static implicit operator UnitPrice(string value) => String(value);
 
-    public TResult Match<TResult>(Func<double, TResult> onDouble,
-        Func<string, TResult> onString,
+    public static implicit operator UnitPrice(double value) => Double(value);
+
+    public TResult Match<TResult>(Func<string, TResult> onString,
+        Func<double, TResult> onDouble,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetDouble(out var doubleValue) => onDouble(doubleValue),
             _ when TryGetString(out var stringValue) => onString(stringValue),
+            _ when TryGetDouble(out var doubleValue) => onDouble(doubleValue),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(UnitPrice)} holds no value.")
         };
 
-    public void Match(Action<double> onDouble, Action<string> onString, Action<JsonElement> otherwise)
+    public void Match(Action<string> onString, Action<double> onDouble, Action<JsonElement> otherwise)
     {
-        if (TryGetDouble(out var doubleValue)) onDouble(doubleValue);
-        else if (TryGetString(out var stringValue)) onString(stringValue);
+        if (TryGetString(out var stringValue)) onString(stringValue);
+        else if (TryGetDouble(out var doubleValue)) onDouble(doubleValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(UnitPrice)} holds no value.");
+    }
+
+    public virtual bool Equals(UnitPrice? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetString(out var value) => other.TryGetString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetDouble(out var value) => other.TryGetDouble(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetString(out var stringValue))
+        {
+            hash.Add(0);
+            hash.AddValue(stringValue);
+        }
+        else if (TryGetDouble(out var doubleValue))
+        {
+            hash.Add(1);
+            hash.AddValue(doubleValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 
@@ -69,27 +113,27 @@ file sealed class UnitPriceConverter : JsonConverter<UnitPrice>
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         var root = doc.RootElement;
-        if (JsonSerializer.TryDeserialize<double>(root, options, out var doubleValue))
-        {
-            return UnitPrice.Double(doubleValue);
-        }
         if (root.ValueKind == JsonValueKind.String)
         {
             var value = root.GetString()!;
             return UnitPrice.String(value);
+        }
+        if (JsonSerializer.TryDeserialize<double>(root, options, out var doubleValue))
+        {
+            return UnitPrice.Double(doubleValue);
         }
         return UnitPrice.Unknown(root);
     }
 
     public override void Write(Utf8JsonWriter writer, UnitPrice value, JsonSerializerOptions options)
     {
-        if (value.TryGetDouble(out var doubleValue))
-        {
-            JsonSerializer.Serialize(writer, doubleValue, options);
-        }
-        else if (value.TryGetString(out var stringValue))
+        if (value.TryGetString(out var stringValue))
         {
             JsonSerializer.Serialize(writer, stringValue, options);
+        }
+        else if (value.TryGetDouble(out var doubleValue))
+        {
+            JsonSerializer.Serialize(writer, doubleValue, options);
         }
         else if (value.TryGetUnknown(out var unknownValue))
         {

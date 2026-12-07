@@ -5,7 +5,7 @@ using MaxioAdvancedBilling.Core.Enum;
 namespace MaxioAdvancedBilling.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CustomFieldOwner>))]
-public sealed record CustomFieldOwner : OpenStringEnum<CustomFieldOwner>
+public sealed class CustomFieldOwner : OpenStringEnum<CustomFieldOwner>
 {
     private CustomFieldOwner(string value) : base(value)
     {

@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models.OneOf;
@@ -104,6 +105,66 @@ public record PaymentProfile
             paypalPaymentProfileValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(PaymentProfile)} holds no value.");
+    }
+
+    public virtual bool Equals(PaymentProfile? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetApplePayPaymentProfile(out var value) => other.TryGetApplePayPaymentProfile(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetBankAccountPaymentProfile(out var value) => other.TryGetBankAccountPaymentProfile(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetCreditCardPaymentProfile(out var value) => other.TryGetCreditCardPaymentProfile(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPaypalPaymentProfile(out var value) => other.TryGetPaypalPaymentProfile(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetApplePayPaymentProfile(out var applePayPaymentProfileValue))
+        {
+            hash.Add(0);
+            hash.AddValue(applePayPaymentProfileValue);
+        }
+        else if (TryGetBankAccountPaymentProfile(out var bankAccountPaymentProfileValue))
+        {
+            hash.Add(1);
+            hash.AddValue(bankAccountPaymentProfileValue);
+        }
+        else if (TryGetCreditCardPaymentProfile(out var creditCardPaymentProfileValue))
+        {
+            hash.Add(2);
+            hash.AddValue(creditCardPaymentProfileValue);
+        }
+        else if (TryGetPaypalPaymentProfile(out var paypalPaymentProfileValue))
+        {
+            hash.Add(3);
+            hash.AddValue(paypalPaymentProfileValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(4);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

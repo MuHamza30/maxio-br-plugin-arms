@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 using MaxioAdvancedBilling.Models.AnyOf;
 using MaxioAdvancedBilling.Models.Enums;
@@ -13,13 +15,21 @@ public record PrepaidUsageComponent
     /// A name for this component that is suitable for showing customers and displaying on billing statements, e.g., "Minutes".
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The name of the unit of measurement for the component. It should be singular since it will be automatically pluralized when necessary. e.g., “message”, which may then be shown as “5 messages” on a subscription’s component line-item
     /// </summary>
     [JsonPropertyName("unit_name")]
-    public required string UnitName { get; init; }
+    public required string UnitName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A description for the component that will be displayed to the user on the hosted signup page.
@@ -47,7 +57,11 @@ public record PrepaidUsageComponent
     /// The identifier for the pricing scheme. See <see href="https://help.chargify.com/products/product-components.html">Product Components</see> for an overview of pricing schemes.
     /// </summary>
     [JsonPropertyName("pricing_scheme")]
-    public required PricingScheme PricingScheme { get; init; }
+    public required PricingScheme PricingScheme
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// (Not required for ‘per_unit’ pricing schemes) One or more price brackets. See <see href="https://maxio.zendesk.com/hc/en-us/articles/24261149166733-Component-Pricing-Schemes#price-bracket-rules">Price Bracket Rules</see> for an overview of how price brackets work for different pricing schemes.
@@ -79,7 +93,7 @@ public record PrepaidUsageComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_price")]
-    public UnitPrice1? UnitPrice { get; init; }
+    public UnitPriceMeteredComponent? UnitPrice { get; init; }
 
     /// <summary>
     /// A string representing the tax code related to the component type. This is especially important when using AvaTax to tax based on locale. This attribute has a max length of 25 characters.
@@ -96,7 +110,11 @@ public record PrepaidUsageComponent
     public bool? HideDateRangeOnInvoice { get; init; }
 
     [JsonPropertyName("overage_pricing")]
-    public required OveragePricing OveragePricing { get; init; }
+    public required OveragePricing OveragePricing
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Boolean which controls whether or not remaining units should be rolled over to the next period.
@@ -144,4 +162,68 @@ public record PrepaidUsageComponent
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PrepaidUsageComponent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && UnitName.ValueEquals(other.UnitName)
+            && Description.ValueEquals(other.Description)
+            && Handle.ValueEquals(other.Handle)
+            && Taxable.ValueEquals(other.Taxable)
+            && PricingScheme.ValueEquals(other.PricingScheme)
+            && Prices.ValueEquals(other.Prices)
+            && UpgradeCharge.ValueEquals(other.UpgradeCharge)
+            && DowngradeCredit.ValueEquals(other.DowngradeCredit)
+            && PricePoints.ValueEquals(other.PricePoints)
+            && UnitPrice.ValueEquals(other.UnitPrice)
+            && TaxCode.ValueEquals(other.TaxCode)
+            && HideDateRangeOnInvoice.ValueEquals(other.HideDateRangeOnInvoice)
+            && OveragePricing.ValueEquals(other.OveragePricing)
+            && RolloverPrepaidRemainder.ValueEquals(other.RolloverPrepaidRemainder)
+            && RenewPrepaidAllocation.ValueEquals(other.RenewPrepaidAllocation)
+            && ExpirationInterval.ValueEquals(other.ExpirationInterval)
+            && ExpirationIntervalUnit.ValueEquals(other.ExpirationIntervalUnit)
+            && DisplayOnHostedPage.ValueEquals(other.DisplayOnHostedPage)
+            && AllowFractionalQuantities.ValueEquals(other.AllowFractionalQuantities)
+            && PublicSignupPageIds.ValueEquals(other.PublicSignupPageIds)
+            && UnspscCode.ValueEquals(other.UnspscCode)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(UnitName);
+        hash.AddValue(Description);
+        hash.AddValue(Handle);
+        hash.AddValue(Taxable);
+        hash.AddValue(PricingScheme);
+        hash.AddValue(Prices);
+        hash.AddValue(UpgradeCharge);
+        hash.AddValue(DowngradeCredit);
+        hash.AddValue(PricePoints);
+        hash.AddValue(UnitPrice);
+        hash.AddValue(TaxCode);
+        hash.AddValue(HideDateRangeOnInvoice);
+        hash.AddValue(OveragePricing);
+        hash.AddValue(RolloverPrepaidRemainder);
+        hash.AddValue(RenewPrepaidAllocation);
+        hash.AddValue(ExpirationInterval);
+        hash.AddValue(ExpirationIntervalUnit);
+        hash.AddValue(DisplayOnHostedPage);
+        hash.AddValue(AllowFractionalQuantities);
+        hash.AddValue(PublicSignupPageIds);
+        hash.AddValue(UnspscCode);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

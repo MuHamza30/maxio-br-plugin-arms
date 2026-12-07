@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using MaxioAdvancedBilling.Core.Extensions;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models;
@@ -79,8 +81,68 @@ public record PayerAttributes
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metafields")]
-    public IReadOnlyDictionary<string, string>? Metafields { get; init; }
+    public IReadOnlyDictionary<string, string>? Metafields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PayerAttributes? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && Email.ValueEquals(other.Email)
+            && CcEmails.ValueEquals(other.CcEmails)
+            && Organization.ValueEquals(other.Organization)
+            && Reference.ValueEquals(other.Reference)
+            && Address.ValueEquals(other.Address)
+            && Address2.ValueEquals(other.Address2)
+            && City.ValueEquals(other.City)
+            && State.ValueEquals(other.State)
+            && Zip.ValueEquals(other.Zip)
+            && Country.ValueEquals(other.Country)
+            && Phone.ValueEquals(other.Phone)
+            && Locale.ValueEquals(other.Locale)
+            && VatNumber.ValueEquals(other.VatNumber)
+            && TaxExempt.ValueEquals(other.TaxExempt)
+            && TaxExemptReason.ValueEquals(other.TaxExemptReason)
+            && Metafields.ValueEquals(other.Metafields)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(Email);
+        hash.AddValue(CcEmails);
+        hash.AddValue(Organization);
+        hash.AddValue(Reference);
+        hash.AddValue(Address);
+        hash.AddValue(Address2);
+        hash.AddValue(City);
+        hash.AddValue(State);
+        hash.AddValue(Zip);
+        hash.AddValue(Country);
+        hash.AddValue(Phone);
+        hash.AddValue(Locale);
+        hash.AddValue(VatNumber);
+        hash.AddValue(TaxExempt);
+        hash.AddValue(TaxExemptReason);
+        hash.AddValue(Metafields);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }
