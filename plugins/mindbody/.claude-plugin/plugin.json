@@ -1,0 +1,12 @@
+{
+  "name": "mindbody",
+  "displayName": "Mindbody",
+  "version": "0.1.0",
+  "description": "Integrate and consume the APIMatic-generated MINDBODY Public API SDK — bundled skills for C#/.NET.",
+  "skills": [
+    "./skills/dotnet"
+  ],
+  "agents": [
+    "./scoped/agents/mindbody-public-api-planner.md"
+  ]
+}
