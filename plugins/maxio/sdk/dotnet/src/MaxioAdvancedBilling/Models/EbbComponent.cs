@@ -79,7 +79,7 @@ public record EbbComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_price")]
-    public UnitPriceEbbComponent? UnitPrice { get; init; }
+    public UnitPrice5? UnitPrice { get; init; }
 
     /// <summary>
     /// A string representing the tax code related to the component type. This is especially important when using AvaTax to tax based on locale. This attribute has a max length of 25 characters.

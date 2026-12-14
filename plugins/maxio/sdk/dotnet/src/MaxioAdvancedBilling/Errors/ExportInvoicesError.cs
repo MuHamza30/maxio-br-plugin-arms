@@ -11,49 +11,49 @@ public sealed class ExportInvoicesError : ApiError
 {
     private readonly Optional<RawError> _noContentValue;
 
-    private readonly Optional<SingleErrorResponseModel> _singleErrorResponseModelValue;
+    private readonly Optional<SingleErrorResponse1> _singleErrorResponse1Value;
 
     private ExportInvoicesError(Optional<RawError> noContentValue,
-        Optional<SingleErrorResponseModel> singleErrorResponseModelValue,
+        Optional<SingleErrorResponse1> singleErrorResponse1Value,
         Optional<RawError> fallback) : base(fallback)
     {
         _noContentValue = noContentValue;
-        _singleErrorResponseModelValue = singleErrorResponseModelValue;
+        _singleErrorResponse1Value = singleErrorResponse1Value;
     }
 
     private static ExportInvoicesError AsNoContent(RawError value) =>
         new(Optional<RawError>.Some(value), default, default);
 
-    private static ExportInvoicesError AsSingleErrorResponseModel(SingleErrorResponseModel value) =>
-        new(default, Optional<SingleErrorResponseModel>.Some(value), default);
+    private static ExportInvoicesError AsSingleErrorResponse1(SingleErrorResponse1 value) =>
+        new(default, Optional<SingleErrorResponse1>.Some(value), default);
 
     private static ExportInvoicesError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public bool TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value) =>
-        _singleErrorResponseModelValue.TryGetValue(out value);
+    public bool TryGetSingleErrorResponse1([NotNullWhen(true)] out SingleErrorResponse1? value) =>
+        _singleErrorResponse1Value.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<RawError, TResult> onNoContent,
-        Func<SingleErrorResponseModel, TResult> onSingleErrorResponseModel,
+        Func<SingleErrorResponse1, TResult> onSingleErrorResponse1,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
-            _ when TryGetSingleErrorResponseModel(out var singleErrorResponseModelValue) => onSingleErrorResponseModel(
-                singleErrorResponseModelValue),
+            _ when TryGetSingleErrorResponse1(out var singleErrorResponse1Value) => onSingleErrorResponse1(
+                singleErrorResponse1Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ExportInvoicesError)} holds no value.")
         };
 
     public void Match(Action<RawError> onNoContent,
-        Action<SingleErrorResponseModel> onSingleErrorResponseModel,
+        Action<SingleErrorResponse1> onSingleErrorResponse1,
         Action<RawError> otherwise)
     {
         if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
-        else if (TryGetSingleErrorResponseModel(out var singleErrorResponseModelValue)) onSingleErrorResponseModel(
-            singleErrorResponseModelValue);
+        else if (TryGetSingleErrorResponse1(out var singleErrorResponse1Value)) onSingleErrorResponse1(
+            singleErrorResponse1Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ExportInvoicesError)} holds no value.");
     }
@@ -62,7 +62,7 @@ public sealed class ExportInvoicesError : ApiError
         response.StatusCode switch
         {
             404 => response.RawBody().As(AsNoContent),
-            409 => response.Json<SingleErrorResponseModel>().As(AsSingleErrorResponseModel),
+            409 => response.Json<SingleErrorResponse1>().As(AsSingleErrorResponse1),
             _ => response.RawBody().As(AsFallback)
         };
 

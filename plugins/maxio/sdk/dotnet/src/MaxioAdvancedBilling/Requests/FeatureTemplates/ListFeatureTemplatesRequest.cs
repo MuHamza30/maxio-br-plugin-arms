@@ -26,7 +26,7 @@ public sealed record ListFeatureTemplatesRequest
     /// <summary>
     /// Filters by archived state. Defaults to <c>active</c> (non-archived templates only).
     /// </summary>
-    public StatusArchived Status { get; init; } = StatusArchived.Active;
+    public Status1 Status { get; init; } = Status1.Active;
 
     /// <summary>
     /// Filters to feature templates whose name contains this substring (case-insensitive).

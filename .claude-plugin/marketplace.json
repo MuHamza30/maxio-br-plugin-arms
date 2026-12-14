@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "maxio-br-plugin-arms",
-  "description": "Open-model pilot (plugin-experiments design br-open-pilot-v1): the Maxio plugin codegen-v2 main generates at d57373b0 (2026-12-04) from research/docs/maxio/src with its rules/, C# only, SDK bundled, business-rules/ included, unedited.",
+  "description": "DeepSeek variant run (plugin-experiments design br-open-variant-v1, 14 Dec 2026): the Maxio C# plugin at codegen-v2 084c94ee5 - converge-on-key, loop 2 round 4's winner (passed gates 1 to 3): control.zip + arms/Maxio/converge-on-key.patch.",
   "owner": {
     "name": "APIMatic"
   },
   "plugins": [
     {
       "name": "maxio",
-      "description": "The generated Maxio context plugin at codegen-v2 d57373b0: the C# skills, the Claude Code planner agent, the bundled C# SDK and business-rules/ (1,106 rules from apimatic-business-rules at 5cb3779).",
+      "description": "The Maxio context plugin: converge-on-key, loop 2 round 4's winner (passed gates 1 to 3): control.zip + arms/Maxio/converge-on-key.patch. C# skills, planner agent, bundled C# SDK, business-rules/.",
       "source": "./plugins/maxio",
       "category": "development"
     }

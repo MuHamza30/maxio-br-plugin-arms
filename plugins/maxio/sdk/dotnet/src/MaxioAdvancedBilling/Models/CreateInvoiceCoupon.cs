@@ -18,11 +18,11 @@ public record CreateInvoiceCoupon
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("percentage")]
-    public PercentageCreateInvoiceCoupon? Percentage { get; init; }
+    public Percentage1? Percentage { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("amount")]
-    public AmountCreateInvoiceCoupon? Amount { get; init; }
+    public Amount2? Amount { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("description")]

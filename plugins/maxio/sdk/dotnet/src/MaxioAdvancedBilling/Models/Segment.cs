@@ -36,19 +36,19 @@ public record Segment
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_1_value")]
-    public SegmentProperty1ValueSegment? SegmentProperty1Value { get; init; }
+    public SegmentProperty1Value1? SegmentProperty1Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_2_value")]
-    public SegmentProperty2ValueSegment? SegmentProperty2Value { get; init; }
+    public SegmentProperty2Value1? SegmentProperty2Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_3_value")]
-    public SegmentProperty3ValueSegment? SegmentProperty3Value { get; init; }
+    public SegmentProperty3Value1? SegmentProperty3Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("segment_property_4_value")]
-    public SegmentProperty4ValueSegment? SegmentProperty4Value { get; init; }
+    public SegmentProperty4Value1? SegmentProperty4Value { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("created_at")]

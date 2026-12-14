@@ -10,7 +10,7 @@ public record UpdateFeatureTemplateRequest
     /// <c>key</c> cannot be changed once set. <c>kind</c> cannot be changed once any feature catalog item has been created from this template.
     /// </summary>
     [JsonPropertyName("feature")]
-    public required FeatureUpdateFeatureTemplateRequest Feature
+    public required Feature1 Feature
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

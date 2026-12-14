@@ -64,7 +64,7 @@ public record WalletProductPricePointAttributes
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("prices")]
-    public IReadOnlyList<PriceWalletProductPricePointAttributes>? Prices { get; init; }
+    public IReadOnlyList<Price1>? Prices { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

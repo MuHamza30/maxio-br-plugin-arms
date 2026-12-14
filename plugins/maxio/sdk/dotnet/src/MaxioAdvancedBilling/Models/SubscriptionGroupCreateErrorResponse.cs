@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models;
 public record SubscriptionGroupCreateErrorResponse
 {
     [JsonPropertyName("errors")]
-    public required ErrorsSubscriptionGroupCreateErrorResponse Errors
+    public required Errors11 Errors
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

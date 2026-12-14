@@ -7,7 +7,7 @@ namespace MaxioAdvancedBilling.Models;
 public record CreateWalletTransactionRequest
 {
     [JsonPropertyName("wallet_transaction")]
-    public required WalletTransactionCreateWalletTransactionRequest WalletTransaction
+    public required WalletTransaction1 WalletTransaction
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

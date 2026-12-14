@@ -12,24 +12,24 @@ public record RefundPrepaymentErrorResponse
 {
     private readonly Optional<RefundPrepaymentAggregatedErrorsResponse> _refundPrepaymentAggregatedErrorsResponseValue;
 
-    private readonly Optional<ErrorStringMapResponseModel> _errorStringMapResponseModelValue;
+    private readonly Optional<ErrorStringMapResponse1> _errorStringMapResponse1Value;
 
     private readonly Optional<UnknownArm> _unknownValue;
 
     private RefundPrepaymentErrorResponse(Optional<RefundPrepaymentAggregatedErrorsResponse> refundPrepaymentAggregatedErrorsResponseValue,
-        Optional<ErrorStringMapResponseModel> errorStringMapResponseModelValue,
+        Optional<ErrorStringMapResponse1> errorStringMapResponse1Value,
         Optional<UnknownArm> unknownValue)
     {
         _refundPrepaymentAggregatedErrorsResponseValue = refundPrepaymentAggregatedErrorsResponseValue;
-        _errorStringMapResponseModelValue = errorStringMapResponseModelValue;
+        _errorStringMapResponse1Value = errorStringMapResponse1Value;
         _unknownValue = unknownValue;
     }
 
     public static RefundPrepaymentErrorResponse RefundPrepaymentAggregatedErrorsResponse(RefundPrepaymentAggregatedErrorsResponse value) =>
         new(Optional<RefundPrepaymentAggregatedErrorsResponse>.Some(value), default, default);
 
-    public static RefundPrepaymentErrorResponse ErrorStringMapResponseModel(ErrorStringMapResponseModel value) =>
-        new(default, Optional<ErrorStringMapResponseModel>.Some(value), default);
+    public static RefundPrepaymentErrorResponse ErrorStringMapResponse1(ErrorStringMapResponse1 value) =>
+        new(default, Optional<ErrorStringMapResponse1>.Some(value), default);
 
     internal static RefundPrepaymentErrorResponse Unknown(JsonElement value) =>
         new(default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
@@ -37,41 +37,40 @@ public record RefundPrepaymentErrorResponse
     public bool TryGetRefundPrepaymentAggregatedErrorsResponse([NotNullWhen(true)] out RefundPrepaymentAggregatedErrorsResponse? value) =>
         _refundPrepaymentAggregatedErrorsResponseValue.TryGetValue(out value);
 
-    public bool TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value) =>
-        _errorStringMapResponseModelValue.TryGetValue(out value);
+    public bool TryGetErrorStringMapResponse1([NotNullWhen(true)] out ErrorStringMapResponse1? value) =>
+        _errorStringMapResponse1Value.TryGetValue(out value);
 
     public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
 
     public static implicit operator RefundPrepaymentErrorResponse(RefundPrepaymentAggregatedErrorsResponse value) =>
         RefundPrepaymentAggregatedErrorsResponse(value);
 
-    public static implicit operator RefundPrepaymentErrorResponse(ErrorStringMapResponseModel value) =>
-        ErrorStringMapResponseModel(value);
+    public static implicit operator RefundPrepaymentErrorResponse(ErrorStringMapResponse1 value) =>
+        ErrorStringMapResponse1(value);
 
     public TResult Match<TResult>(Func<RefundPrepaymentAggregatedErrorsResponse, TResult> onRefundPrepaymentAggregatedErrorsResponse,
-        Func<ErrorStringMapResponseModel, TResult> onErrorStringMapResponseModel,
+        Func<ErrorStringMapResponse1, TResult> onErrorStringMapResponse1,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
             _ when TryGetRefundPrepaymentAggregatedErrorsResponse(
                 out var refundPrepaymentAggregatedErrorsResponseValue) => onRefundPrepaymentAggregatedErrorsResponse(
                 refundPrepaymentAggregatedErrorsResponseValue),
-            _ when TryGetErrorStringMapResponseModel(
-                out var errorStringMapResponseModelValue) => onErrorStringMapResponseModel(
-                errorStringMapResponseModelValue),
+            _ when TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value) => onErrorStringMapResponse1(
+                errorStringMapResponse1Value),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(RefundPrepaymentErrorResponse)} holds no value.")
         };
 
     public void Match(Action<RefundPrepaymentAggregatedErrorsResponse> onRefundPrepaymentAggregatedErrorsResponse,
-        Action<ErrorStringMapResponseModel> onErrorStringMapResponseModel,
+        Action<ErrorStringMapResponse1> onErrorStringMapResponse1,
         Action<JsonElement> otherwise)
     {
         if (TryGetRefundPrepaymentAggregatedErrorsResponse(
             out var refundPrepaymentAggregatedErrorsResponseValue)) onRefundPrepaymentAggregatedErrorsResponse(
             refundPrepaymentAggregatedErrorsResponseValue);
-        else if (TryGetErrorStringMapResponseModel(
-            out var errorStringMapResponseModelValue)) onErrorStringMapResponseModel(errorStringMapResponseModelValue);
+        else if (TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value)) onErrorStringMapResponse1(
+            errorStringMapResponse1Value);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(RefundPrepaymentErrorResponse)} holds no value.");
     }
@@ -89,7 +88,7 @@ public record RefundPrepaymentErrorResponse
             _ when TryGetRefundPrepaymentAggregatedErrorsResponse(
                 out var value) => other.TryGetRefundPrepaymentAggregatedErrorsResponse(out var otherValue)
                 && value.ValueEquals(otherValue),
-            _ when TryGetErrorStringMapResponseModel(out var value) => other.TryGetErrorStringMapResponseModel(
+            _ when TryGetErrorStringMapResponse1(out var value) => other.TryGetErrorStringMapResponse1(
                     out var otherValue)
                 && value.ValueEquals(otherValue),
             _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
@@ -108,10 +107,10 @@ public record RefundPrepaymentErrorResponse
             hash.Add(0);
             hash.AddValue(refundPrepaymentAggregatedErrorsResponseValue);
         }
-        else if (TryGetErrorStringMapResponseModel(out var errorStringMapResponseModelValue))
+        else if (TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value))
         {
             hash.Add(1);
-            hash.AddValue(errorStringMapResponseModelValue);
+            hash.AddValue(errorStringMapResponse1Value);
         }
         else if (TryGetUnknown(out var unknownValue))
         {
@@ -139,12 +138,9 @@ file sealed class RefundPrepaymentErrorResponseConverter : JsonConverter<RefundP
             return RefundPrepaymentErrorResponse.RefundPrepaymentAggregatedErrorsResponse(
                 refundPrepaymentAggregatedErrorsResponseValue);
         }
-        if (JsonSerializer.TryDeserialize<ErrorStringMapResponseModel>(
-            root,
-            options,
-            out var errorStringMapResponseModelValue))
+        if (JsonSerializer.TryDeserialize<ErrorStringMapResponse1>(root, options, out var errorStringMapResponse1Value))
         {
-            return RefundPrepaymentErrorResponse.ErrorStringMapResponseModel(errorStringMapResponseModelValue);
+            return RefundPrepaymentErrorResponse.ErrorStringMapResponse1(errorStringMapResponse1Value);
         }
         return RefundPrepaymentErrorResponse.Unknown(root);
     }
@@ -157,9 +153,9 @@ file sealed class RefundPrepaymentErrorResponseConverter : JsonConverter<RefundP
         {
             JsonSerializer.Serialize(writer, refundPrepaymentAggregatedErrorsResponseValue, options);
         }
-        else if (value.TryGetErrorStringMapResponseModel(out var errorStringMapResponseModelValue))
+        else if (value.TryGetErrorStringMapResponse1(out var errorStringMapResponse1Value))
         {
-            JsonSerializer.Serialize(writer, errorStringMapResponseModelValue, options);
+            JsonSerializer.Serialize(writer, errorStringMapResponse1Value, options);
         }
         else if (value.TryGetUnknown(out var unknownValue))
         {

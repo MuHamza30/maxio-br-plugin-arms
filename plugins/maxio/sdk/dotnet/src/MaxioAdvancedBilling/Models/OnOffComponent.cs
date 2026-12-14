@@ -65,7 +65,7 @@ public record OnOffComponent
     /// This is the amount that the customer will be charged when they turn the component on for the subscription. The price can contain up to 8 decimal places. e.g., 1.00 or 0.0012 or 0.00000065
     /// </summary>
     [JsonPropertyName("unit_price")]
-    public required UnitPriceOnOffComponent UnitPrice
+    public required UnitPrice3 UnitPrice
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

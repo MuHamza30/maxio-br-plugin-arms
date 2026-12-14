@@ -7,6 +7,9 @@ using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Models.AnyOf;
 
+/// <summary>
+/// Product handle or product id.
+/// </summary>
 [JsonConverter(typeof(ProductIdConverter))]
 public record ProductId
 {

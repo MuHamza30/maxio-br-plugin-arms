@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models;
 public record GetOneTimeTokenRequest
 {
     [JsonPropertyName("payment_profile")]
-    public required PaymentProfileGetOneTimeTokenRequest PaymentProfile
+    public required PaymentProfileModel PaymentProfile
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

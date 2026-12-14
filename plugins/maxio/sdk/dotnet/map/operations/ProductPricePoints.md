@@ -13,16 +13,16 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
   - required: `ProductId`, `PricePointId`
 - **Returns**: `ProductPricePointResponse`
 - **Error**: `ApiException<ArchiveProductPricePointError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ArchiveProductPricePointRequest` | `src/MaxioAdvancedBilling/Requests/ProductPricePoints/ArchiveProductPricePointRequest.cs` |
-| `ProductId` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductId.cs` |
-| `PricePointIdCloneComponentPricePoint` | `src/MaxioAdvancedBilling/Models/AnyOf/PricePointIdCloneComponentPricePoint.cs` |
+| `ProductIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductIdModel.cs` |
+| `PricePointIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/PricePointIdModel.cs` |
 | `ProductPricePointResponse` | `src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs` |
 | `ArchiveProductPricePointError` | `src/MaxioAdvancedBilling/Errors/ArchiveProductPricePointError.cs` |
-| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
+| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
 
 ### BulkCreateProductPricePoints
 
@@ -47,7 +47,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
   - required: `ProductPricePointId`
 - **Returns**: `CurrencyPricesResponse`
 - **Error**: `ApiException<CreateProductCurrencyPricesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -55,7 +55,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 | `CreateProductCurrencyPricesRequest` | `src/MaxioAdvancedBilling/Models/CreateProductCurrencyPricesRequest.cs` |
 | `CurrencyPricesResponse` | `src/MaxioAdvancedBilling/Models/CurrencyPricesResponse.cs` |
 | `CreateProductCurrencyPricesError` | `src/MaxioAdvancedBilling/Errors/CreateProductCurrencyPricesError.cs` |
-| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
+| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
 
 ### CreateProductPricePoint
 
@@ -64,16 +64,16 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
   - required: `ProductId`
 - **Returns**: `ProductPricePointResponse`
 - **Error**: `ApiException<CreateProductPricePointError>` — **Case A (typed)**
-- **Error accessors**: `TryGetProductPricePointErrorResponseCreateProductPricePoint([NotNullWhen(true)] out ProductPricePointErrorResponseCreateProductPricePoint? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetProductPricePointErrorResponse1([NotNullWhen(true)] out ProductPricePointErrorResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CreateProductPricePointOperationRequest` | `src/MaxioAdvancedBilling/Requests/ProductPricePoints/CreateProductPricePointOperationRequest.cs` |
-| `ProductId` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductId.cs` |
+| `ProductIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductIdModel.cs` |
 | `CreateProductPricePointRequest` | `src/MaxioAdvancedBilling/Models/CreateProductPricePointRequest.cs` |
 | `ProductPricePointResponse` | `src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs` |
 | `CreateProductPricePointError` | `src/MaxioAdvancedBilling/Errors/CreateProductPricePointError.cs` |
-| `ProductPricePointErrorResponseCreateProductPricePoint` | `src/MaxioAdvancedBilling/Models/ProductPricePointErrorResponseCreateProductPricePoint.cs` |
+| `ProductPricePointErrorResponse1` | `src/MaxioAdvancedBilling/Models/ProductPricePointErrorResponse1.cs` |
 
 ### ListAllProductPricePoints
 
@@ -82,7 +82,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Query params (wire ← C#)**: `direction` ← `Direction`, `filter` ← `Filter`, `include` ← `Include`, `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `ListProductPricePointsResponse`
 - **Error**: `ApiException<ListAllProductPricePointsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorListResponse1([NotNullWhen(true)] out ErrorListResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -92,7 +92,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 | `ListProductsPricePointsInclude` | `src/MaxioAdvancedBilling/Models/Enums/ListProductsPricePointsInclude.cs` |
 | `ListProductPricePointsResponse` | `src/MaxioAdvancedBilling/Models/ListProductPricePointsResponse.cs` |
 | `ListAllProductPricePointsError` | `src/MaxioAdvancedBilling/Errors/ListAllProductPricePointsError.cs` |
-| `ErrorListResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorListResponseModel.cs` |
+| `ErrorListResponse1` | `src/MaxioAdvancedBilling/Models/ErrorListResponse1.cs` |
 
 ### ListProductPricePoints
 
@@ -106,7 +106,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 | Type | Source |
 | --- | --- |
 | `ListProductPricePointsRequest` | `src/MaxioAdvancedBilling/Requests/ProductPricePoints/ListProductPricePointsRequest.cs` |
-| `ProductId` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductId.cs` |
+| `ProductIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductIdModel.cs` |
 | `PricePointType` | `src/MaxioAdvancedBilling/Models/Enums/PricePointType.cs` |
 | `ListProductPricePointsResponse` | `src/MaxioAdvancedBilling/Models/ListProductPricePointsResponse.cs` |
 
@@ -135,8 +135,8 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 | Type | Source |
 | --- | --- |
 | `ReadProductPricePointRequest` | `src/MaxioAdvancedBilling/Requests/ProductPricePoints/ReadProductPricePointRequest.cs` |
-| `ProductId` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductId.cs` |
-| `PricePointIdCloneComponentPricePoint` | `src/MaxioAdvancedBilling/Models/AnyOf/PricePointIdCloneComponentPricePoint.cs` |
+| `ProductIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductIdModel.cs` |
+| `PricePointIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/PricePointIdModel.cs` |
 | `ProductPricePointResponse` | `src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs` |
 
 ### UnarchiveProductPricePoint
@@ -159,7 +159,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
   - required: `ProductPricePointId`
 - **Returns**: `CurrencyPricesResponse`
 - **Error**: `ApiException<UpdateProductCurrencyPricesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -167,7 +167,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 | `UpdateCurrencyPricesRequest` | `src/MaxioAdvancedBilling/Models/UpdateCurrencyPricesRequest.cs` |
 | `CurrencyPricesResponse` | `src/MaxioAdvancedBilling/Models/CurrencyPricesResponse.cs` |
 | `UpdateProductCurrencyPricesError` | `src/MaxioAdvancedBilling/Errors/UpdateProductCurrencyPricesError.cs` |
-| `ErrorArrayMapResponseModel` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponseModel.cs` |
+| `ErrorArrayMapResponse1` | `src/MaxioAdvancedBilling/Models/ErrorArrayMapResponse1.cs` |
 
 ### UpdateProductPricePoint
 
@@ -180,8 +180,8 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 | Type | Source |
 | --- | --- |
 | `UpdateProductPricePointOperationRequest` | `src/MaxioAdvancedBilling/Requests/ProductPricePoints/UpdateProductPricePointOperationRequest.cs` |
-| `ProductId` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductId.cs` |
-| `PricePointIdCloneComponentPricePoint` | `src/MaxioAdvancedBilling/Models/AnyOf/PricePointIdCloneComponentPricePoint.cs` |
+| `ProductIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/ProductIdModel.cs` |
+| `PricePointIdModel` | `src/MaxioAdvancedBilling/Models/AnyOf/PricePointIdModel.cs` |
 | `UpdateProductPricePointRequest` | `src/MaxioAdvancedBilling/Models/UpdateProductPricePointRequest.cs` |
 | `ProductPricePointResponse` | `src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs` |
 
