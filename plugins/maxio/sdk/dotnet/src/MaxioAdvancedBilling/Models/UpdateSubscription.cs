@@ -47,7 +47,7 @@ public record UpdateSubscription
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("snap_day")]
-    public SnapDayUpdateSubscription? SnapDay { get; init; }
+    public SnapDay1? SnapDay { get; init; }
 
     /// <summary>
     /// (Optional) Set this attribute to a future date/time to update a subscription in the Awaiting Signup Date state, to Awaiting Signup. In the Awaiting Signup state, a subscription behaves like any other. It can be canceled, allocated to, or have its billing date changed, etc. When the <c>initial_billing_at</c> date hits, the subscription will transition to the expected state. If the product has a trial, the subscription will enter a trial, otherwise it will go active. Setup fees will be respected either before or after the trial, as configured on the price point. If the payment is due at the initial_billing_at and it fails the subscription will be immediately canceled. You can omit the initial_billing_at date to activate the subscription immediately. See the <see href="https://maxio.zendesk.com/hc/en-us/articles/24251489107213-Advanced-Billing-Subscription-Imports#date-format">subscription import</see> documentation for more information about Date/Time formats.
@@ -91,7 +91,7 @@ public record UpdateSubscription
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("net_terms")]
-    public NetTermsUpdateSubscription? NetTerms { get; init; }
+    public NetTerms1? NetTerms { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("stored_credential_transaction_id")]

@@ -18,7 +18,7 @@ public record RefundPrepayment
     /// <c>amount_in_cents</c> is not required if you pass <c>amount</c>.
     /// </summary>
     [JsonPropertyName("amount")]
-    public required AmountRefundPrepayment Amount
+    public required Amount5 Amount
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

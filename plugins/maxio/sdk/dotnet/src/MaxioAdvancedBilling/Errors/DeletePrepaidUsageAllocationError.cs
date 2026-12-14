@@ -11,51 +11,51 @@ public sealed class DeletePrepaidUsageAllocationError : ApiError
 {
     private readonly Optional<RawError> _noContentValue;
 
-    private readonly Optional<SubscriptionComponentAllocationErrorModel> _subscriptionComponentAllocationErrorModelValue;
+    private readonly Optional<SubscriptionComponentAllocationError1> _subscriptionComponentAllocationError1Value;
 
     private DeletePrepaidUsageAllocationError(Optional<RawError> noContentValue,
-        Optional<SubscriptionComponentAllocationErrorModel> subscriptionComponentAllocationErrorModelValue,
+        Optional<SubscriptionComponentAllocationError1> subscriptionComponentAllocationError1Value,
         Optional<RawError> fallback) : base(fallback)
     {
         _noContentValue = noContentValue;
-        _subscriptionComponentAllocationErrorModelValue = subscriptionComponentAllocationErrorModelValue;
+        _subscriptionComponentAllocationError1Value = subscriptionComponentAllocationError1Value;
     }
 
     private static DeletePrepaidUsageAllocationError AsNoContent(RawError value) =>
         new(Optional<RawError>.Some(value), default, default);
 
-    private static DeletePrepaidUsageAllocationError AsSubscriptionComponentAllocationErrorModel(SubscriptionComponentAllocationErrorModel value) =>
-        new(default, Optional<SubscriptionComponentAllocationErrorModel>.Some(value), default);
+    private static DeletePrepaidUsageAllocationError AsSubscriptionComponentAllocationError1(SubscriptionComponentAllocationError1 value) =>
+        new(default, Optional<SubscriptionComponentAllocationError1>.Some(value), default);
 
     private static DeletePrepaidUsageAllocationError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public bool TryGetSubscriptionComponentAllocationErrorModel([NotNullWhen(true)] out SubscriptionComponentAllocationErrorModel? value) =>
-        _subscriptionComponentAllocationErrorModelValue.TryGetValue(out value);
+    public bool TryGetSubscriptionComponentAllocationError1([NotNullWhen(true)] out SubscriptionComponentAllocationError1? value) =>
+        _subscriptionComponentAllocationError1Value.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<RawError, TResult> onNoContent,
-        Func<SubscriptionComponentAllocationErrorModel, TResult> onSubscriptionComponentAllocationErrorModel,
+        Func<SubscriptionComponentAllocationError1, TResult> onSubscriptionComponentAllocationError1,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
-            _ when TryGetSubscriptionComponentAllocationErrorModel(
-                out var subscriptionComponentAllocationErrorModelValue) => onSubscriptionComponentAllocationErrorModel(
-                subscriptionComponentAllocationErrorModelValue),
+            _ when TryGetSubscriptionComponentAllocationError1(
+                out var subscriptionComponentAllocationError1Value) => onSubscriptionComponentAllocationError1(
+                subscriptionComponentAllocationError1Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(DeletePrepaidUsageAllocationError)} holds no value.")
         };
 
     public void Match(Action<RawError> onNoContent,
-        Action<SubscriptionComponentAllocationErrorModel> onSubscriptionComponentAllocationErrorModel,
+        Action<SubscriptionComponentAllocationError1> onSubscriptionComponentAllocationError1,
         Action<RawError> otherwise)
     {
         if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
-        else if (TryGetSubscriptionComponentAllocationErrorModel(
-            out var subscriptionComponentAllocationErrorModelValue)) onSubscriptionComponentAllocationErrorModel(
-            subscriptionComponentAllocationErrorModelValue);
+        else if (TryGetSubscriptionComponentAllocationError1(
+            out var subscriptionComponentAllocationError1Value)) onSubscriptionComponentAllocationError1(
+            subscriptionComponentAllocationError1Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(DeletePrepaidUsageAllocationError)} holds no value.");
     }
@@ -64,8 +64,7 @@ public sealed class DeletePrepaidUsageAllocationError : ApiError
         response.StatusCode switch
         {
             404 => response.RawBody().As(AsNoContent),
-            422 => response.Json<SubscriptionComponentAllocationErrorModel>().As(
-                AsSubscriptionComponentAllocationErrorModel),
+            422 => response.Json<SubscriptionComponentAllocationError1>().As(AsSubscriptionComponentAllocationError1),
             _ => response.RawBody().As(AsFallback)
         };
 

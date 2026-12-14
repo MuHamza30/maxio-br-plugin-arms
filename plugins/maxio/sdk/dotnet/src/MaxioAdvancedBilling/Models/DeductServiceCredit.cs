@@ -8,7 +8,7 @@ namespace MaxioAdvancedBilling.Models;
 public record DeductServiceCredit
 {
     [JsonPropertyName("amount")]
-    public required AmountCreateInvoiceCoupon Amount
+    public required Amount2 Amount
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

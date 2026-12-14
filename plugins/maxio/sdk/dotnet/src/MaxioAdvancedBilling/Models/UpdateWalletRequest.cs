@@ -7,7 +7,7 @@ namespace MaxioAdvancedBilling.Models;
 public record UpdateWalletRequest
 {
     [JsonPropertyName("wallet")]
-    public required WalletUpdateWalletRequest Wallet
+    public required Wallet2 Wallet
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

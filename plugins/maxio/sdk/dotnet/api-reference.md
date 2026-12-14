@@ -151,9 +151,9 @@ try
 }
 catch (ApiException<ExportSubscriptionsError> ex)
 {
-    if (ex.Error.TryGetSingleErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleErrorResponseModel
+        // TODO: Handle 'error' of type SingleErrorResponse1
     }
 }
 ```
@@ -863,9 +863,9 @@ try
 }
 catch (ApiException<EnableBillingPortalForCustomerError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -940,9 +940,9 @@ try
 }
 catch (ApiException<ReadBillingPortalLinkError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1164,9 +1164,9 @@ try
 }
 catch (ApiException<CreateComponentFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1233,9 +1233,9 @@ try
 }
 catch (ApiException<ListComponentFeaturesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1303,9 +1303,9 @@ try
 }
 catch (ApiException<ReadComponentFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1372,9 +1372,9 @@ try
 }
 catch (ApiException<RemoveComponentFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1442,9 +1442,9 @@ try
 }
 catch (ApiException<RestoreComponentFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1512,9 +1512,9 @@ try
 }
 catch (ApiException<UpdateComponentFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1586,9 +1586,9 @@ try
 }
 catch (ApiException<ArchiveComponentPricePointError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1682,9 +1682,9 @@ try
 }
 catch (ApiException<BulkCreateComponentPricePointsError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -1848,9 +1848,9 @@ try
 }
 catch (ApiException<CreateComponentPricePointError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -1928,9 +1928,9 @@ try
 }
 catch (ApiException<CreateCurrencyPricesError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -1999,9 +1999,9 @@ try
 }
 catch (ApiException<ListAllComponentPricePointsError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -2360,9 +2360,9 @@ try
 }
 catch (ApiException<UpdateComponentPricePointError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -2438,9 +2438,9 @@ try
 }
 catch (ApiException<UpdateCurrencyPricesError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -2512,9 +2512,9 @@ try
 }
 catch (ApiException<ArchiveComponentError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -3321,9 +3321,9 @@ try
 }
 catch (ApiException<UpdateComponentError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -3395,9 +3395,9 @@ try
 }
 catch (ApiException<UpdateProductFamilyComponentError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -3557,9 +3557,9 @@ try
 }
 catch (ApiException<CreateCouponError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -3731,9 +3731,9 @@ try
 }
 catch (ApiException<CreateOrUpdateCouponCurrencyPricesError> ex)
 {
-    if (ex.Error.TryGetErrorStringMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorStringMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorStringMapResponseModel
+        // TODO: Handle 'error' of type ErrorStringMapResponse1
     }
 }
 ```
@@ -4323,9 +4323,9 @@ try
 }
 catch (ApiException<UpdateCouponError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -4480,9 +4480,9 @@ try
 }
 catch (ApiException<ValidateCouponError> ex)
 {
-    if (ex.Error.TryGetSingleStringErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleStringErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleStringErrorResponseModel
+        // TODO: Handle 'error' of type SingleStringErrorResponse1
     }
 }
 ```
@@ -4565,9 +4565,9 @@ try
 }
 catch (ApiException<CreateMetadataError> ex)
 {
-    if (ex.Error.TryGetSingleErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleErrorResponseModel
+        // TODO: Handle 'error' of type SingleErrorResponse1
     }
 }
 ```
@@ -4663,9 +4663,9 @@ try
 }
 catch (ApiException<CreateMetafieldsError> ex)
 {
-    if (ex.Error.TryGetSingleErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleErrorResponseModel
+        // TODO: Handle 'error' of type SingleErrorResponse1
     }
 }
 ```
@@ -5077,9 +5077,9 @@ try
 }
 catch (ApiException<UpdateMetadataError> ex)
 {
-    if (ex.Error.TryGetSingleErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleErrorResponseModel
+        // TODO: Handle 'error' of type SingleErrorResponse1
     }
 }
 ```
@@ -5167,9 +5167,9 @@ try
 }
 catch (ApiException<UpdateMetafieldError> ex)
 {
-    if (ex.Error.TryGetSingleErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleErrorResponseModel
+        // TODO: Handle 'error' of type SingleErrorResponse1
     }
 }
 ```
@@ -5295,9 +5295,9 @@ try
 }
 catch (ApiException<CreateCustomerError> ex)
 {
-    if (ex.Error.TryGetCustomerErrorResponseModel(out var error))
+    if (ex.Error.TryGetCustomerErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type CustomerErrorResponseModel
+        // TODO: Handle 'error' of type CustomerErrorResponse1
     }
 }
 ```
@@ -5812,9 +5812,9 @@ try
 }
 catch (ApiException<ReadSubscriptionEntitlementsError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -6670,9 +6670,9 @@ try
 }
 catch (ApiException<ArchiveFeatureTemplateError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -6742,9 +6742,9 @@ try
 }
 catch (ApiException<CreateFeatureTemplateError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -6814,9 +6814,9 @@ try
 }
 catch (ApiException<ListFeatureTemplatesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -6880,9 +6880,9 @@ try
 }
 catch (ApiException<ReadFeatureTemplateError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -6946,9 +6946,9 @@ try
 }
 catch (ApiException<RestoreFeatureTemplateError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -7017,9 +7017,9 @@ try
 }
 catch (ApiException<UpdateFeatureTemplateError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -7177,9 +7177,9 @@ try
 }
 catch (ApiException<ListMrrPerSubscriptionError> ex)
 {
-    if (ex.Error.TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription(out var error))
+    if (ex.Error.TryGetSubscriptionsMrrErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SubscriptionsMrrErrorResponseListMrrPerSubscription
+        // TODO: Handle 'error' of type SubscriptionsMrrErrorResponse1
     }
 }
 ```
@@ -7559,9 +7559,9 @@ try
 }
 catch (ApiException<CreateInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -7628,9 +7628,9 @@ try
 }
 catch (ApiException<DeleteInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8070,9 +8070,9 @@ try
 }
 catch (ApiException<PreviewCustomerInformationChangesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8287,9 +8287,9 @@ try
 }
 catch (ApiException<RecordPaymentForInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8373,9 +8373,9 @@ try
 }
 catch (ApiException<RecordPaymentForMultipleInvoicesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8458,9 +8458,9 @@ try
 }
 catch (ApiException<RecordPaymentForSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8545,9 +8545,9 @@ try
 }
 catch (ApiException<RefundInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8702,9 +8702,9 @@ try
 }
 catch (ApiException<SendInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8773,9 +8773,9 @@ try
 }
 catch (ApiException<UpdateCustomerInformationError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -8884,9 +8884,9 @@ try
 }
 catch (ApiException<UpdateInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -9111,9 +9111,9 @@ try
 }
 catch (ApiException<CreateOfferError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -9182,9 +9182,9 @@ try
 }
 catch (ApiException<ListOffersError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -9451,9 +9451,9 @@ try
 }
 catch (ApiException<ChangeSubscriptionGroupDefaultPaymentProfileError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -9907,9 +9907,9 @@ try
 }
 catch (ApiException<ReadOneTimeTokenError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10360,9 +10360,9 @@ try
 }
 catch (ApiException<CreateProductFamilyError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10634,9 +10634,9 @@ try
 }
 catch (ApiException<CreateProductFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10700,9 +10700,9 @@ try
 }
 catch (ApiException<ListProductFeaturesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10770,9 +10770,9 @@ try
 }
 catch (ApiException<ReadProductFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10835,9 +10835,9 @@ try
 }
 catch (ApiException<RemoveProductFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10905,9 +10905,9 @@ try
 }
 catch (ApiException<RestoreProductFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -10975,9 +10975,9 @@ try
 }
 catch (ApiException<UpdateProductFeatureError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -11049,9 +11049,9 @@ try
 }
 catch (ApiException<ArchiveProductPricePointError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -11238,9 +11238,9 @@ try
 }
 catch (ApiException<CreateProductCurrencyPricesError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -11326,9 +11326,9 @@ try
 }
 catch (ApiException<CreateProductPricePointError> ex)
 {
-    if (ex.Error.TryGetProductPricePointErrorResponseCreateProductPricePoint(out var error))
+    if (ex.Error.TryGetProductPricePointErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ProductPricePointErrorResponseCreateProductPricePoint
+        // TODO: Handle 'error' of type ProductPricePointErrorResponse1
     }
 }
 ```
@@ -11397,9 +11397,9 @@ try
 }
 catch (ApiException<ListAllProductPricePointsError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -11745,9 +11745,9 @@ try
 }
 catch (ApiException<UpdateProductCurrencyPricesError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -11890,9 +11890,9 @@ try
 }
 catch (ApiException<ArchiveProductError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -11982,9 +11982,9 @@ try
 }
 catch (ApiException<CreateProductError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -12255,9 +12255,9 @@ try
 }
 catch (ApiException<UpdateProductError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -12333,9 +12333,9 @@ try
 }
 catch (ApiException<CreateConsolidatedProformaInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -12408,9 +12408,9 @@ try
 }
 catch (ApiException<CreateProformaInvoiceError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -12493,9 +12493,9 @@ try
 }
 catch (ApiException<CreateSignupProformaInvoiceError> ex)
 {
-    if (ex.Error.TryGetProformaBadRequestErrorResponseModel(out var error))
+    if (ex.Error.TryGetProformaBadRequestErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ProformaBadRequestErrorResponseModel
+        // TODO: Handle 'error' of type ProformaBadRequestErrorResponse1
     }
 }
 ```
@@ -12871,9 +12871,9 @@ try
 }
 catch (ApiException<PreviewSignupProformaInvoiceError> ex)
 {
-    if (ex.Error.TryGetProformaBadRequestErrorResponseModel(out var error))
+    if (ex.Error.TryGetProformaBadRequestErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ProformaBadRequestErrorResponseModel
+        // TODO: Handle 'error' of type ProformaBadRequestErrorResponse1
     }
 }
 ```
@@ -13103,9 +13103,9 @@ try
 }
 catch (ApiException<CreateReasonCodeError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -13235,9 +13235,9 @@ try
 }
 catch (ApiException<ListReasonCodesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -13442,9 +13442,9 @@ try
 }
 catch (ApiException<ValidateReferralCodeError> ex)
 {
-    if (ex.Error.TryGetSingleStringErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleStringErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleStringErrorResponseModel
+        // TODO: Handle 'error' of type SingleStringErrorResponse1
     }
 }
 ```
@@ -14094,9 +14094,9 @@ try
 }
 catch (ApiException<AllocateComponentError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -14408,9 +14408,9 @@ try
 }
 catch (ApiException<BulkUpdateSubscriptionComponentsPricePointsError> ex)
 {
-    if (ex.Error.TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(out var error))
+    if (ex.Error.TryGetComponentPricePointError1(out var error))
     {
-        // TODO: Handle 'error' of type ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints
+        // TODO: Handle 'error' of type ComponentPricePointError1
     }
 }
 ```
@@ -14531,9 +14531,9 @@ try
 }
 catch (ApiException<CreateUsageError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15076,9 +15076,9 @@ try
 }
 catch (ApiException<PreviewAllocationsError> ex)
 {
-    if (ex.Error.TryGetComponentAllocationErrorPreviewAllocations(out var error))
+    if (ex.Error.TryGetComponentAllocationError1(out var error))
     {
-        // TODO: Handle 'error' of type ComponentAllocationErrorPreviewAllocations
+        // TODO: Handle 'error' of type ComponentAllocationError1
     }
 }
 ```
@@ -15385,9 +15385,9 @@ try
 }
 catch (ApiException<CreateSubscriptionGroupPrepaymentError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15459,9 +15459,9 @@ try
 }
 catch (ApiException<DeductSubscriptionGroupServiceCreditError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15533,9 +15533,9 @@ try
 }
 catch (ApiException<IssueSubscriptionGroupServiceCreditError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15674,9 +15674,9 @@ try
 }
 catch (ApiException<CancelDelayedCancellationForGroupError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15745,9 +15745,9 @@ try
 }
 catch (ApiException<CancelSubscriptionsInGroupError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15813,9 +15813,9 @@ try
 }
 catch (ApiException<InitiateDelayedCancellationForGroupError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -15909,9 +15909,9 @@ try
 }
 catch (ApiException<ReactivateSubscriptionGroupError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -16071,9 +16071,9 @@ try
 }
 catch (ApiException<CreateSubscriptionGroupError> ex)
 {
-    if (ex.Error.TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(out var error))
+    if (ex.Error.TryGetSubscriptionGroupCreateErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup
+        // TODO: Handle 'error' of type SubscriptionGroupCreateErrorResponse1
     }
 }
 ```
@@ -16514,9 +16514,9 @@ try
 }
 catch (ApiException<SignupWithSubscriptionGroupError> ex)
 {
-    if (ex.Error.TryGetSubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup(out var error))
+    if (ex.Error.TryGetSubscriptionGroupSignupErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup
+        // TODO: Handle 'error' of type SubscriptionGroupSignupErrorResponse1
     }
 }
 ```
@@ -16589,9 +16589,9 @@ try
 }
 catch (ApiException<UpdateSubscriptionGroupMembersError> ex)
 {
-    if (ex.Error.TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(out var error))
+    if (ex.Error.TryGetSubscriptionGroupUpdateErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers
+        // TODO: Handle 'error' of type SubscriptionGroupUpdateErrorResponse1
     }
 }
 ```
@@ -17106,9 +17106,9 @@ try
 }
 catch (ApiException<RefundPrepaymentError> ex)
 {
-    if (ex.Error.TryGetRefundPrepaymentBaseErrorsResponseRefundPrepayment(out var error))
+    if (ex.Error.TryGetRefundPrepaymentBaseErrorsResponse1(out var error))
     {
-        // TODO: Handle 'error' of type RefundPrepaymentBaseErrorsResponseRefundPrepayment
+        // TODO: Handle 'error' of type RefundPrepaymentBaseErrorsResponse1
     }
 }
 ```
@@ -17189,9 +17189,9 @@ try
 }
 catch (ApiException<CreateSubscriptionNoteError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17326,9 +17326,9 @@ try
 }
 catch (ApiException<ListSubscriptionNotesError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17467,9 +17467,9 @@ try
 }
 catch (ApiException<UpdateSubscriptionNoteError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17571,9 +17571,9 @@ try
 }
 catch (ApiException<MigrateSubscriptionProductError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17643,9 +17643,9 @@ try
 }
 catch (ApiException<PreviewSubscriptionProductMigrationError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17714,9 +17714,9 @@ try
 }
 catch (ApiException<CancelScheduledRenewalConfigurationError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17794,9 +17794,9 @@ try
 }
 catch (ApiException<CreateScheduledRenewalConfigurationError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17880,9 +17880,9 @@ try
 }
 catch (ApiException<CreateScheduledRenewalConfigurationItemError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -17951,9 +17951,9 @@ try
 }
 catch (ApiException<DeleteScheduledRenewalConfigurationItemError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18082,9 +18082,9 @@ try
 }
 catch (ApiException<LockInScheduledRenewalImmediatelyError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18218,9 +18218,9 @@ try
 }
 catch (ApiException<ScheduleScheduledRenewalLockInError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18285,9 +18285,9 @@ try
 }
 catch (ApiException<UnpublishScheduledRenewalConfigurationError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18365,9 +18365,9 @@ try
 }
 catch (ApiException<UpdateScheduledRenewalConfigurationError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18452,9 +18452,9 @@ try
 }
 catch (ApiException<UpdateScheduledRenewalConfigurationItemError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18593,9 +18593,9 @@ try
 }
 catch (ApiException<CancelDunningError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18809,9 +18809,9 @@ try
 }
 catch (ApiException<PauseSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -18917,9 +18917,9 @@ try
 }
 catch (ApiException<PreviewRenewalError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -19154,9 +19154,9 @@ try
 }
 catch (ApiException<ReactivateSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -19223,9 +19223,9 @@ try
 }
 catch (ApiException<ResumeSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -19298,9 +19298,9 @@ try
 }
 catch (ApiException<RetrySubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -19378,9 +19378,9 @@ try
 }
 catch (ApiException<UpdateAutomaticSubscriptionResumptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -19490,9 +19490,9 @@ try
 }
 catch (ApiException<ActivateSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorArrayMapResponseModel(out var error))
+    if (ex.Error.TryGetErrorArrayMapResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorArrayMapResponseModel
+        // TODO: Handle 'error' of type ErrorArrayMapResponse1
     }
 }
 ```
@@ -19568,9 +19568,9 @@ try
 }
 catch (ApiException<ApplyCouponsToSubscriptionError> ex)
 {
-    if (ex.Error.TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription(out var error))
+    if (ex.Error.TryGetSubscriptionAddCouponError1(out var error))
     {
-        // TODO: Handle 'error' of type SubscriptionAddCouponErrorApplyCouponsToSubscription
+        // TODO: Handle 'error' of type SubscriptionAddCouponError1
     }
 }
 ```
@@ -19722,9 +19722,9 @@ try
 }
 catch (ApiException<CreateSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -19962,9 +19962,9 @@ try
 }
 catch (ApiException<OverrideSubscriptionError> ex)
 {
-    if (ex.Error.TryGetSingleErrorResponseModel(out var error))
+    if (ex.Error.TryGetSingleErrorResponse1(out var error))
     {
-        // TODO: Handle 'error' of type SingleErrorResponseModel
+        // TODO: Handle 'error' of type SingleErrorResponse1
     }
 }
 ```
@@ -20293,9 +20293,9 @@ try
 }
 catch (ApiException<RemoveCouponFromSubscriptionError> ex)
 {
-    if (ex.Error.TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(out var error))
+    if (ex.Error.TryGetSubscriptionRemoveCouponErrors1(out var error))
     {
-        // TODO: Handle 'error' of type SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription
+        // TODO: Handle 'error' of type SubscriptionRemoveCouponErrors1
     }
 }
 ```
@@ -20500,9 +20500,9 @@ try
 }
 catch (ApiException<UpdateSubscriptionError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```
@@ -21313,12 +21313,7 @@ try
         WalletId = 1,
         Body = new CreateWalletTransactionRequest
         {
-            WalletTransaction = new WalletTransactionCreateWalletTransactionRequest
-            {
-                Kind = KindWalletTransaction.Grant,
-                Amount = "100.0",
-                Memo = "Manual top-up",
-            },
+            WalletTransaction = new WalletTransaction1 { Kind = Kind1.Grant, Amount = "100.0", Memo = "Manual top-up" },
         },
     });
     // TODO: Handle 'response' of type WalletTransactionResultResponse
@@ -21531,10 +21526,7 @@ try
 {
     var response = await client.Wallets.CreateWallet(new CreateWalletOperationRequest
     {
-        Body = new CreateWalletRequest
-        {
-            Wallet = new WalletCreateWalletRequest { SubscriptionId = 23, WalletProductId = 76 },
-        },
+        Body = new CreateWalletRequest { Wallet = new Wallet1 { SubscriptionId = 23, WalletProductId = 76 } },
     });
     // TODO: Handle 'response' of type WalletResponse
 }
@@ -21736,7 +21728,7 @@ try
     var response = await client.Wallets.UpdateWallet(new UpdateWalletOperationRequest
     {
         Id = 1,
-        Body = new UpdateWalletRequest { Wallet = new WalletUpdateWalletRequest { Name = "Onboarding credits" } },
+        Body = new UpdateWalletRequest { Wallet = new Wallet2 { Name = "Onboarding credits" } },
     });
     // TODO: Handle 'response' of type WalletResponse
 }
@@ -21827,9 +21819,9 @@ try
 }
 catch (ApiException<CreateEndpointError> ex)
 {
-    if (ex.Error.TryGetErrorListResponseModel(out var error))
+    if (ex.Error.TryGetErrorListResponse1(out var error))
     {
-        // TODO: Handle 'error' of type ErrorListResponseModel
+        // TODO: Handle 'error' of type ErrorListResponse1
     }
 }
 ```

@@ -62,14 +62,14 @@ public record PaymentProfileAttributes
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("expiration_month")]
-    public ExpirationMonthPaymentProfileAttributes? ExpirationMonth { get; init; }
+    public ExpirationMonth2? ExpirationMonth { get; init; }
 
     /// <summary>
     /// (Optional when performing a Subscription Import via vault_token, required otherwise) The 4-digit credit card expiration year, as an integer or string, e.g., 2012
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("expiration_year")]
-    public ExpirationYearPaymentProfileAttributes? ExpirationYear { get; init; }
+    public ExpirationYear2? ExpirationYear { get; init; }
 
     /// <summary>
     /// (Optional, may be required by your product configuration or gateway settings) The credit card or bank account billing street address (e.g., 123 Main St.). This value is merely passed through to the payment gateway.

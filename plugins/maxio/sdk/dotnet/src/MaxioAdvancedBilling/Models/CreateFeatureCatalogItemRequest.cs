@@ -10,7 +10,7 @@ namespace MaxioAdvancedBilling.Models;
 public record CreateFeatureCatalogItemRequest
 {
     [JsonPropertyName("feature")]
-    public required FeatureCreateFeatureCatalogItemRequest Feature
+    public required Feature2 Feature
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

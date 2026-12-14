@@ -12,7 +12,7 @@ public record Purchase
     /// The number of wallet units to purchase, as a decimal string with at most 8 fractional digits. Send fractional values as strings: a JSON number with a decimal point is rejected with <c>422</c>, because a double-precision float may already have lost precision before the request arrives.
     /// </summary>
     [JsonPropertyName("quantity")]
-    public required QuantityPurchase Quantity
+    public required Quantity4 Quantity
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

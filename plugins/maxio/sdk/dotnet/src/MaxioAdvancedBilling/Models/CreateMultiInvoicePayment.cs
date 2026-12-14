@@ -35,7 +35,7 @@ public record CreateMultiInvoicePayment
     /// Dollar amount of the sum of the invoices payment (eg. "10.50" =&gt; $10.50).
     /// </summary>
     [JsonPropertyName("amount")]
-    public required AmountCreateMultiInvoicePayment Amount
+    public required Amount1 Amount
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

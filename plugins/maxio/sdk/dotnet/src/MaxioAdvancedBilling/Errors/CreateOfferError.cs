@@ -9,37 +9,36 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class CreateOfferError : ApiError
 {
-    private readonly Optional<ErrorArrayMapResponseModel> _errorArrayMapResponseModelValue;
+    private readonly Optional<ErrorArrayMapResponse1> _errorArrayMapResponse1Value;
 
-    private CreateOfferError(Optional<ErrorArrayMapResponseModel> errorArrayMapResponseModelValue,
+    private CreateOfferError(Optional<ErrorArrayMapResponse1> errorArrayMapResponse1Value,
         Optional<RawError> fallback) : base(fallback)
     {
-        _errorArrayMapResponseModelValue = errorArrayMapResponseModelValue;
+        _errorArrayMapResponse1Value = errorArrayMapResponse1Value;
     }
 
-    private static CreateOfferError AsErrorArrayMapResponseModel(ErrorArrayMapResponseModel value) =>
-        new(Optional<ErrorArrayMapResponseModel>.Some(value), default);
+    private static CreateOfferError AsErrorArrayMapResponse1(ErrorArrayMapResponse1 value) =>
+        new(Optional<ErrorArrayMapResponse1>.Some(value), default);
 
     private static CreateOfferError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value) =>
-        _errorArrayMapResponseModelValue.TryGetValue(out value);
+    public bool TryGetErrorArrayMapResponse1([NotNullWhen(true)] out ErrorArrayMapResponse1? value) =>
+        _errorArrayMapResponse1Value.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ErrorArrayMapResponseModel, TResult> onErrorArrayMapResponseModel,
+    public TResult Match<TResult>(Func<ErrorArrayMapResponse1, TResult> onErrorArrayMapResponse1,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetErrorArrayMapResponseModel(
-                out var errorArrayMapResponseModelValue) => onErrorArrayMapResponseModel(
-                errorArrayMapResponseModelValue),
+            _ when TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value) => onErrorArrayMapResponse1(
+                errorArrayMapResponse1Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(CreateOfferError)} holds no value.")
         };
 
-    public void Match(Action<ErrorArrayMapResponseModel> onErrorArrayMapResponseModel, Action<RawError> otherwise)
+    public void Match(Action<ErrorArrayMapResponse1> onErrorArrayMapResponse1, Action<RawError> otherwise)
     {
-        if (TryGetErrorArrayMapResponseModel(out var errorArrayMapResponseModelValue)) onErrorArrayMapResponseModel(
-            errorArrayMapResponseModelValue);
+        if (TryGetErrorArrayMapResponse1(out var errorArrayMapResponse1Value)) onErrorArrayMapResponse1(
+            errorArrayMapResponse1Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CreateOfferError)} holds no value.");
     }
@@ -47,7 +46,7 @@ public sealed class CreateOfferError : ApiError
     private static Task<CreateOfferError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            422 => response.Json<ErrorArrayMapResponseModel>().As(AsErrorArrayMapResponseModel),
+            422 => response.Json<ErrorArrayMapResponse1>().As(AsErrorArrayMapResponse1),
             _ => response.RawBody().As(AsFallback)
         };
 
