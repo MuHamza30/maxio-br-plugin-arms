@@ -38,7 +38,7 @@ public record SubscriptionComponent
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unit_balance")]
-    public UnitBalanceSubscriptionComponent? UnitBalance { get; init; }
+    public UnitBalance1? UnitBalance { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("currency")]
@@ -49,7 +49,7 @@ public record SubscriptionComponent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("allocated_quantity")]
-    public AllocatedQuantitySubscriptionComponent? AllocatedQuantity { get; init; }
+    public AllocatedQuantity2? AllocatedQuantity { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("pricing_scheme")]

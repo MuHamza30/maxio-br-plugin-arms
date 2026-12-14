@@ -17,11 +17,11 @@ public record AllocationPreviewItem
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("quantity")]
-    public QuantityAllocationPreviewItem? Quantity { get; init; }
+    public Quantity1? Quantity { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("previous_quantity")]
-    public PreviousQuantityAllocationPreviewItem? PreviousQuantity { get; init; }
+    public PreviousQuantity1? PreviousQuantity { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("memo")]

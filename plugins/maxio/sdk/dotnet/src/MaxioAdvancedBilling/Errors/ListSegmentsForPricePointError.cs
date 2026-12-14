@@ -9,21 +9,20 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class ListSegmentsForPricePointError : ApiError
 {
-    private readonly Optional<EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint> _eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue;
+    private readonly Optional<EventBasedBillingListSegmentsErrors1> _eventBasedBillingListSegmentsErrors1Value;
 
     private readonly Optional<RawError> _noContentValue;
 
-    private ListSegmentsForPricePointError(Optional<EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint> eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue,
+    private ListSegmentsForPricePointError(Optional<EventBasedBillingListSegmentsErrors1> eventBasedBillingListSegmentsErrors1Value,
         Optional<RawError> noContentValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue =
-            eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue;
+        _eventBasedBillingListSegmentsErrors1Value = eventBasedBillingListSegmentsErrors1Value;
         _noContentValue = noContentValue;
     }
 
-    private static ListSegmentsForPricePointError AsEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint(EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint value) =>
-        new(Optional<EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint>.Some(value), default, default);
+    private static ListSegmentsForPricePointError AsEventBasedBillingListSegmentsErrors1(EventBasedBillingListSegmentsErrors1 value) =>
+        new(Optional<EventBasedBillingListSegmentsErrors1>.Some(value), default, default);
 
     private static ListSegmentsForPricePointError AsNoContent(RawError value) =>
         new(default, Optional<RawError>.Some(value), default);
@@ -31,31 +30,31 @@ public sealed class ListSegmentsForPricePointError : ApiError
     private static ListSegmentsForPricePointError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint([NotNullWhen(true)] out EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint? value) =>
-        _eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue.TryGetValue(out value);
+    public bool TryGetEventBasedBillingListSegmentsErrors1([NotNullWhen(true)] out EventBasedBillingListSegmentsErrors1? value) =>
+        _eventBasedBillingListSegmentsErrors1Value.TryGetValue(out value);
 
     public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint, TResult> onEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint,
+    public TResult Match<TResult>(Func<EventBasedBillingListSegmentsErrors1, TResult> onEventBasedBillingListSegmentsErrors1,
         Func<RawError, TResult> onNoContent,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint(
-                out var eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue) => onEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint(
-                eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue),
+            _ when TryGetEventBasedBillingListSegmentsErrors1(
+                out var eventBasedBillingListSegmentsErrors1Value) => onEventBasedBillingListSegmentsErrors1(
+                eventBasedBillingListSegmentsErrors1Value),
             _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ListSegmentsForPricePointError)} holds no value.")
         };
 
-    public void Match(Action<EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint> onEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint,
+    public void Match(Action<EventBasedBillingListSegmentsErrors1> onEventBasedBillingListSegmentsErrors1,
         Action<RawError> onNoContent,
         Action<RawError> otherwise)
     {
-        if (TryGetEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint(
-            out var eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue)) onEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint(
-            eventBasedBillingListSegmentsErrorsListSegmentsForPricePointValue);
+        if (TryGetEventBasedBillingListSegmentsErrors1(
+            out var eventBasedBillingListSegmentsErrors1Value)) onEventBasedBillingListSegmentsErrors1(
+            eventBasedBillingListSegmentsErrors1Value);
         else if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ListSegmentsForPricePointError)} holds no value.");
@@ -65,8 +64,7 @@ public sealed class ListSegmentsForPricePointError : ApiError
         response.StatusCode switch
         {
             404 => response.RawBody().As(AsNoContent),
-            422 => response.Json<EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint>().As(
-                AsEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint),
+            422 => response.Json<EventBasedBillingListSegmentsErrors1>().As(AsEventBasedBillingListSegmentsErrors1),
             _ => response.RawBody().As(AsFallback)
         };
 

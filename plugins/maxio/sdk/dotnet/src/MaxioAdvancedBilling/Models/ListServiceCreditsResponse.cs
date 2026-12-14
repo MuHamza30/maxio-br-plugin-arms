@@ -10,7 +10,7 @@ public record ListServiceCreditsResponse
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("service_credits")]
-    public IReadOnlyList<ServiceCreditListServiceCreditsResponse>? ServiceCredits { get; init; }
+    public IReadOnlyList<ServiceCredit1>? ServiceCredits { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

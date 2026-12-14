@@ -9,39 +9,37 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class ValidateCouponError : ApiError
 {
-    private readonly Optional<SingleStringErrorResponseModel> _singleStringErrorResponseModelValue;
+    private readonly Optional<SingleStringErrorResponse1> _singleStringErrorResponse1Value;
 
-    private ValidateCouponError(Optional<SingleStringErrorResponseModel> singleStringErrorResponseModelValue,
+    private ValidateCouponError(Optional<SingleStringErrorResponse1> singleStringErrorResponse1Value,
         Optional<RawError> fallback) : base(fallback)
     {
-        _singleStringErrorResponseModelValue = singleStringErrorResponseModelValue;
+        _singleStringErrorResponse1Value = singleStringErrorResponse1Value;
     }
 
-    private static ValidateCouponError AsSingleStringErrorResponseModel(SingleStringErrorResponseModel value) =>
-        new(Optional<SingleStringErrorResponseModel>.Some(value), default);
+    private static ValidateCouponError AsSingleStringErrorResponse1(SingleStringErrorResponse1 value) =>
+        new(Optional<SingleStringErrorResponse1>.Some(value), default);
 
     private static ValidateCouponError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSingleStringErrorResponseModel([NotNullWhen(true)] out SingleStringErrorResponseModel? value) =>
-        _singleStringErrorResponseModelValue.TryGetValue(out value);
+    public bool TryGetSingleStringErrorResponse1([NotNullWhen(true)] out SingleStringErrorResponse1? value) =>
+        _singleStringErrorResponse1Value.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<SingleStringErrorResponseModel, TResult> onSingleStringErrorResponseModel,
+    public TResult Match<TResult>(Func<SingleStringErrorResponse1, TResult> onSingleStringErrorResponse1,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetSingleStringErrorResponseModel(
-                out var singleStringErrorResponseModelValue) => onSingleStringErrorResponseModel(
-                singleStringErrorResponseModelValue),
+            _ when TryGetSingleStringErrorResponse1(
+                out var singleStringErrorResponse1Value) => onSingleStringErrorResponse1(
+                singleStringErrorResponse1Value),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ValidateCouponError)} holds no value.")
         };
 
-    public void Match(Action<SingleStringErrorResponseModel> onSingleStringErrorResponseModel,
-        Action<RawError> otherwise)
+    public void Match(Action<SingleStringErrorResponse1> onSingleStringErrorResponse1, Action<RawError> otherwise)
     {
-        if (TryGetSingleStringErrorResponseModel(
-            out var singleStringErrorResponseModelValue)) onSingleStringErrorResponseModel(
-            singleStringErrorResponseModelValue);
+        if (TryGetSingleStringErrorResponse1(out var singleStringErrorResponse1Value)) onSingleStringErrorResponse1(
+            singleStringErrorResponse1Value);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ValidateCouponError)} holds no value.");
     }
@@ -49,7 +47,7 @@ public sealed class ValidateCouponError : ApiError
     private static Task<ValidateCouponError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            404 => response.Json<SingleStringErrorResponseModel>().As(AsSingleStringErrorResponseModel),
+            404 => response.Json<SingleStringErrorResponse1>().As(AsSingleStringErrorResponse1),
             _ => response.RawBody().As(AsFallback)
         };
 

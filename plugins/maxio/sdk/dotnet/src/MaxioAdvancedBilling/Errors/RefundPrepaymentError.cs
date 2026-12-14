@@ -10,25 +10,24 @@ namespace MaxioAdvancedBilling.Errors;
 
 public sealed class RefundPrepaymentError : ApiError
 {
-    private readonly Optional<RefundPrepaymentBaseErrorsResponseRefundPrepayment> _refundPrepaymentBaseErrorsResponseRefundPrepaymentValue;
+    private readonly Optional<RefundPrepaymentBaseErrorsResponse1> _refundPrepaymentBaseErrorsResponse1Value;
 
     private readonly Optional<RefundPrepaymentErrorResponse> _refundPrepaymentErrorResponseValue;
 
     private readonly Optional<string> _stringValue;
 
-    private RefundPrepaymentError(Optional<RefundPrepaymentBaseErrorsResponseRefundPrepayment> refundPrepaymentBaseErrorsResponseRefundPrepaymentValue,
+    private RefundPrepaymentError(Optional<RefundPrepaymentBaseErrorsResponse1> refundPrepaymentBaseErrorsResponse1Value,
         Optional<RefundPrepaymentErrorResponse> refundPrepaymentErrorResponseValue,
         Optional<string> stringValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _refundPrepaymentBaseErrorsResponseRefundPrepaymentValue =
-            refundPrepaymentBaseErrorsResponseRefundPrepaymentValue;
+        _refundPrepaymentBaseErrorsResponse1Value = refundPrepaymentBaseErrorsResponse1Value;
         _refundPrepaymentErrorResponseValue = refundPrepaymentErrorResponseValue;
         _stringValue = stringValue;
     }
 
-    private static RefundPrepaymentError AsRefundPrepaymentBaseErrorsResponseRefundPrepayment(RefundPrepaymentBaseErrorsResponseRefundPrepayment value) =>
-        new(Optional<RefundPrepaymentBaseErrorsResponseRefundPrepayment>.Some(value), default, default, default);
+    private static RefundPrepaymentError AsRefundPrepaymentBaseErrorsResponse1(RefundPrepaymentBaseErrorsResponse1 value) =>
+        new(Optional<RefundPrepaymentBaseErrorsResponse1>.Some(value), default, default, default);
 
     private static RefundPrepaymentError AsRefundPrepaymentErrorResponse(RefundPrepaymentErrorResponse value) =>
         new(default, Optional<RefundPrepaymentErrorResponse>.Some(value), default, default);
@@ -39,23 +38,23 @@ public sealed class RefundPrepaymentError : ApiError
     private static RefundPrepaymentError AsFallback(RawError value) =>
         new(default, default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetRefundPrepaymentBaseErrorsResponseRefundPrepayment([NotNullWhen(true)] out RefundPrepaymentBaseErrorsResponseRefundPrepayment? value) =>
-        _refundPrepaymentBaseErrorsResponseRefundPrepaymentValue.TryGetValue(out value);
+    public bool TryGetRefundPrepaymentBaseErrorsResponse1([NotNullWhen(true)] out RefundPrepaymentBaseErrorsResponse1? value) =>
+        _refundPrepaymentBaseErrorsResponse1Value.TryGetValue(out value);
 
     public bool TryGetRefundPrepaymentErrorResponse([NotNullWhen(true)] out RefundPrepaymentErrorResponse? value) =>
         _refundPrepaymentErrorResponseValue.TryGetValue(out value);
 
     public bool TryGetString([NotNullWhen(true)] out string? value) => _stringValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<RefundPrepaymentBaseErrorsResponseRefundPrepayment, TResult> onRefundPrepaymentBaseErrorsResponseRefundPrepayment,
+    public TResult Match<TResult>(Func<RefundPrepaymentBaseErrorsResponse1, TResult> onRefundPrepaymentBaseErrorsResponse1,
         Func<RefundPrepaymentErrorResponse, TResult> onRefundPrepaymentErrorResponse,
         Func<string, TResult> onString,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetRefundPrepaymentBaseErrorsResponseRefundPrepayment(
-                out var refundPrepaymentBaseErrorsResponseRefundPrepaymentValue) => onRefundPrepaymentBaseErrorsResponseRefundPrepayment(
-                refundPrepaymentBaseErrorsResponseRefundPrepaymentValue),
+            _ when TryGetRefundPrepaymentBaseErrorsResponse1(
+                out var refundPrepaymentBaseErrorsResponse1Value) => onRefundPrepaymentBaseErrorsResponse1(
+                refundPrepaymentBaseErrorsResponse1Value),
             _ when TryGetRefundPrepaymentErrorResponse(
                 out var refundPrepaymentErrorResponseValue) => onRefundPrepaymentErrorResponse(
                 refundPrepaymentErrorResponseValue),
@@ -64,14 +63,14 @@ public sealed class RefundPrepaymentError : ApiError
             _ => throw new InvalidOperationException($"{nameof(RefundPrepaymentError)} holds no value.")
         };
 
-    public void Match(Action<RefundPrepaymentBaseErrorsResponseRefundPrepayment> onRefundPrepaymentBaseErrorsResponseRefundPrepayment,
+    public void Match(Action<RefundPrepaymentBaseErrorsResponse1> onRefundPrepaymentBaseErrorsResponse1,
         Action<RefundPrepaymentErrorResponse> onRefundPrepaymentErrorResponse,
         Action<string> onString,
         Action<RawError> otherwise)
     {
-        if (TryGetRefundPrepaymentBaseErrorsResponseRefundPrepayment(
-            out var refundPrepaymentBaseErrorsResponseRefundPrepaymentValue)) onRefundPrepaymentBaseErrorsResponseRefundPrepayment(
-            refundPrepaymentBaseErrorsResponseRefundPrepaymentValue);
+        if (TryGetRefundPrepaymentBaseErrorsResponse1(
+            out var refundPrepaymentBaseErrorsResponse1Value)) onRefundPrepaymentBaseErrorsResponse1(
+            refundPrepaymentBaseErrorsResponse1Value);
         else if (TryGetRefundPrepaymentErrorResponse(
             out var refundPrepaymentErrorResponseValue)) onRefundPrepaymentErrorResponse(
             refundPrepaymentErrorResponseValue);
@@ -83,8 +82,7 @@ public sealed class RefundPrepaymentError : ApiError
     private static Task<RefundPrepaymentError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<RefundPrepaymentBaseErrorsResponseRefundPrepayment>().As(
-                AsRefundPrepaymentBaseErrorsResponseRefundPrepayment),
+            400 => response.Json<RefundPrepaymentBaseErrorsResponse1>().As(AsRefundPrepaymentBaseErrorsResponse1),
             404 => response.Json<string>().As(AsString),
             422 => response.Json<RefundPrepaymentErrorResponse>().As(AsRefundPrepaymentErrorResponse),
             _ => response.RawBody().As(AsFallback)

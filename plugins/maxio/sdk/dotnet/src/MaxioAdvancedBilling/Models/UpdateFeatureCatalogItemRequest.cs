@@ -7,7 +7,7 @@ namespace MaxioAdvancedBilling.Models;
 public record UpdateFeatureCatalogItemRequest
 {
     [JsonPropertyName("feature")]
-    public required FeatureUpdateFeatureCatalogItemRequest Feature
+    public required Feature3 Feature
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

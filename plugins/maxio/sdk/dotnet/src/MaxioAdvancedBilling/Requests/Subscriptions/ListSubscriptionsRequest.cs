@@ -44,7 +44,7 @@ public sealed record ListSubscriptionsRequest
     /// <summary>
     /// Filter subscriptions by product. Accepts product ID or exact product name. Product handle is not supported.
     /// </summary>
-    public ProductListSubscriptions? Product { get; init; }
+    public Product1? Product { get; init; }
 
     /// <summary>
     /// Search string.
@@ -79,7 +79,7 @@ public sealed record ListSubscriptionsRequest
     /// <summary>
     /// The collection method for the subscription.
     /// </summary>
-    public CollectionMethodListSubscriptions? CollectionMethod { get; init; }
+    public CollectionMethod1? CollectionMethod { get; init; }
 
     /// <summary>
     /// Filter subscriptions by the ID of an assigned Branding Theme. Branding Themes is a beta feature. See <see href="https://docs.maxio.com/hc/en-us/articles/43796895662093-Understand-Branding-Themes#understand-branding-themes-0-0">Understand Branding Themes</see> for more information.
