@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "maxio-br-plugin-arms",
-  "description": "Codegen head-vs-previous comparison (plugin-experiments arm brcg-maxio-fe5a92ca7): the Maxio plugin codegen-v2 main generates at fe5a92ca7 (2026-12-17, fix(skills): repeats converge on the provider's key (#1089)) from research/docs/maxio/src with its rules/, C# only, SDK bundled, business-rules/ included, unedited.",
+  "description": "Codegen head-vs-previous comparison (plugin-experiments arm brcg-maxio-94b18e1a1): the Maxio plugin codegen-v2 main generates at 94b18e1a1 (2026-12-18, feat(plugin): ship a build's mcp servers in the plugin (#1095)) from research/docs/maxio/src with its rules/, C# only, SDK bundled, business-rules/ included, unedited.",
   "owner": {
     "name": "APIMatic"
   },
   "plugins": [
     {
       "name": "maxio",
-      "description": "The generated Maxio context plugin at codegen-v2 fe5a92ca7: the C# skills, the Claude Code planner agent, the bundled C# SDK and business-rules/ (1,106 rules from apimatic-business-rules at 5cb3779).",
+      "description": "The generated Maxio context plugin at codegen-v2 94b18e1a1: the C# skills, the Claude Code planner agent, the bundled C# SDK and business-rules/ (1,106 rules from apimatic-business-rules at 5cb3779).",
       "source": "./plugins/maxio",
       "category": "development"
     }

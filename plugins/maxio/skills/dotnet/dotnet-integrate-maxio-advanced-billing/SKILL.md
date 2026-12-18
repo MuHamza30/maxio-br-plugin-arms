@@ -1,6 +1,6 @@
 ---
 name: "dotnet-integrate-maxio-advanced-billing"
-description: "MANDATORY FIRST STEP for any Maxio Advanced Billing .NET SDK work in C#: integrating Maxio Advanced Billing, upgrading existing code to a new Maxio Advanced Billing .NET SDK version, or a Maxio Advanced Billing .NET SDK call that errors or behaves unexpectedly. Load it before opening the SDK map or touching any project file — it sets the plan-first workflow (maxio-advanced-billing-plan.md before any code) and the map-grounding rules. .NET/C# only; never load it for another language."
+description: "The Integration start of the Maxio Advanced Billing plugin; the maxio-advanced-billing-index points here. For any Maxio Advanced Billing .NET SDK work in C#: integrating Maxio Advanced Billing, upgrading existing code to a new Maxio Advanced Billing .NET SDK version, or a Maxio Advanced Billing .NET SDK call that errors or behaves unexpectedly. Load it before opening the SDK map or touching any project file — it sets the plan-first workflow (maxio-advanced-billing-plan.md before any code) and the map-grounding rules. .NET/C# only; never load it for another language."
 ---
 
 # Maxio Advanced Billing .NET SDK — Workflow (map + skills)

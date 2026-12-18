@@ -11,6 +11,7 @@
   "homepage": "https://context.apimatic.io/",
   "repository": "https://github.com/context-plugins/plugin-marketplace",
   "skills": [
-    "./skills/dotnet"
+    "./skills/dotnet",
+    "./skills/maxio-advanced-billing-index"
   ]
 }
