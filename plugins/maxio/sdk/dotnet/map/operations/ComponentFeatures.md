@@ -12,6 +12,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 - **Signature**: `CreateComponentFeature(CreateComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`
 - **Returns**: `FeatureCatalogItemResponse`
+- **Result**: `Task<ApiResult<FeatureCatalogItemResponse, CreateComponentFeatureError>> CreateComponentFeatureAsResult(CreateComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateComponentFeatureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 - **Signature**: `ListComponentFeatures(ListComponentFeaturesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`
 - **Returns**: `FeatureCatalogItemsListResponse`
+- **Result**: `Task<ApiResult<FeatureCatalogItemsListResponse, ListComponentFeaturesError>> ListComponentFeaturesAsResult(ListComponentFeaturesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListComponentFeaturesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 - **Signature**: `ReadComponentFeature(ReadComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `Id`
 - **Returns**: `FeatureCatalogItemResponse`
+- **Result**: `Task<ApiResult<FeatureCatalogItemResponse, ReadComponentFeatureError>> ReadComponentFeatureAsResult(ReadComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadComponentFeatureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
   - required: `ComponentId`, `Id`
 - **Query params (wire ← C#)**: `destroy_entitlements` ← `DestroyEntitlements`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveComponentFeatureError>> RemoveComponentFeatureAsResult(RemoveComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveComponentFeatureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 - **Signature**: `RestoreComponentFeature(RestoreComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `Id`
 - **Returns**: `FeatureCatalogItemResponse`
+- **Result**: `Task<ApiResult<FeatureCatalogItemResponse, RestoreComponentFeatureError>> RestoreComponentFeatureAsResult(RestoreComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RestoreComponentFeatureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.ComponentFeatures` · Source: `src/MaxioAdvancedBilling/Api/Co
 - **Signature**: `UpdateComponentFeature(UpdateComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `Id`
 - **Returns**: `FeatureCatalogItemResponse`
+- **Result**: `Task<ApiResult<FeatureCatalogItemResponse, UpdateComponentFeatureError>> UpdateComponentFeatureAsResult(UpdateComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateComponentFeatureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

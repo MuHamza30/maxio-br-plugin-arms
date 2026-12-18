@@ -13,6 +13,7 @@ Accessor: `client.SalesCommissions` · Source: `src/MaxioAdvancedBilling/Api/Sal
   - required: `SellerId`
 - **Query params (wire ← C#)**: `live_mode` ← `LiveMode`, `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `IReadOnlyList<SaleRepSettings>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SaleRepSettings>, RawError>> ListSalesCommissionSettingsAsResult(ListSalesCommissionSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -27,6 +28,7 @@ Accessor: `client.SalesCommissions` · Source: `src/MaxioAdvancedBilling/Api/Sal
   - required: `SellerId`
 - **Query params (wire ← C#)**: `live_mode` ← `LiveMode`, `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `IReadOnlyList<ListSaleRepItem>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ListSaleRepItem>, RawError>> ListSalesRepsAsResult(ListSalesRepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -41,6 +43,7 @@ Accessor: `client.SalesCommissions` · Source: `src/MaxioAdvancedBilling/Api/Sal
   - required: `SellerId`, `SalesRepId`
 - **Query params (wire ← C#)**: `live_mode` ← `LiveMode`, `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `SaleRep`
+- **Result**: `Task<ApiResult<SaleRep, RawError>> ReadSalesRepAsResult(ReadSalesRepRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -12,6 +12,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 - **Signature**: `CreateMetadata(CreateMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyList<Metadata>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Metadata>, CreateMetadataError>> CreateMetadataAsResult(CreateMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 - **Signature**: `CreateMetafields(CreateMetafieldsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`
 - **Returns**: `IReadOnlyList<Metafield>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Metafield>, CreateMetafieldsError>> CreateMetafieldsAsResult(CreateMetafieldsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMetafieldsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`, `ResourceId`
 - **Query params (wire ← C#)**: `name` ← `Name`, `names` ← `Names`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteMetadataError>> DeleteMetadataAsResult(DeleteMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -65,6 +68,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`
 - **Query params (wire ← C#)**: `name` ← `Name`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteMetafieldError>> DeleteMetafieldAsResult(DeleteMetafieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMetafieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`, `ResourceId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `PaginatedMetadata`
+- **Result**: `Task<ApiResult<PaginatedMetadata, RawError>> ListMetadataAsResult(ListMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -96,6 +101,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `with_deleted` ← `WithDeleted`, `resource_ids` ← `ResourceIds`, `direction` ← `Direction`
 - **Returns**: `PaginatedMetadata`
+- **Result**: `Task<ApiResult<PaginatedMetadata, RawError>> ListMetadataForResourceTypeAsResult(ListMetadataForResourceTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -113,6 +119,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
   - required: `ResourceType`
 - **Query params (wire ← C#)**: `name` ← `Name`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`
 - **Returns**: `ListMetafieldsResponse`
+- **Result**: `Task<ApiResult<ListMetafieldsResponse, RawError>> ListMetafieldsAsResult(ListMetafieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -128,6 +135,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 - **Signature**: `UpdateMetadata(UpdateMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyList<Metadata>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Metadata>, UpdateMetadataError>> UpdateMetadataAsResult(UpdateMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.CustomFields` · Source: `src/MaxioAdvancedBilling/Api/CustomF
 - **Signature**: `UpdateMetafield(UpdateMetafieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`
 - **Returns**: `IReadOnlyList<Metafield>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Metafield>, UpdateMetafieldError>> UpdateMetafieldAsResult(UpdateMetafieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMetafieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

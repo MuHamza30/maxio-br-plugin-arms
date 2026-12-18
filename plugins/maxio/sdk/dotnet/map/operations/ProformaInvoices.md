@@ -12,6 +12,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `CreateConsolidatedProformaInvoice(CreateConsolidatedProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateConsolidatedProformaInvoiceError>> CreateConsolidatedProformaInvoiceAsResult(CreateConsolidatedProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateConsolidatedProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `CreateProformaInvoice(CreateProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `ProformaInvoice`
+- **Result**: `Task<ApiResult<ProformaInvoice, CreateProformaInvoiceError>> CreateProformaInvoiceAsResult(CreateProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateSignupProformaInvoice(CreateSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ProformaInvoice`
+- **Result**: `Task<ApiResult<ProformaInvoice, CreateSignupProformaInvoiceError>> CreateSignupProformaInvoiceAsResult(CreateSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSignupProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetProformaBadRequestErrorResponseModel([NotNullWhen(true)] out ProformaBadRequestErrorResponseModel? value)` [400] · `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `DeliverProformaInvoice(DeliverProformaInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProformaInvoiceUid`
 - **Returns**: `ProformaInvoice`
+- **Result**: `Task<ApiResult<ProformaInvoice, DeliverProformaInvoiceError>> DeliverProformaInvoiceAsResult(DeliverProformaInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeliverProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `start_date` ← `StartDate`, `end_date` ← `EndDate`, `status` ← `Status`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`, `line_items` ← `LineItems`, `discounts` ← `Discounts`, `taxes` ← `Taxes`, `credits` ← `Credits`, `payments` ← `Payments`, `custom_fields` ← `CustomFields`
 - **Returns**: `ListProformaInvoicesResponse`
+- **Result**: `Task<ApiResult<ListProformaInvoicesResponse, RawError>> ListProformaInvoicesAsResult(ListProformaInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -94,6 +99,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
   - required: `Uid`
 - **Query params (wire ← C#)**: `line_items` ← `LineItems`, `discounts` ← `Discounts`, `taxes` ← `Taxes`, `credits` ← `Credits`, `payments` ← `Payments`, `custom_fields` ← `CustomFields`
 - **Returns**: `ListProformaInvoicesResponse`
+- **Result**: `Task<ApiResult<ListProformaInvoicesResponse, ListSubscriptionGroupProformaInvoicesError>> ListSubscriptionGroupProformaInvoicesAsResult(ListSubscriptionGroupProformaInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubscriptionGroupProformaInvoicesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -109,6 +115,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `PreviewProformaInvoice(PreviewProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `ProformaInvoice`
+- **Result**: `Task<ApiResult<ProformaInvoice, PreviewProformaInvoiceError>> PreviewProformaInvoiceAsResult(PreviewProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +132,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `PreviewSignupProformaInvoice(PreviewSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `SignupProformaPreviewResponse`
+- **Result**: `Task<ApiResult<SignupProformaPreviewResponse, PreviewSignupProformaInvoiceError>> PreviewSignupProformaInvoiceAsResult(PreviewSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewSignupProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetProformaBadRequestErrorResponseModel([NotNullWhen(true)] out ProformaBadRequestErrorResponseModel? value)` [400] · `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +152,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `ReadProformaInvoice(ReadProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProformaInvoiceUid`
 - **Returns**: `ProformaInvoice`
+- **Result**: `Task<ApiResult<ProformaInvoice, ReadProformaInvoiceError>> ReadProformaInvoiceAsResult(ReadProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -159,6 +168,7 @@ Accessor: `client.ProformaInvoices` · Source: `src/MaxioAdvancedBilling/Api/Pro
 - **Signature**: `VoidProformaInvoice(VoidProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProformaInvoiceUid`
 - **Returns**: `ProformaInvoice`
+- **Result**: `Task<ApiResult<ProformaInvoice, VoidProformaInvoiceError>> VoidProformaInvoiceAsResult(VoidProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<VoidProformaInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

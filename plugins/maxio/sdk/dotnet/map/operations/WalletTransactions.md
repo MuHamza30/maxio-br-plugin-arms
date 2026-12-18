@@ -12,6 +12,7 @@ Accessor: `client.WalletTransactions` · Source: `src/MaxioAdvancedBilling/Api/W
 - **Signature**: `CreateWalletTransaction(CreateWalletTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WalletId`
 - **Returns**: `WalletTransactionResultResponse`
+- **Result**: `Task<ApiResult<WalletTransactionResultResponse, CreateWalletTransactionError>> CreateWalletTransactionAsResult(CreateWalletTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWalletTransactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.WalletTransactions` · Source: `src/MaxioAdvancedBilling/Api/W
   - required: `WalletId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `WalletTransactionsListResponse`
+- **Result**: `Task<ApiResult<WalletTransactionsListResponse, ListWalletTransactionsError>> ListWalletTransactionsAsResult(ListWalletTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWalletTransactionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

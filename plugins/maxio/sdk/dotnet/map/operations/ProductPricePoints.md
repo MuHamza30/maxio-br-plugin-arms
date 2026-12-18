@@ -12,6 +12,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `ArchiveProductPricePoint(ArchiveProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`, `PricePointId`
 - **Returns**: `ProductPricePointResponse`
+- **Result**: `Task<ApiResult<ProductPricePointResponse, ArchiveProductPricePointError>> ArchiveProductPricePointAsResult(ArchiveProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveProductPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `BulkCreateProductPricePoints(BulkCreateProductPricePointsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`
 - **Returns**: `BulkCreateProductPricePointsResponse`
+- **Result**: `Task<ApiResult<BulkCreateProductPricePointsResponse, BulkCreateProductPricePointsError>> BulkCreateProductPricePointsAsResult(BulkCreateProductPricePointsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkCreateProductPricePointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `CreateProductCurrencyPrices(CreateProductCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductPricePointId`
 - **Returns**: `CurrencyPricesResponse`
+- **Result**: `Task<ApiResult<CurrencyPricesResponse, CreateProductCurrencyPricesError>> CreateProductCurrencyPricesAsResult(CreateProductCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProductCurrencyPricesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `CreateProductPricePoint(CreateProductPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`
 - **Returns**: `ProductPricePointResponse`
+- **Result**: `Task<ApiResult<ProductPricePointResponse, CreateProductPricePointError>> CreateProductPricePointAsResult(CreateProductPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProductPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetProductPricePointErrorResponseCreateProductPricePoint([NotNullWhen(true)] out ProductPricePointErrorResponseCreateProductPricePoint? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -81,6 +85,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `ListAllProductPricePoints(ListAllProductPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `direction` ← `Direction`, `filter` ← `Filter`, `include` ← `Include`, `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `ListProductPricePointsResponse`
+- **Result**: `Task<ApiResult<ListProductPricePointsResponse, ListAllProductPricePointsError>> ListAllProductPricePointsAsResult(ListAllProductPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAllProductPricePointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +106,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
   - required: `ProductId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `currency_prices` ← `CurrencyPrices`, `filter[type]` ← `FilterType` (comma-separated), `archived` ← `Archived`
 - **Returns**: `ListProductPricePointsResponse`
+- **Result**: `Task<ApiResult<ListProductPricePointsResponse, RawError>> ListProductPricePointsAsResult(ListProductPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -116,6 +122,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `PromoteProductPricePointToDefault(PromoteProductPricePointToDefaultRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`, `PricePointId`
 - **Returns**: `ProductResponse`
+- **Result**: `Task<ApiResult<ProductResponse, RawError>> PromoteProductPricePointToDefaultAsResult(PromoteProductPricePointToDefaultRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -130,6 +137,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
   - required: `ProductId`, `PricePointId`
 - **Query params (wire ← C#)**: `currency_prices` ← `CurrencyPrices`
 - **Returns**: `ProductPricePointResponse`
+- **Result**: `Task<ApiResult<ProductPricePointResponse, RawError>> ReadProductPricePointAsResult(ReadProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -145,6 +153,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `UnarchiveProductPricePoint(UnarchiveProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`, `PricePointId`
 - **Returns**: `ProductPricePointResponse`
+- **Result**: `Task<ApiResult<ProductPricePointResponse, RawError>> UnarchiveProductPricePointAsResult(UnarchiveProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -158,6 +167,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `UpdateProductCurrencyPrices(UpdateProductCurrencyPricesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductPricePointId`
 - **Returns**: `CurrencyPricesResponse`
+- **Result**: `Task<ApiResult<CurrencyPricesResponse, UpdateProductCurrencyPricesError>> UpdateProductCurrencyPricesAsResult(UpdateProductCurrencyPricesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateProductCurrencyPricesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -175,6 +185,7 @@ Accessor: `client.ProductPricePoints` · Source: `src/MaxioAdvancedBilling/Api/P
 - **Signature**: `UpdateProductPricePoint(UpdateProductPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`, `PricePointId`
 - **Returns**: `ProductPricePointResponse`
+- **Result**: `Task<ApiResult<ProductPricePointResponse, RawError>> UpdateProductPricePointAsResult(UpdateProductPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

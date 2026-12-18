@@ -11,6 +11,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateEndpoint(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `EndpointResponse`
+- **Result**: `Task<ApiResult<EndpointResponse, CreateEndpointError>> CreateEndpointAsResult(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Auth**: `options.BasicAuth`
 - **Signature**: `EnableWebhooks(EnableWebhooksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `EnableWebhooksResponse`
+- **Result**: `Task<ApiResult<EnableWebhooksResponse, RawError>> EnableWebhooksAsResult(EnableWebhooksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Auth**: `options.BasicAuth`
 - **Signature**: `ListEndpoints(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Endpoint>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Endpoint>, RawError>> ListEndpointsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -52,6 +55,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Signature**: `ListWebhooks(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`, `since_date` ← `SinceDate`, `until_date` ← `UntilDate`, `page` ← `Page`, `per_page` ← `PerPage`, `order` ← `Order`, `subscription` ← `Subscription`
 - **Returns**: `IReadOnlyList<WebhookResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<WebhookResponse>, RawError>> ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -66,6 +70,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Auth**: `options.BasicAuth`
 - **Signature**: `ReplayWebhooks(ReplayWebhooksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ReplayWebhooksResponse`
+- **Result**: `Task<ApiResult<ReplayWebhooksResponse, RawError>> ReplayWebhooksAsResult(ReplayWebhooksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -80,6 +85,7 @@ Accessor: `client.WebhooksApi` · Source: `src/MaxioAdvancedBilling/Api/Webhooks
 - **Signature**: `UpdateEndpoint(UpdateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EndpointId`
 - **Returns**: `EndpointResponse`
+- **Result**: `Task<ApiResult<EndpointResponse, UpdateEndpointError>> UpdateEndpointAsResult(UpdateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

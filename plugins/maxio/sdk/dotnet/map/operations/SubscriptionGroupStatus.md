@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
 - **Signature**: `CancelDelayedCancellationForGroup(CancelDelayedCancellationForGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelDelayedCancellationForGroupError>> CancelDelayedCancellationForGroupAsResult(CancelDelayedCancellationForGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelDelayedCancellationForGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
 - **Signature**: `CancelSubscriptionsInGroup(CancelSubscriptionsInGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelSubscriptionsInGroupError>> CancelSubscriptionsInGroupAsResult(CancelSubscriptionsInGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelSubscriptionsInGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
 - **Signature**: `InitiateDelayedCancellationForGroup(InitiateDelayedCancellationForGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, InitiateDelayedCancellationForGroupError>> InitiateDelayedCancellationForGroupAsResult(InitiateDelayedCancellationForGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InitiateDelayedCancellationForGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.SubscriptionGroupStatus` · Source: `src/MaxioAdvancedBilling/
 - **Signature**: `ReactivateSubscriptionGroup(ReactivateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `ReactivateSubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<ReactivateSubscriptionGroupResponse, ReactivateSubscriptionGroupError>> ReactivateSubscriptionGroupAsResult(ReactivateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReactivateSubscriptionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -13,6 +13,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
   - required: `Id`
 - **Query params (wire ← C#)**: `remove_from_catalog` ← `RemoveFromCatalog`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ArchiveFeatureTemplateError>> ArchiveFeatureTemplateAsResult(ArchiveFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveFeatureTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateFeatureTemplate(CreateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `FeatureTemplateResponse`
+- **Result**: `Task<ApiResult<FeatureTemplateResponse, CreateFeatureTemplateError>> CreateFeatureTemplateAsResult(CreateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFeatureTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Signature**: `ListFeatureTemplates(ListFeatureTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `status` ← `Status`, `q` ← `Q`, `kind` ← `Kind`, `updated_from` ← `UpdatedFrom`, `updated_to` ← `UpdatedTo`, `sort_by` ← `SortBy`, `sort_direction` ← `SortDirection`
 - **Returns**: `FeatureTemplatesListResponse`
+- **Result**: `Task<ApiResult<FeatureTemplatesListResponse, ListFeatureTemplatesError>> ListFeatureTemplatesAsResult(ListFeatureTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFeatureTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Signature**: `ReadFeatureTemplate(ReadFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FeatureTemplateResponse`
+- **Result**: `Task<ApiResult<FeatureTemplateResponse, ReadFeatureTemplateError>> ReadFeatureTemplateAsResult(ReadFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadFeatureTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Signature**: `RestoreFeatureTemplate(RestoreFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FeatureTemplateResponse`
+- **Result**: `Task<ApiResult<FeatureTemplateResponse, RestoreFeatureTemplateError>> RestoreFeatureTemplateAsResult(RestoreFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RestoreFeatureTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.FeatureTemplates` · Source: `src/MaxioAdvancedBilling/Api/Fea
 - **Signature**: `UpdateFeatureTemplate(UpdateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FeatureTemplateResponse`
+- **Result**: `Task<ApiResult<FeatureTemplateResponse, UpdateFeatureTemplateError>> UpdateFeatureTemplateAsResult(UpdateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFeatureTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403, 422] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

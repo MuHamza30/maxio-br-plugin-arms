@@ -12,6 +12,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `CreateInvoice(CreateInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `InvoiceResponse`
+- **Result**: `Task<ApiResult<InvoiceResponse, CreateInvoiceError>> CreateInvoiceAsResult(CreateInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `DeleteInvoice(DeleteInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Uid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteInvoiceError>> DeleteInvoiceAsResult(DeleteInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `IssueInvoice(IssueInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, IssueInvoiceError>> IssueInvoiceAsResult(IssueInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<IssueInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
   - required: `InvoiceUid`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`
 - **Returns**: `ConsolidatedInvoice`
+- **Result**: `Task<ApiResult<ConsolidatedInvoice, RawError>> ListConsolidatedInvoiceSegmentsAsResult(ListConsolidatedInvoiceSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -76,6 +80,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `ListCreditNotes(ListCreditNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `subscription_id` ← `SubscriptionId`, `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`, `line_items` ← `LineItems`, `discounts` ← `Discounts`, `taxes` ← `Taxes`, `refunds` ← `Refunds`, `applications` ← `Applications`
 - **Returns**: `ListCreditNotesResponse`
+- **Result**: `Task<ApiResult<ListCreditNotesResponse, RawError>> ListCreditNotesAsResult(ListCreditNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -91,6 +96,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `ListInvoiceEvents(ListInvoiceEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `since_date` ← `SinceDate`, `since_id` ← `SinceId`, `page` ← `Page`, `per_page` ← `PerPage`, `invoice_uid` ← `InvoiceUid`, `with_change_invoice_status` ← `WithChangeInvoiceStatus`, `event_types` ← `EventTypes` (comma-separated)
 - **Returns**: `ListInvoiceEventsResponse`
+- **Result**: `Task<ApiResult<ListInvoiceEventsResponse, RawError>> ListInvoiceEventsAsResult(ListInvoiceEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -105,6 +111,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `ListInvoices(ListInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `start_date` ← `StartDate`, `end_date` ← `EndDate`, `status` ← `Status`, `subscription_id` ← `SubscriptionId`, `subscription_group_uid` ← `SubscriptionGroupUid`, `consolidation_level` ← `ConsolidationLevel`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`, `line_items` ← `LineItems`, `discounts` ← `Discounts`, `taxes` ← `Taxes`, `credits` ← `Credits`, `payments` ← `Payments`, `custom_fields` ← `CustomFields`, `refunds` ← `Refunds`, `date_field` ← `DateField`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `customer_ids` ← `CustomerIds` (comma-separated), `number` ← `Number` (comma-separated), `product_ids` ← `ProductIds` (comma-separated), `sort` ← `Sort`
 - **Returns**: `ListInvoicesResponse`
+- **Result**: `Task<ApiResult<ListInvoicesResponse, RawError>> ListInvoicesAsResult(ListInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -122,6 +129,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `PreviewCustomerInformationChanges(PreviewCustomerInformationChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `CustomerChangesPreviewResponse`
+- **Result**: `Task<ApiResult<CustomerChangesPreviewResponse, PreviewCustomerInformationChangesError>> PreviewCustomerInformationChangesAsResult(PreviewCustomerInformationChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewCustomerInformationChangesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -138,6 +146,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `ReadCreditNote(ReadCreditNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `CreditNote`
+- **Result**: `Task<ApiResult<CreditNote, RawError>> ReadCreditNoteAsResult(ReadCreditNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -151,6 +160,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `ReadInvoice(ReadInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, RawError>> ReadInvoiceAsResult(ReadInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -164,6 +174,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `RecordPaymentForInvoice(RecordPaymentForInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, RecordPaymentForInvoiceError>> RecordPaymentForInvoiceAsResult(RecordPaymentForInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RecordPaymentForInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -180,6 +191,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Auth**: `options.BasicAuth`
 - **Signature**: `RecordPaymentForMultipleInvoices(RecordPaymentForMultipleInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `MultiInvoicePaymentResponse`
+- **Result**: `Task<ApiResult<MultiInvoicePaymentResponse, RecordPaymentForMultipleInvoicesError>> RecordPaymentForMultipleInvoicesAsResult(RecordPaymentForMultipleInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RecordPaymentForMultipleInvoicesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -197,6 +209,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `RecordPaymentForSubscription(RecordPaymentForSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `RecordPaymentResponse`
+- **Result**: `Task<ApiResult<RecordPaymentResponse, RecordPaymentForSubscriptionError>> RecordPaymentForSubscriptionAsResult(RecordPaymentForSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RecordPaymentForSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -214,6 +227,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `RefundInvoice(RefundInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, RefundInvoiceError>> RefundInvoiceAsResult(RefundInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RefundInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -231,6 +245,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `ReopenInvoice(ReopenInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, ReopenInvoiceError>> ReopenInvoiceAsResult(ReopenInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReopenInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetObject(out object? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -247,6 +262,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `SendInvoice(SendInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SendInvoiceError>> SendInvoiceAsResult(SendInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -263,6 +279,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `UpdateCustomerInformation(UpdateCustomerInformationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, UpdateCustomerInformationError>> UpdateCustomerInformationAsResult(UpdateCustomerInformationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCustomerInformationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -279,6 +296,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `UpdateInvoice(UpdateInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Uid`
 - **Returns**: `InvoiceResponse`
+- **Result**: `Task<ApiResult<InvoiceResponse, UpdateInvoiceError>> UpdateInvoiceAsResult(UpdateInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404] · `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -297,6 +315,7 @@ Accessor: `client.Invoices` · Source: `src/MaxioAdvancedBilling/Api/Invoices.cs
 - **Signature**: `VoidInvoice(VoidInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `Invoice`
+- **Result**: `Task<ApiResult<Invoice, VoidInvoiceError>> VoidInvoiceAsResult(VoidInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<VoidInvoiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetObject(out object? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

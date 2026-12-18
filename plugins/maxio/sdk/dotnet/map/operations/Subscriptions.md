@@ -12,6 +12,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `ActivateSubscription(ActivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, ActivateSubscriptionError>> ActivateSubscriptionAsResult(ActivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActivateSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `code` ← `Code`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, ApplyCouponsToSubscriptionError>> ApplyCouponsToSubscriptionAsResult(ApplyCouponsToSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ApplyCouponsToSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription([NotNullWhen(true)] out SubscriptionAddCouponErrorApplyCouponsToSubscription? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateSubscription(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, CreateSubscriptionError>> CreateSubscriptionAsResult(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `FindSubscription(FindSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `reference` ← `Reference`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, FindSubscriptionError>> FindSubscriptionAsResult(FindSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<FindSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `ListSubscriptions(ListSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `sort` ← `Sort`, `direction` ← `Direction`, `state` ← `State`, `product` ← `Product`, `q` ← `Q`, `q_scope` ← `QScope`, `customer_id` ← `CustomerId`, `product_price_point_id` ← `ProductPricePointId`, `coupon` ← `Coupon`, `coupon_code` ← `CouponCode`, `collection_method` ← `CollectionMethod`, `branding_theme_id` ← `BrandingThemeId`, `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `metadata` ← `Metadata`, `group_status` ← `GroupStatus`, `dunning_exemption` ← `DunningExemption`, `payment_gateways` ← `PaymentGateways`, `currencies` ← `Currencies`, `include` ← `Include`
 - **Returns**: `IReadOnlyList<SubscriptionResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SubscriptionResponse>, RawError>> ListSubscriptionsAsResult(ListSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -100,6 +105,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `OverrideSubscription(OverrideSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, OverrideSubscriptionError>> OverrideSubscriptionAsResult(OverrideSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<OverrideSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleErrorResponseModel([NotNullWhen(true)] out SingleErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +121,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Auth**: `options.BasicAuth`
 - **Signature**: `PreviewSubscription(PreviewSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionPreviewResponse`
+- **Result**: `Task<ApiResult<SubscriptionPreviewResponse, RawError>> PreviewSubscriptionAsResult(PreviewSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -130,6 +137,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`, `Ack`
 - **Query params (wire ← C#)**: `ack` ← `Ack`, `cascade` ← `Cascade`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, PurgeSubscriptionError>> PurgeSubscriptionAsResult(PurgeSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PurgeSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionResponse([NotNullWhen(true)] out SubscriptionResponse? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +155,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, RawError>> ReadSubscriptionAsResult(ReadSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -162,6 +171,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `coupon_code` ← `CouponCode`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, RemoveCouponFromSubscriptionError>> RemoveCouponFromSubscriptionAsResult(RemoveCouponFromSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveCouponFromSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription([NotNullWhen(true)] out SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +187,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `UpdatePrepaidSubscriptionConfiguration(UpdatePrepaidSubscriptionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `PrepaidConfigurationResponse`
+- **Result**: `Task<ApiResult<PrepaidConfigurationResponse, UpdatePrepaidSubscriptionConfigurationError>> UpdatePrepaidSubscriptionConfigurationAsResult(UpdatePrepaidSubscriptionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePrepaidSubscriptionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetPrepaidConfigurationErrorResponse([NotNullWhen(true)] out PrepaidConfigurationErrorResponse? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -194,6 +205,7 @@ Accessor: `client.Subscriptions` · Source: `src/MaxioAdvancedBilling/Api/Subscr
 - **Signature**: `UpdateSubscription(UpdateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, UpdateSubscriptionError>> UpdateSubscriptionAsResult(UpdateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

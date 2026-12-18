@@ -12,6 +12,7 @@ Accessor: `client.Entitlements` · Source: `src/MaxioAdvancedBilling/Api/Entitle
 - **Signature**: `ReadSubscriptionEntitlements(ReadSubscriptionEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `AggregatedEntitlementsResponse`
+- **Result**: `Task<ApiResult<AggregatedEntitlementsResponse, ReadSubscriptionEntitlementsError>> ReadSubscriptionEntitlementsAsResult(ReadSubscriptionEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadSubscriptionEntitlementsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [403] · `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

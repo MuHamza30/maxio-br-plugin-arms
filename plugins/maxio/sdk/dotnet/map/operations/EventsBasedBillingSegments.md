@@ -12,6 +12,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `BulkCreateSegments(BulkCreateSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ListSegmentsResponse`
+- **Result**: `Task<ApiResult<ListSegmentsResponse, BulkCreateSegmentsError>> BulkCreateSegmentsAsResult(BulkCreateSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkCreateSegmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentModel([NotNullWhen(true)] out EventBasedBillingSegmentModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `BulkUpdateSegments(BulkUpdateSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ListSegmentsResponse`
+- **Result**: `Task<ApiResult<ListSegmentsResponse, BulkUpdateSegmentsError>> BulkUpdateSegmentsAsResult(BulkUpdateSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkUpdateSegmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentModel([NotNullWhen(true)] out EventBasedBillingSegmentModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `CreateSegment(CreateSegmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `SegmentResponse`
+- **Result**: `Task<ApiResult<SegmentResponse, CreateSegmentError>> CreateSegmentAsResult(CreateSegmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSegmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentErrorsModel([NotNullWhen(true)] out EventBasedBillingSegmentErrorsModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `DeleteSegment(DeleteSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`, `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteSegmentError>> DeleteSegmentAsResult(DeleteSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSegmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
   - required: `ComponentId`, `PricePointId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`
 - **Returns**: `ListSegmentsResponse`
+- **Result**: `Task<ApiResult<ListSegmentsResponse, ListSegmentsForPricePointError>> ListSegmentsForPricePointAsResult(ListSegmentsForPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSegmentsForPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingListSegmentsErrorsListSegmentsForPricePoint([NotNullWhen(true)] out EventBasedBillingListSegmentsErrorsListSegmentsForPricePoint? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.EventsBasedBillingSegments` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `UpdateSegment(UpdateSegmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`, `Id`
 - **Returns**: `SegmentResponse`
+- **Result**: `Task<ApiResult<SegmentResponse, UpdateSegmentError>> UpdateSegmentAsResult(UpdateSegmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSegmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetEventBasedBillingSegmentErrorsModel([NotNullWhen(true)] out EventBasedBillingSegmentErrorsModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

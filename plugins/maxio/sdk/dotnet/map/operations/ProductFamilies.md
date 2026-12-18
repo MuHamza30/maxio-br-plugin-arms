@@ -11,6 +11,7 @@ Accessor: `client.ProductFamilies` · Source: `src/MaxioAdvancedBilling/Api/Prod
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateProductFamily(CreateProductFamilyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ProductFamilyResponse`
+- **Result**: `Task<ApiResult<ProductFamilyResponse, CreateProductFamilyError>> CreateProductFamilyAsResult(CreateProductFamilyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProductFamilyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.ProductFamilies` · Source: `src/MaxioAdvancedBilling/Api/Prod
 - **Signature**: `ListProductFamilies(ListProductFamiliesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`
 - **Returns**: `IReadOnlyList<ProductFamilyResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ProductFamilyResponse>, RawError>> ListProductFamiliesAsResult(ListProductFamiliesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -43,6 +45,7 @@ Accessor: `client.ProductFamilies` · Source: `src/MaxioAdvancedBilling/Api/Prod
   - required: `ProductFamilyId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `date_field` ← `DateField`, `filter` ← `Filter`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `include_archived` ← `IncludeArchived`, `include` ← `Include`
 - **Returns**: `IReadOnlyList<ProductResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ProductResponse>, ListProductsForProductFamilyError>> ListProductsForProductFamilyAsResult(ListProductsForProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProductsForProductFamilyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetString([NotNullWhen(true)] out string? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.ProductFamilies` · Source: `src/MaxioAdvancedBilling/Api/Prod
 - **Signature**: `ReadProductFamily(ReadProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ProductFamilyResponse`
+- **Result**: `Task<ApiResult<ProductFamilyResponse, RawError>> ReadProductFamilyAsResult(ReadProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

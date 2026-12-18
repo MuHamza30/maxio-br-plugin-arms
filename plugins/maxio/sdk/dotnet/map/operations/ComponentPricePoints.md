@@ -12,6 +12,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `ArchiveComponentPricePoint(ArchiveComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ComponentPricePointResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointResponse, ArchiveComponentPricePointError>> ArchiveComponentPricePointAsResult(ArchiveComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveComponentPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `BulkCreateComponentPricePoints(BulkCreateComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`
 - **Returns**: `ComponentPricePointsResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointsResponse, BulkCreateComponentPricePointsError>> BulkCreateComponentPricePointsAsResult(BulkCreateComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkCreateComponentPricePointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `CloneComponentPricePoint(CloneComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ComponentPricePointCurrencyOverageResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointCurrencyOverageResponse, CloneComponentPricePointError>> CloneComponentPricePointAsResult(CloneComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CloneComponentPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `CreateComponentPricePoint(CreateComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`
 - **Returns**: `ComponentPricePointResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointResponse, CreateComponentPricePointError>> CreateComponentPricePointAsResult(CreateComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateComponentPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `CreateCurrencyPrices(CreateCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PricePointId`
 - **Returns**: `ComponentCurrencyPricesResponse`
+- **Result**: `Task<ApiResult<ComponentCurrencyPricesResponse, CreateCurrencyPricesError>> CreateCurrencyPricesAsResult(CreateCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCurrencyPricesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +105,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `ListAllComponentPricePoints(ListAllComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `include` ← `Include`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`, `filter` ← `Filter`
 - **Returns**: `ListComponentsPricePointsResponse`
+- **Result**: `Task<ApiResult<ListComponentsPricePointsResponse, ListAllComponentPricePointsError>> ListAllComponentPricePointsAsResult(ListAllComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAllComponentPricePointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -120,6 +126,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
   - required: `ComponentId`
 - **Query params (wire ← C#)**: `currency_prices` ← `CurrencyPrices`, `page` ← `Page`, `per_page` ← `PerPage`, `filter[type]` ← `FilterType` (comma-separated)
 - **Returns**: `ComponentPricePointsResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointsResponse, RawError>> ListComponentPricePointsAsResult(ListComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -134,6 +141,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `PromoteComponentPricePointToDefault(PromoteComponentPricePointToDefaultRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, RawError>> PromoteComponentPricePointToDefaultAsResult(PromoteComponentPricePointToDefaultRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -148,6 +156,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
   - required: `ComponentId`, `PricePointId`
 - **Query params (wire ← C#)**: `currency_prices` ← `CurrencyPrices`
 - **Returns**: `ComponentPricePointCurrencyOverageResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointCurrencyOverageResponse, RawError>> ReadComponentPricePointAsResult(ReadComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -163,6 +172,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `UnarchiveComponentPricePoint(UnarchiveComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ComponentPricePointResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointResponse, RawError>> UnarchiveComponentPricePointAsResult(UnarchiveComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -176,6 +186,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `UpdateComponentPricePoint(UpdateComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`, `PricePointId`
 - **Returns**: `ComponentPricePointResponse`
+- **Result**: `Task<ApiResult<ComponentPricePointResponse, UpdateComponentPricePointError>> UpdateComponentPricePointAsResult(UpdateComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateComponentPricePointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -195,6 +206,7 @@ Accessor: `client.ComponentPricePoints` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `UpdateCurrencyPrices(UpdateCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PricePointId`
 - **Returns**: `ComponentCurrencyPricesResponse`
+- **Result**: `Task<ApiResult<ComponentCurrencyPricesResponse, UpdateCurrencyPricesError>> UpdateCurrencyPricesAsResult(UpdateCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCurrencyPricesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

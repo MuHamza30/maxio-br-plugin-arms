@@ -12,6 +12,7 @@ Accessor: `client.WalletAdjustments` · Source: `src/MaxioAdvancedBilling/Api/Wa
 - **Signature**: `CreateWalletAdjustment(CreateWalletAdjustmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WalletId`
 - **Returns**: `WalletGrantResultResponse`
+- **Result**: `Task<ApiResult<WalletGrantResultResponse, CreateWalletAdjustmentError>> CreateWalletAdjustmentAsResult(CreateWalletAdjustmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWalletAdjustmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 409, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

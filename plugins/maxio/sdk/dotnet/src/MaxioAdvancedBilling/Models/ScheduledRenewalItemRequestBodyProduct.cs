@@ -8,8 +8,9 @@ public record ScheduledRenewalItemRequestBodyProduct
     /// <summary>
     /// Item type to add. Either Product or Component.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("item_type")]
-    public string ItemType { get; } = "Product";
+    public string ItemType { get; private init; } = "Product";
 
     /// <summary>
     /// Product or component identifier.

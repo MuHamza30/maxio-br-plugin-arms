@@ -12,6 +12,7 @@ Accessor: `client.Insights` · Source: `src/MaxioAdvancedBilling/Api/Insights.cs
 - **Signature**: `ListMrrMovements(ListMrrMovementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `subscription_id` ← `SubscriptionId`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`
 - **Returns**: `ListMrrResponse`
+- **Result**: `Task<ApiResult<ListMrrResponse, RawError>> ListMrrMovementsAsResult(ListMrrMovementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.Insights` · Source: `src/MaxioAdvancedBilling/Api/Insights.cs
 - **Signature**: `ListMrrPerSubscription(ListMrrPerSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `filter` ← `Filter`, `at_time` ← `AtTime`, `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`
 - **Returns**: `SubscriptionMrrResponse`
+- **Result**: `Task<ApiResult<SubscriptionMrrResponse, ListMrrPerSubscriptionError>> ListMrrPerSubscriptionAsResult(ListMrrPerSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMrrPerSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription([NotNullWhen(true)] out SubscriptionsMrrErrorResponseListMrrPerSubscription? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Insights` · Source: `src/MaxioAdvancedBilling/Api/Insights.cs
 - **Signature**: `ReadMrr(ReadMrrRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `at_time` ← `AtTime`, `subscription_id` ← `SubscriptionId`
 - **Returns**: `MrrResponse`
+- **Result**: `Task<ApiResult<MrrResponse, RawError>> ReadMrrAsResult(ReadMrrRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -56,6 +59,7 @@ Accessor: `client.Insights` · Source: `src/MaxioAdvancedBilling/Api/Insights.cs
 - **Auth**: `options.BasicAuth`
 - **Signature**: `ReadSiteStats(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SiteSummary`
+- **Result**: `Task<ApiResult<SiteSummary, RawError>> ReadSiteStatsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

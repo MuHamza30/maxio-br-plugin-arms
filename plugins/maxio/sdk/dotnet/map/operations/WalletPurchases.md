@@ -12,6 +12,7 @@ Accessor: `client.WalletPurchases` · Source: `src/MaxioAdvancedBilling/Api/Wall
 - **Signature**: `CreateWalletPurchase(CreateWalletPurchaseOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WalletId`
 - **Returns**: `WalletPurchaseResultResponse`
+- **Result**: `Task<ApiResult<WalletPurchaseResultResponse, CreateWalletPurchaseError>> CreateWalletPurchaseAsResult(CreateWalletPurchaseOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWalletPurchaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.WalletPurchases` · Source: `src/MaxioAdvancedBilling/Api/Wall
 - **Signature**: `PreviewWalletPurchase(PreviewWalletPurchaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WalletId`
 - **Returns**: `WalletPurchasePreviewResponse`
+- **Result**: `Task<ApiResult<WalletPurchasePreviewResponse, PreviewWalletPurchaseError>> PreviewWalletPurchaseAsResult(PreviewWalletPurchaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewWalletPurchaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

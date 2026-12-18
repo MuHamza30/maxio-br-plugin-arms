@@ -13,6 +13,7 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
   - required: `CustomerId`
 - **Query params (wire ← C#)**: `auto_invite` ← `AutoInvite`
 - **Returns**: `CustomerResponse`
+- **Result**: `Task<ApiResult<CustomerResponse, EnableBillingPortalForCustomerError>> EnableBillingPortalForCustomerAsResult(EnableBillingPortalForCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableBillingPortalForCustomerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
 - **Signature**: `ReadBillingPortalLink(ReadBillingPortalLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CustomerId`
 - **Returns**: `PortalManagementLink`
+- **Result**: `Task<ApiResult<PortalManagementLink, ReadBillingPortalLinkError>> ReadBillingPortalLinkAsResult(ReadBillingPortalLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadBillingPortalLinkError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetTooManyManagementLinkRequestsErrorReadBillingPortalLink([NotNullWhen(true)] out TooManyManagementLinkRequestsErrorReadBillingPortalLink? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
 - **Signature**: `ResendBillingPortalInvitation(ResendBillingPortalInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CustomerId`
 - **Returns**: `ResentInvitation`
+- **Result**: `Task<ApiResult<ResentInvitation, ResendBillingPortalInvitationError>> ResendBillingPortalInvitationAsResult(ResendBillingPortalInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResendBillingPortalInvitationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.BillingPortal` · Source: `src/MaxioAdvancedBilling/Api/Billin
 - **Signature**: `RevokeBillingPortalAccess(RevokeBillingPortalAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CustomerId`
 - **Returns**: `RevokedInvitation`
+- **Result**: `Task<ApiResult<RevokedInvitation, RawError>> RevokeBillingPortalAccessAsResult(RevokeBillingPortalAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

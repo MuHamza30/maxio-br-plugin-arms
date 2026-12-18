@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<ExportInvoicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ExportInvoicesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -57,6 +81,8 @@ catch (ApiException<ExportInvoicesError> ex)
 **OnSuccess**: <code>[BatchJobResponse](src/MaxioAdvancedBilling/Models/BatchJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ExportInvoicesError](src/MaxioAdvancedBilling/Errors/ExportInvoicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchJobResponse, ExportInvoicesError&gt;&gt; ExportInvoicesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -105,6 +131,30 @@ catch (ApiException<ExportProformaInvoicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ExportProformaInvoicesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -113,6 +163,8 @@ catch (ApiException<ExportProformaInvoicesError> ex)
 **OnSuccess**: <code>[BatchJobResponse](src/MaxioAdvancedBilling/Models/BatchJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ExportProformaInvoicesError](src/MaxioAdvancedBilling/Errors/ExportProformaInvoicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchJobResponse, ExportProformaInvoicesError&gt;&gt; ExportProformaInvoicesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -161,6 +213,30 @@ catch (ApiException<ExportSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ExportSubscriptionsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -169,6 +245,8 @@ catch (ApiException<ExportSubscriptionsError> ex)
 **OnSuccess**: <code>[BatchJobResponse](src/MaxioAdvancedBilling/Models/BatchJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ExportSubscriptionsError](src/MaxioAdvancedBilling/Errors/ExportSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchJobResponse, ExportSubscriptionsError&gt;&gt; ExportSubscriptionsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -223,6 +301,34 @@ catch (ApiException<ListExportedInvoicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ListExportedInvoicesAsResult(new ListExportedInvoicesRequest
+{
+    BatchId = "some example string",
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Invoice>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -241,6 +347,8 @@ catch (ApiException<ListExportedInvoicesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListExportedInvoicesError](src/MaxioAdvancedBilling/Errors/ListExportedInvoicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Invoice&gt;, ListExportedInvoicesError&gt;&gt; ListExportedInvoicesAsResult(ListExportedInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -295,6 +403,34 @@ catch (ApiException<ListExportedProformaInvoicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ListExportedProformaInvoicesAsResult(new ListExportedProformaInvoicesRequest
+{
+    BatchId = "some example string",
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ProformaInvoice>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -313,6 +449,8 @@ catch (ApiException<ListExportedProformaInvoicesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListExportedProformaInvoicesError](src/MaxioAdvancedBilling/Errors/ListExportedProformaInvoicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ProformaInvoice&gt;, ListExportedProformaInvoicesError&gt;&gt; ListExportedProformaInvoicesAsResult(ListExportedProformaInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -367,6 +505,34 @@ catch (ApiException<ListExportedSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ListExportedSubscriptionsAsResult(new ListExportedSubscriptionsRequest
+{
+    BatchId = "some example string",
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Subscription>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -385,6 +551,8 @@ catch (ApiException<ListExportedSubscriptionsError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Subscription](src/MaxioAdvancedBilling/Models/Subscription.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListExportedSubscriptionsError](src/MaxioAdvancedBilling/Errors/ListExportedSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Subscription&gt;, ListExportedSubscriptionsError&gt;&gt; ListExportedSubscriptionsAsResult(ListExportedSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -436,6 +604,33 @@ catch (ApiException<ReadInvoicesExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ReadInvoicesExportAsResult(new ReadInvoicesExportRequest
+{
+    BatchId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -454,6 +649,8 @@ catch (ApiException<ReadInvoicesExportError> ex)
 **OnSuccess**: <code>[BatchJobResponse](src/MaxioAdvancedBilling/Models/BatchJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadInvoicesExportError](src/MaxioAdvancedBilling/Errors/ReadInvoicesExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchJobResponse, ReadInvoicesExportError&gt;&gt; ReadInvoicesExportAsResult(ReadInvoicesExportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -505,6 +702,33 @@ catch (ApiException<ReadProformaInvoicesExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ReadProformaInvoicesExportAsResult(new ReadProformaInvoicesExportRequest
+{
+    BatchId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -523,6 +747,8 @@ catch (ApiException<ReadProformaInvoicesExportError> ex)
 **OnSuccess**: <code>[BatchJobResponse](src/MaxioAdvancedBilling/Models/BatchJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadProformaInvoicesExportError](src/MaxioAdvancedBilling/Errors/ReadProformaInvoicesExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchJobResponse, ReadProformaInvoicesExportError&gt;&gt; ReadProformaInvoicesExportAsResult(ReadProformaInvoicesExportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -574,6 +800,33 @@ catch (ApiException<ReadSubscriptionsExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiExports.ReadSubscriptionsExportAsResult(new ReadSubscriptionsExportRequest
+{
+    BatchId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -592,6 +845,8 @@ catch (ApiException<ReadSubscriptionsExportError> ex)
 **OnSuccess**: <code>[BatchJobResponse](src/MaxioAdvancedBilling/Models/BatchJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadSubscriptionsExportError](src/MaxioAdvancedBilling/Errors/ReadSubscriptionsExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchJobResponse, ReadSubscriptionsExportError&gt;&gt; ReadSubscriptionsExportAsResult(ReadSubscriptionsExportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -654,6 +909,34 @@ catch (ApiException<IssueAdvanceInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdvanceInvoice.IssueAdvanceInvoiceAsResult(new IssueAdvanceInvoiceOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new IssueAdvanceInvoiceRequest { Force = true },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -672,6 +955,8 @@ catch (ApiException<IssueAdvanceInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[IssueAdvanceInvoiceError](src/MaxioAdvancedBilling/Errors/IssueAdvanceInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, IssueAdvanceInvoiceError&gt;&gt; IssueAdvanceInvoiceAsResult(IssueAdvanceInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -720,6 +1005,33 @@ catch (ApiException<ReadAdvanceInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdvanceInvoice.ReadAdvanceInvoiceAsResult(new ReadAdvanceInvoiceRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -738,6 +1050,8 @@ catch (ApiException<ReadAdvanceInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadAdvanceInvoiceError](src/MaxioAdvancedBilling/Errors/ReadAdvanceInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, ReadAdvanceInvoiceError&gt;&gt; ReadAdvanceInvoiceAsResult(ReadAdvanceInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -790,6 +1104,33 @@ catch (ApiException<VoidAdvanceInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdvanceInvoice.VoidAdvanceInvoiceAsResult(new VoidAdvanceInvoiceRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -808,6 +1149,8 @@ catch (ApiException<VoidAdvanceInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[VoidAdvanceInvoiceError](src/MaxioAdvancedBilling/Errors/VoidAdvanceInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, VoidAdvanceInvoiceError&gt;&gt; VoidAdvanceInvoiceAsResult(VoidAdvanceInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -873,6 +1216,33 @@ catch (ApiException<EnableBillingPortalForCustomerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BillingPortal.EnableBillingPortalForCustomerAsResult(new EnableBillingPortalForCustomerRequest
+{
+    CustomerId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -891,6 +1261,8 @@ catch (ApiException<EnableBillingPortalForCustomerError> ex)
 **OnSuccess**: <code>[CustomerResponse](src/MaxioAdvancedBilling/Models/CustomerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[EnableBillingPortalForCustomerError](src/MaxioAdvancedBilling/Errors/EnableBillingPortalForCustomerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerResponse, EnableBillingPortalForCustomerError&gt;&gt; EnableBillingPortalForCustomerAsResult(EnableBillingPortalForCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -950,6 +1322,33 @@ catch (ApiException<ReadBillingPortalLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BillingPortal.ReadBillingPortalLinkAsResult(new ReadBillingPortalLinkRequest
+{
+    CustomerId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PortalManagementLink
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -968,6 +1367,8 @@ catch (ApiException<ReadBillingPortalLinkError> ex)
 **OnSuccess**: <code>[PortalManagementLink](src/MaxioAdvancedBilling/Models/PortalManagementLink.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadBillingPortalLinkError](src/MaxioAdvancedBilling/Errors/ReadBillingPortalLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PortalManagementLink, ReadBillingPortalLinkError&gt;&gt; ReadBillingPortalLinkAsResult(ReadBillingPortalLinkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1029,6 +1430,33 @@ catch (ApiException<ResendBillingPortalInvitationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BillingPortal.ResendBillingPortalInvitationAsResult(new ResendBillingPortalInvitationRequest
+{
+    CustomerId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResentInvitation
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1047,6 +1475,8 @@ catch (ApiException<ResendBillingPortalInvitationError> ex)
 **OnSuccess**: <code>[ResentInvitation](src/MaxioAdvancedBilling/Models/ResentInvitation.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ResendBillingPortalInvitationError](src/MaxioAdvancedBilling/Errors/ResendBillingPortalInvitationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResentInvitation, ResendBillingPortalInvitationError&gt;&gt; ResendBillingPortalInvitationAsResult(ResendBillingPortalInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1101,6 +1531,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BillingPortal.RevokeBillingPortalAccessAsResult(new RevokeBillingPortalAccessRequest
+{
+    CustomerId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevokedInvitation
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1119,6 +1573,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RevokedInvitation](src/MaxioAdvancedBilling/Models/RevokedInvitation.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevokedInvitation, RawError&gt;&gt; RevokeBillingPortalAccessAsResult(RevokeBillingPortalAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1174,6 +1630,33 @@ catch (ApiException<CreateComponentFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentFeatures.CreateComponentFeatureAsResult(new CreateComponentFeatureRequest
+{
+    ComponentId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1192,6 +1675,8 @@ catch (ApiException<CreateComponentFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateComponentFeatureError](src/MaxioAdvancedBilling/Errors/CreateComponentFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, CreateComponentFeatureError&gt;&gt; CreateComponentFeatureAsResult(CreateComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1243,6 +1728,33 @@ catch (ApiException<ListComponentFeaturesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentFeatures.ListComponentFeaturesAsResult(new ListComponentFeaturesRequest
+{
+    ComponentId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemsListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1261,6 +1773,8 @@ catch (ApiException<ListComponentFeaturesError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemsListResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemsListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListComponentFeaturesError](src/MaxioAdvancedBilling/Errors/ListComponentFeaturesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemsListResponse, ListComponentFeaturesError&gt;&gt; ListComponentFeaturesAsResult(ListComponentFeaturesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1313,6 +1827,34 @@ catch (ApiException<ReadComponentFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentFeatures.ReadComponentFeatureAsResult(new ReadComponentFeatureRequest
+{
+    ComponentId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1331,6 +1873,8 @@ catch (ApiException<ReadComponentFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadComponentFeatureError](src/MaxioAdvancedBilling/Errors/ReadComponentFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, ReadComponentFeatureError&gt;&gt; ReadComponentFeatureAsResult(ReadComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1382,6 +1926,30 @@ catch (ApiException<RemoveComponentFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentFeatures.RemoveComponentFeatureAsResult(new RemoveComponentFeatureRequest
+{
+    ComponentId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1400,6 +1968,8 @@ catch (ApiException<RemoveComponentFeatureError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RemoveComponentFeatureError](src/MaxioAdvancedBilling/Errors/RemoveComponentFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveComponentFeatureError&gt;&gt; RemoveComponentFeatureAsResult(RemoveComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1452,6 +2022,34 @@ catch (ApiException<RestoreComponentFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentFeatures.RestoreComponentFeatureAsResult(new RestoreComponentFeatureRequest
+{
+    ComponentId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1470,6 +2068,8 @@ catch (ApiException<RestoreComponentFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RestoreComponentFeatureError](src/MaxioAdvancedBilling/Errors/RestoreComponentFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, RestoreComponentFeatureError&gt;&gt; RestoreComponentFeatureAsResult(RestoreComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1522,6 +2122,34 @@ catch (ApiException<UpdateComponentFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentFeatures.UpdateComponentFeatureAsResult(new UpdateComponentFeatureRequest
+{
+    ComponentId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1540,6 +2168,8 @@ catch (ApiException<UpdateComponentFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateComponentFeatureError](src/MaxioAdvancedBilling/Errors/UpdateComponentFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, UpdateComponentFeatureError&gt;&gt; UpdateComponentFeatureAsResult(UpdateComponentFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1596,6 +2226,34 @@ catch (ApiException<ArchiveComponentPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.ArchiveComponentPricePointAsResult(new ArchiveComponentPricePointRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1614,6 +2272,8 @@ catch (ApiException<ArchiveComponentPricePointError> ex)
 **OnSuccess**: <code>[ComponentPricePointResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveComponentPricePointError](src/MaxioAdvancedBilling/Errors/ArchiveComponentPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointResponse, ArchiveComponentPricePointError&gt;&gt; ArchiveComponentPricePointAsResult(ArchiveComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1692,6 +2352,60 @@ catch (ApiException<BulkCreateComponentPricePointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.BulkCreateComponentPricePointsAsResult(
+    new BulkCreateComponentPricePointsRequest
+    {
+        ComponentId = "some example string",
+        Body = new CreateComponentPricePointsRequest
+        {
+            PricePoints = [
+                new CreateComponentPricePoint
+                {
+                    Name = "Wholesale",
+                    Handle = "wholesale",
+                    PricingScheme = PricingScheme.PerUnit,
+                    Prices = [new Price { StartingQuantity = 1, UnitPrice = 5d }],
+                },
+                new CreateComponentPricePoint
+                {
+                    Name = "MSRP",
+                    Handle = "msrp",
+                    PricingScheme = PricingScheme.PerUnit,
+                    Prices = [new Price { StartingQuantity = 1, UnitPrice = 4d }],
+                },
+                new CreateComponentPricePoint
+                {
+                    Name = "Special Pricing",
+                    Handle = "special",
+                    PricingScheme = PricingScheme.PerUnit,
+                    Prices = [new Price { StartingQuantity = 1, UnitPrice = 5d }],
+                },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1710,6 +2424,8 @@ catch (ApiException<BulkCreateComponentPricePointsError> ex)
 **OnSuccess**: <code>[ComponentPricePointsResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[BulkCreateComponentPricePointsError](src/MaxioAdvancedBilling/Errors/BulkCreateComponentPricePointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointsResponse, BulkCreateComponentPricePointsError&gt;&gt; BulkCreateComponentPricePointsAsResult(BulkCreateComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1774,6 +2490,39 @@ catch (ApiException<CloneComponentPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.CloneComponentPricePointAsResult(
+    new CloneComponentPricePointOperationRequest
+    {
+        ComponentId = "some example string",
+        PricePointId = "some example string",
+        Body = new CloneComponentPricePointRequest
+        {
+            PricePoint = new CloneComponentPricePoint { Name = "Pro Usage Tiered Clone" },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointCurrencyOverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1792,6 +2541,8 @@ catch (ApiException<CloneComponentPricePointError> ex)
 **OnSuccess**: <code>[ComponentPricePointCurrencyOverageResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointCurrencyOverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CloneComponentPricePointError](src/MaxioAdvancedBilling/Errors/CloneComponentPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointCurrencyOverageResponse, CloneComponentPricePointError&gt;&gt; CloneComponentPricePointAsResult(CloneComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1858,6 +2609,48 @@ catch (ApiException<CreateComponentPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.CreateComponentPricePointAsResult(
+    new CreateComponentPricePointOperationRequest
+    {
+        ComponentId = 1,
+        Body = new CreateComponentPricePointRequest
+        {
+            PricePoint = new CreateComponentPricePoint
+            {
+                Name = "Wholesale",
+                Handle = "wholesale-handle",
+                PricingScheme = PricingScheme.Stairstep,
+                Prices = [
+                    new Price { StartingQuantity = "1", EndingQuantity = "100", UnitPrice = "5.00" },
+                    new Price { StartingQuantity = "101", EndingQuantity = "200", UnitPrice = "4.00" },
+                ],
+                UseSiteExchangeRate = false,
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1876,6 +2669,8 @@ catch (ApiException<CreateComponentPricePointError> ex)
 **OnSuccess**: <code>[ComponentPricePointResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateComponentPricePointError](src/MaxioAdvancedBilling/Errors/CreateComponentPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointResponse, CreateComponentPricePointError&gt;&gt; CreateComponentPricePointAsResult(CreateComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1938,6 +2733,40 @@ catch (ApiException<CreateCurrencyPricesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.CreateCurrencyPricesAsResult(new CreateCurrencyPricesOperationRequest
+{
+    PricePointId = 1,
+    Body = new CreateCurrencyPricesRequest
+    {
+        CurrencyPrices = [
+            new CreateCurrencyPrice { Currency = "EUR", Price = 50d, PriceId = 20 },
+            new CreateCurrencyPrice { Currency = "EUR", Price = 40d, PriceId = 21 },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentCurrencyPricesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1956,6 +2785,8 @@ catch (ApiException<CreateCurrencyPricesError> ex)
 **OnSuccess**: <code>[ComponentCurrencyPricesResponse](src/MaxioAdvancedBilling/Models/ComponentCurrencyPricesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateCurrencyPricesError](src/MaxioAdvancedBilling/Errors/CreateCurrencyPricesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentCurrencyPricesResponse, CreateCurrencyPricesError&gt;&gt; CreateCurrencyPricesAsResult(CreateCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2009,6 +2840,36 @@ catch (ApiException<ListAllComponentPricePointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.ListAllComponentPricePointsAsResult(
+    new ListAllComponentPricePointsRequest
+    {
+        Include = ListComponentsPricePointsInclude.CurrencyPrices,
+        Page = 1,
+        PerPage = 50,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComponentsPricePointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2027,6 +2888,8 @@ catch (ApiException<ListAllComponentPricePointsError> ex)
 **OnSuccess**: <code>[ListComponentsPricePointsResponse](src/MaxioAdvancedBilling/Models/ListComponentsPricePointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListAllComponentPricePointsError](src/MaxioAdvancedBilling/Errors/ListAllComponentPricePointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComponentsPricePointsResponse, ListAllComponentPricePointsError&gt;&gt; ListAllComponentPricePointsAsResult(ListAllComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2082,6 +2945,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.ListComponentPricePointsAsResult(new ListComponentPricePointsRequest
+{
+    ComponentId = 1,
+    Page = 1,
+    PerPage = 50,
+    FilterType = [PricePointType.Catalog, PricePointType.Default],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2100,6 +2990,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ComponentPricePointsResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointsResponse, RawError&gt;&gt; ListComponentPricePointsAsResult(ListComponentPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2150,6 +3042,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.PromoteComponentPricePointToDefaultAsResult(
+    new PromoteComponentPricePointToDefaultRequest { ComponentId = 1, PricePointId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2168,6 +3082,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, RawError&gt;&gt; PromoteComponentPricePointToDefaultAsResult(PromoteComponentPricePointToDefaultRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2217,6 +3133,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.ReadComponentPricePointAsResult(new ReadComponentPricePointRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointCurrencyOverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2235,6 +3176,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ComponentPricePointCurrencyOverageResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointCurrencyOverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointCurrencyOverageResponse, RawError&gt;&gt; ReadComponentPricePointAsResult(ReadComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2281,6 +3224,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.UnarchiveComponentPricePointAsResult(
+    new UnarchiveComponentPricePointRequest { ComponentId = 1, PricePointId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2299,6 +3264,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ComponentPricePointResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointResponse, RawError&gt;&gt; UnarchiveComponentPricePointAsResult(UnarchiveComponentPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2370,6 +3337,47 @@ catch (ApiException<UpdateComponentPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.UpdateComponentPricePointAsResult(
+    new UpdateComponentPricePointOperationRequest
+    {
+        ComponentId = "some example string",
+        PricePointId = "some example string",
+        Body = new UpdateComponentPricePointRequest
+        {
+            PricePoint = new UpdateComponentPricePoint
+            {
+                Name = "Default",
+                Prices = [
+                    new UpdatePrice { Id = 1, EndingQuantity = 100, UnitPrice = 5d },
+                    new UpdatePrice { Id = 2, Destroy = true },
+                    new UpdatePrice { UnitPrice = 4d, StartingQuantity = 101 },
+                ],
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2388,6 +3396,8 @@ catch (ApiException<UpdateComponentPricePointError> ex)
 **OnSuccess**: <code>[ComponentPricePointResponse](src/MaxioAdvancedBilling/Models/ComponentPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateComponentPricePointError](src/MaxioAdvancedBilling/Errors/UpdateComponentPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentPricePointResponse, UpdateComponentPricePointError&gt;&gt; UpdateComponentPricePointAsResult(UpdateComponentPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2448,6 +3458,40 @@ catch (ApiException<UpdateCurrencyPricesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComponentPricePoints.UpdateCurrencyPricesAsResult(new UpdateCurrencyPricesOperationRequest
+{
+    PricePointId = 1,
+    Body = new UpdateCurrencyPricesRequest
+    {
+        CurrencyPrices = [
+            new UpdateCurrencyPrice { Id = 100, Price = 51d },
+            new UpdateCurrencyPrice { Id = 101, Price = 41d },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentCurrencyPricesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2466,6 +3510,8 @@ catch (ApiException<UpdateCurrencyPricesError> ex)
 **OnSuccess**: <code>[ComponentCurrencyPricesResponse](src/MaxioAdvancedBilling/Models/ComponentCurrencyPricesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateCurrencyPricesError](src/MaxioAdvancedBilling/Errors/UpdateCurrencyPricesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentCurrencyPricesResponse, UpdateCurrencyPricesError&gt;&gt; UpdateCurrencyPricesAsResult(UpdateCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2522,6 +3568,34 @@ catch (ApiException<ArchiveComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.ArchiveComponentAsResult(new ArchiveComponentRequest
+{
+    ProductFamilyId = 1,
+    ComponentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Component
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2540,6 +3614,8 @@ catch (ApiException<ArchiveComponentError> ex)
 **OnSuccess**: <code>[Component](src/MaxioAdvancedBilling/Models/Component.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveComponentError](src/MaxioAdvancedBilling/Errors/ArchiveComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Component, ArchiveComponentError&gt;&gt; ArchiveComponentAsResult(ArchiveComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2613,6 +3689,47 @@ catch (ApiException<CreateEventBasedComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.CreateEventBasedComponentAsResult(new CreateEventBasedComponentRequest
+{
+    ProductFamilyId = "some example string",
+    Body = new CreateEbbComponent
+    {
+        EventBasedComponent = new EbbComponent
+        {
+            Name = "Component Name",
+            UnitName = "string",
+            Description = "string",
+            Handle = "some_handle",
+            Taxable = true,
+            PricingScheme = PricingScheme.PerUnit,
+            Prices = [new Price { StartingQuantity = 1, UnitPrice = "0.49" }],
+            EventBasedBillingMetricId = 123,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2631,6 +3748,8 @@ catch (ApiException<CreateEventBasedComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateEventBasedComponentError](src/MaxioAdvancedBilling/Errors/CreateEventBasedComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, CreateEventBasedComponentError&gt;&gt; CreateEventBasedComponentAsResult(CreateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2704,6 +3823,44 @@ catch (ApiException<CreateMeteredComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.CreateMeteredComponentAsResult(new CreateMeteredComponentRequest
+{
+    ProductFamilyId = "some example string",
+    Body = new CreateMeteredComponent
+    {
+        MeteredComponent = new MeteredComponent
+        {
+            Name = "Text messages",
+            UnitName = "text message",
+            Taxable = false,
+            PricingScheme = PricingScheme.PerUnit,
+            Prices = [new Price { StartingQuantity = 1, UnitPrice = 1d }],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2722,6 +3879,8 @@ catch (ApiException<CreateMeteredComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateMeteredComponentError](src/MaxioAdvancedBilling/Errors/CreateMeteredComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, CreateMeteredComponentError&gt;&gt; CreateMeteredComponentAsResult(CreateMeteredComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2791,6 +3950,45 @@ catch (ApiException<CreateOnOffComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.CreateOnOffComponentAsResult(new CreateOnOffComponentRequest
+{
+    ProductFamilyId = "some example string",
+    Body = new CreateOnOffComponent
+    {
+        OnOffComponent = new OnOffComponent
+        {
+            Name = "Annual Support Services",
+            Description = "Prepay for support services",
+            Taxable = true,
+            UnitPrice = "100.00",
+            DisplayOnHostedPage = true,
+            PublicSignupPageIds = [320495],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2809,6 +4007,8 @@ catch (ApiException<CreateOnOffComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateOnOffComponentError](src/MaxioAdvancedBilling/Errors/CreateOnOffComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, CreateOnOffComponentError&gt;&gt; CreateOnOffComponentAsResult(CreateOnOffComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2888,6 +4088,55 @@ catch (ApiException<CreatePrepaidUsageComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.CreatePrepaidUsageComponentAsResult(new CreatePrepaidUsageComponentRequest
+{
+    ProductFamilyId = "some example string",
+    Body = new CreatePrepaidComponent
+    {
+        PrepaidUsageComponent = new PrepaidUsageComponent
+        {
+            Name = "Minutes",
+            UnitName = "minutes",
+            PricingScheme = PricingScheme.PerUnit,
+            UnitPrice = 2d,
+            OveragePricing = new OveragePricing
+            {
+                PricingScheme = PricingScheme.Stairstep,
+                Prices = [
+                    new Price { StartingQuantity = 1, EndingQuantity = 100, UnitPrice = 3d },
+                    new Price { StartingQuantity = 101, UnitPrice = 5d },
+                ],
+            },
+            RolloverPrepaidRemainder = true,
+            RenewPrepaidAllocation = true,
+            ExpirationInterval = 15d,
+            ExpirationIntervalUnit = ExpirationIntervalUnit.Day,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2906,6 +4155,8 @@ catch (ApiException<CreatePrepaidUsageComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreatePrepaidUsageComponentError](src/MaxioAdvancedBilling/Errors/CreatePrepaidUsageComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, CreatePrepaidUsageComponentError&gt;&gt; CreatePrepaidUsageComponentAsResult(CreatePrepaidUsageComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2989,6 +4240,48 @@ catch (ApiException<CreateQuantityBasedComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.CreateQuantityBasedComponentAsResult(new CreateQuantityBasedComponentRequest
+{
+    ProductFamilyId = "some example string",
+    Body = new CreateQuantityBasedComponent
+    {
+        QuantityBasedComponent = new QuantityBasedComponent
+        {
+            Name = "Quantity Based Component",
+            UnitName = "Component",
+            Description = "Example of JSON per-unit component example",
+            Taxable = true,
+            PricingScheme = PricingScheme.PerUnit,
+            UnitPrice = "10",
+            DisplayOnHostedPage = true,
+            AllowFractionalQuantities = true,
+            PublicSignupPageIds = [323397],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3007,6 +4300,8 @@ catch (ApiException<CreateQuantityBasedComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateQuantityBasedComponentError](src/MaxioAdvancedBilling/Errors/CreateQuantityBasedComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, CreateQuantityBasedComponentError&gt;&gt; CreateQuantityBasedComponentAsResult(CreateQuantityBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3052,6 +4347,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.FindComponentAsResult(new FindComponentRequest { Handle = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3070,6 +4386,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, RawError&gt;&gt; FindComponentAsResult(FindComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3120,6 +4438,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.ListComponentsAsResult(new ListComponentsRequest
+{
+    DateField = BasicDateField.UpdatedAt,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ComponentResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3138,6 +4482,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ComponentResponse&gt;, RawError&gt;&gt; ListComponentsAsResult(ListComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3189,6 +4535,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.ListComponentsForProductFamilyAsResult(new ListComponentsForProductFamilyRequest
+{
+    ProductFamilyId = 1,
+    Page = 1,
+    PerPage = 50,
+    DateField = BasicDateField.UpdatedAt,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ComponentResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3207,6 +4580,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ComponentResponse&gt;, RawError&gt;&gt; ListComponentsForProductFamilyAsResult(ListComponentsForProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3258,6 +4633,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.ReadComponentAsResult(new ReadComponentRequest
+{
+    ProductFamilyId = 1,
+    ComponentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3276,6 +4676,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, RawError&gt;&gt; ReadComponentAsResult(ReadComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3331,6 +4733,33 @@ catch (ApiException<UpdateComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.UpdateComponentAsResult(new UpdateComponentOperationRequest
+{
+    ComponentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3349,6 +4778,8 @@ catch (ApiException<UpdateComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateComponentError](src/MaxioAdvancedBilling/Errors/UpdateComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, UpdateComponentError&gt;&gt; UpdateComponentAsResult(UpdateComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3405,6 +4836,34 @@ catch (ApiException<UpdateProductFamilyComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Components.UpdateProductFamilyComponentAsResult(new UpdateProductFamilyComponentRequest
+{
+    ProductFamilyId = 1,
+    ComponentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3423,6 +4882,8 @@ catch (ApiException<UpdateProductFamilyComponentError> ex)
 **OnSuccess**: <code>[ComponentResponse](src/MaxioAdvancedBilling/Models/ComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateProductFamilyComponentError](src/MaxioAdvancedBilling/Errors/UpdateProductFamilyComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ComponentResponse, UpdateProductFamilyComponentError&gt;&gt; UpdateProductFamilyComponentAsResult(UpdateProductFamilyComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3474,6 +4935,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ArchiveCouponAsResult(new ArchiveCouponRequest { ProductFamilyId = 1, CouponId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3492,6 +4974,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponResponse, RawError&gt;&gt; ArchiveCouponAsResult(ArchiveCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3567,6 +5051,53 @@ catch (ApiException<CreateCouponError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.CreateCouponAsResult(new CreateCouponRequest
+{
+    ProductFamilyId = 1,
+    Body = new CouponRequest
+    {
+        Coupon = new CouponPayload
+        {
+            Name = "15% off",
+            Code = "15OFF",
+            Description = "15% off for life",
+            Percentage = 15d,
+            AllowNegativeBalance = false,
+            Recurring = false,
+            EndDate = DateTimeOffset.Parse("2012-08-29T00:00:00Z"),
+            ProductFamilyId = "2",
+            Stackable = true,
+            CompoundingStrategy = CompoundingStrategy.Compound,
+            ExcludeMidPeriodAllocations = true,
+            ApplyOnCancelAtEndOfPeriod = true,
+        },
+        RestrictedProducts = new Dictionary<string, bool> { ["1"] = true },
+        RestrictedComponents = new Dictionary<string, bool> { ["1"] = true, ["2"] = false },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3585,6 +5116,8 @@ catch (ApiException<CreateCouponError> ex)
 **OnSuccess**: <code>[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateCouponError](src/MaxioAdvancedBilling/Errors/CreateCouponError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponResponse, CreateCouponError&gt;&gt; CreateCouponAsResult(CreateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3663,6 +5196,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.CreateCouponSubcodesAsResult(new CreateCouponSubcodesRequest
+{
+    CouponId = 1,
+    Body = new CouponSubcodes { Codes = ["BALTIMOREFALL", "ORLANDOFALL", "DETROITFALL"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponSubcodesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3681,6 +5239,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CouponSubcodesResponse](src/MaxioAdvancedBilling/Models/CouponSubcodesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponSubcodesResponse, RawError&gt;&gt; CreateCouponSubcodesAsResult(CreateCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3741,6 +5301,41 @@ catch (ApiException<CreateOrUpdateCouponCurrencyPricesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.CreateOrUpdateCouponCurrencyPricesAsResult(
+    new CreateOrUpdateCouponCurrencyPricesRequest
+    {
+        CouponId = 1,
+        Body = new CouponCurrencyRequest
+        {
+            CurrencyPrices = [
+                new UpdateCouponCurrency { Currency = "EUR", Price = 10 },
+                new UpdateCouponCurrency { Currency = "GBP", Price = 9 },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponCurrencyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorStringMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorStringMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3759,6 +5354,8 @@ catch (ApiException<CreateOrUpdateCouponCurrencyPricesError> ex)
 **OnSuccess**: <code>[CouponCurrencyResponse](src/MaxioAdvancedBilling/Models/CouponCurrencyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateOrUpdateCouponCurrencyPricesError](src/MaxioAdvancedBilling/Errors/CreateOrUpdateCouponCurrencyPricesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponCurrencyResponse, CreateOrUpdateCouponCurrencyPricesError&gt;&gt; CreateOrUpdateCouponCurrencyPricesAsResult(CreateOrUpdateCouponCurrencyPricesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3833,6 +5430,30 @@ catch (ApiException<DeleteCouponSubcodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.DeleteCouponSubcodeAsResult(new DeleteCouponSubcodeRequest
+{
+    CouponId = 1,
+    Subcode = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3851,6 +5472,8 @@ catch (ApiException<DeleteCouponSubcodeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteCouponSubcodeError](src/MaxioAdvancedBilling/Errors/DeleteCouponSubcodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCouponSubcodeError&gt;&gt; DeleteCouponSubcodeAsResult(DeleteCouponSubcodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3898,6 +5521,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.FindCouponAsResult(new FindCouponRequest { CurrencyPrices = true });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3916,6 +5560,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponResponse, RawError&gt;&gt; FindCouponAsResult(FindCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3966,6 +5612,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ListCouponSubcodesAsResult(new ListCouponSubcodesRequest
+{
+    CouponId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponSubcodes
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3984,6 +5656,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CouponSubcodes](src/MaxioAdvancedBilling/Models/CouponSubcodes.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponSubcodes, RawError&gt;&gt; ListCouponSubcodesAsResult(ListCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4034,6 +5708,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ListCouponsAsResult(new ListCouponsRequest
+{
+    Page = 1,
+    PerPage = 50,
+    CurrencyPrices = true,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CouponResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4052,6 +5752,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CouponResponse&gt;, RawError&gt;&gt; ListCouponsAsResult(ListCouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4103,6 +5805,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ListCouponsForProductFamilyAsResult(new ListCouponsForProductFamilyRequest
+{
+    ProductFamilyId = 1,
+    Page = 1,
+    PerPage = 50,
+    CurrencyPrices = true,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CouponResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4121,6 +5850,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CouponResponse&gt;, RawError&gt;&gt; ListCouponsForProductFamilyAsResult(ListCouponsForProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4175,6 +5906,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ReadCouponAsResult(new ReadCouponRequest
+{
+    ProductFamilyId = 1,
+    CouponId = 1,
+    CurrencyPrices = true,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4193,6 +5950,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponResponse, RawError&gt;&gt; ReadCouponAsResult(ReadCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4242,6 +6001,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ReadCouponUsageAsResult(new ReadCouponUsageRequest
+{
+    ProductFamilyId = 1,
+    CouponId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CouponUsage>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4260,6 +6044,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CouponUsage](src/MaxioAdvancedBilling/Models/CouponUsage.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CouponUsage&gt;, RawError&gt;&gt; ReadCouponUsageAsResult(ReadCouponUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4333,6 +6119,52 @@ catch (ApiException<UpdateCouponError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.UpdateCouponAsResult(new UpdateCouponRequest
+{
+    ProductFamilyId = 1,
+    CouponId = 1,
+    Body = new CouponRequest
+    {
+        Coupon = new CouponPayload
+        {
+            Name = "15% off",
+            Code = "15OFF",
+            Description = "15% off for life",
+            Percentage = 15d,
+            AllowNegativeBalance = false,
+            Recurring = false,
+            EndDate = DateTimeOffset.Parse("2012-08-29T00:00:00Z"),
+            ProductFamilyId = "2",
+            Stackable = true,
+            CompoundingStrategy = CompoundingStrategy.Compound,
+        },
+        RestrictedProducts = new Dictionary<string, bool> { ["1"] = true },
+        RestrictedComponents = new Dictionary<string, bool> { ["1"] = true, ["2"] = false },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4351,6 +6183,8 @@ catch (ApiException<UpdateCouponError> ex)
 **OnSuccess**: <code>[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateCouponError](src/MaxioAdvancedBilling/Errors/UpdateCouponError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponResponse, UpdateCouponError&gt;&gt; UpdateCouponAsResult(UpdateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4410,6 +6244,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.UpdateCouponSubcodesAsResult(new UpdateCouponSubcodesRequest
+{
+    CouponId = 1,
+    Body = new CouponSubcodes { Codes = ["AAAA", "BBBB", "CCCC"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponSubcodesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4428,6 +6287,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CouponSubcodesResponse](src/MaxioAdvancedBilling/Models/CouponSubcodesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponSubcodesResponse, RawError&gt;&gt; UpdateCouponSubcodesAsResult(UpdateCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4490,6 +6351,30 @@ catch (ApiException<ValidateCouponError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.ValidateCouponAsResult(new ValidateCouponRequest { Code = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleStringErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleStringErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4508,6 +6393,8 @@ catch (ApiException<ValidateCouponError> ex)
 **OnSuccess**: <code>[CouponResponse](src/MaxioAdvancedBilling/Models/CouponResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ValidateCouponError](src/MaxioAdvancedBilling/Errors/ValidateCouponError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponResponse, ValidateCouponError&gt;&gt; ValidateCouponAsResult(ValidateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4575,6 +6462,41 @@ catch (ApiException<CreateMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.CreateMetadataAsResult(new CreateMetadataOperationRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    ResourceId = 1,
+    Body = new CreateMetadataRequest
+    {
+        Metadata = [
+            new CreateMetadata { Name = "Color", Value = "Blue" },
+            new CreateMetadata { Name = "Something", Value = "Useful" },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Metadata>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4593,6 +6515,8 @@ catch (ApiException<CreateMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Metadata](src/MaxioAdvancedBilling/Models/Metadata.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateMetadataError](src/MaxioAdvancedBilling/Errors/CreateMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Metadata&gt;, CreateMetadataError&gt;&gt; CreateMetadataAsResult(CreateMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4673,6 +6597,49 @@ catch (ApiException<CreateMetafieldsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.CreateMetafieldsAsResult(new CreateMetafieldsOperationRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    Body = new CreateMetafieldsRequest
+    {
+        Metafields = new CreateMetafield
+        {
+            Name = "Dropdown field",
+            Scope = new MetafieldScope
+            {
+                Csv = IncludeOption._0,
+                Invoices = IncludeOption._0,
+                Statements = IncludeOption._0,
+                Portal = IncludeOption._1,
+            },
+            InputType = MetafieldInput.Dropdown,
+            Enum = ["option 1", "option 2"],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Metafield>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4691,6 +6658,8 @@ catch (ApiException<CreateMetafieldsError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Metafield](src/MaxioAdvancedBilling/Models/Metafield.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateMetafieldsError](src/MaxioAdvancedBilling/Errors/CreateMetafieldsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Metafield&gt;, CreateMetafieldsError&gt;&gt; CreateMetafieldsAsResult(CreateMetafieldsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4742,6 +6711,30 @@ catch (ApiException<DeleteMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.DeleteMetadataAsResult(new DeleteMetadataRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    ResourceId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4760,6 +6753,8 @@ catch (ApiException<DeleteMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteMetadataError](src/MaxioAdvancedBilling/Errors/DeleteMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteMetadataError&gt;&gt; DeleteMetadataAsResult(DeleteMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4807,6 +6802,29 @@ catch (ApiException<DeleteMetafieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.DeleteMetafieldAsResult(new DeleteMetafieldRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4825,6 +6843,8 @@ catch (ApiException<DeleteMetafieldError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteMetafieldError](src/MaxioAdvancedBilling/Errors/DeleteMetafieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteMetafieldError&gt;&gt; DeleteMetafieldAsResult(DeleteMetafieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4876,6 +6896,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.ListMetadataAsResult(new ListMetadataRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    ResourceId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedMetadata
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4894,6 +6941,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PaginatedMetadata](src/MaxioAdvancedBilling/Models/PaginatedMetadata.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedMetadata, RawError&gt;&gt; ListMetadataAsResult(ListMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4945,6 +6994,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.ListMetadataForResourceTypeAsResult(new ListMetadataForResourceTypeRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    Page = 1,
+    PerPage = 50,
+    DateField = BasicDateField.UpdatedAt,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedMetadata
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4963,6 +7039,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[PaginatedMetadata](src/MaxioAdvancedBilling/Models/PaginatedMetadata.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedMetadata, RawError&gt;&gt; ListMetadataForResourceTypeAsResult(ListMetadataForResourceTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5013,6 +7091,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.ListMetafieldsAsResult(new ListMetafieldsRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMetafieldsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5031,6 +7135,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListMetafieldsResponse](src/MaxioAdvancedBilling/Models/ListMetafieldsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMetafieldsResponse, RawError&gt;&gt; ListMetafieldsAsResult(ListMetafieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5087,6 +7193,34 @@ catch (ApiException<UpdateMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.UpdateMetadataAsResult(new UpdateMetadataOperationRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+    ResourceId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Metadata>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5105,6 +7239,8 @@ catch (ApiException<UpdateMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Metadata](src/MaxioAdvancedBilling/Models/Metadata.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateMetadataError](src/MaxioAdvancedBilling/Errors/UpdateMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Metadata&gt;, UpdateMetadataError&gt;&gt; UpdateMetadataAsResult(UpdateMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5177,6 +7313,33 @@ catch (ApiException<UpdateMetafieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CustomFields.UpdateMetafieldAsResult(new UpdateMetafieldRequest
+{
+    ResourceType = ResourceType.Subscriptions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Metafield>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5195,6 +7358,8 @@ catch (ApiException<UpdateMetafieldError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Metafield](src/MaxioAdvancedBilling/Models/Metafield.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateMetafieldError](src/MaxioAdvancedBilling/Errors/UpdateMetafieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Metafield&gt;, UpdateMetafieldError&gt;&gt; UpdateMetafieldAsResult(UpdateMetafieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5305,6 +7470,52 @@ catch (ApiException<CreateCustomerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.CreateCustomerAsResult(new CreateCustomerOperationRequest
+{
+    Body = new CreateCustomerRequest
+    {
+        Customer = new CreateCustomer
+        {
+            FirstName = "Martha",
+            LastName = "Washington",
+            Email = "martha@example.com",
+            CcEmails = "george@example.com",
+            Organization = "ABC, Inc.",
+            Reference = "1234567890",
+            Address = "123 Main Street",
+            Address2 = "Unit 10",
+            City = "Anytown",
+            State = "MA",
+            Zip = "02120",
+            Country = "US",
+            Phone = "555-555-1212",
+            Locale = "es-MX",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCustomerErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type CustomerErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5323,6 +7534,8 @@ catch (ApiException<CreateCustomerError> ex)
 **OnSuccess**: <code>[CustomerResponse](src/MaxioAdvancedBilling/Models/CustomerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateCustomerError](src/MaxioAdvancedBilling/Errors/CreateCustomerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerResponse, CreateCustomerError&gt;&gt; CreateCustomerAsResult(CreateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5367,6 +7580,23 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.DeleteCustomerAsResult(new DeleteCustomerRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5385,6 +7615,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteCustomerAsResult(DeleteCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5435,6 +7667,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.ListCustomerSubscriptionsAsResult(new ListCustomerSubscriptionsRequest
+{
+    CustomerId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SubscriptionResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5453,6 +7709,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SubscriptionResponse&gt;, RawError&gt;&gt; ListCustomerSubscriptionsAsResult(ListCustomerSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5517,6 +7775,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.ListCustomersAsResult(new ListCustomersRequest
+{
+    Page = 1,
+    PerPage = 30,
+    DateField = BasicDateField.UpdatedAt,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<CustomerResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5535,6 +7819,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[CustomerResponse](src/MaxioAdvancedBilling/Models/CustomerResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;CustomerResponse&gt;, RawError&gt;&gt; ListCustomersAsResult(ListCustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5580,6 +7866,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.ReadCustomerAsResult(new ReadCustomerRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5598,6 +7905,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CustomerResponse](src/MaxioAdvancedBilling/Models/CustomerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerResponse, RawError&gt;&gt; ReadCustomerAsResult(ReadCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5646,6 +7955,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.ReadCustomerByReferenceAsResult(new ReadCustomerByReferenceRequest
+{
+    Reference = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5664,6 +7997,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CustomerResponse](src/MaxioAdvancedBilling/Models/CustomerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerResponse, RawError&gt;&gt; ReadCustomerByReferenceAsResult(ReadCustomerByReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5742,6 +8077,42 @@ catch (ApiException<UpdateCustomerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.UpdateCustomerAsResult(new UpdateCustomerOperationRequest
+{
+    Id = 1,
+    Body = new UpdateCustomerRequest
+    {
+        Customer = new UpdateCustomer
+        {
+            FirstName = "Martha",
+            LastName = "Washington",
+            Email = "martha.washington@example.com",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5760,6 +8131,8 @@ catch (ApiException<UpdateCustomerError> ex)
 **OnSuccess**: <code>[CustomerResponse](src/MaxioAdvancedBilling/Models/CustomerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateCustomerError](src/MaxioAdvancedBilling/Errors/UpdateCustomerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerResponse, UpdateCustomerError&gt;&gt; UpdateCustomerAsResult(UpdateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5822,6 +8195,33 @@ catch (ApiException<ReadSubscriptionEntitlementsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entitlements.ReadSubscriptionEntitlementsAsResult(new ReadSubscriptionEntitlementsRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AggregatedEntitlementsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5840,6 +8240,8 @@ catch (ApiException<ReadSubscriptionEntitlementsError> ex)
 **OnSuccess**: <code>[AggregatedEntitlementsResponse](src/MaxioAdvancedBilling/Models/AggregatedEntitlementsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadSubscriptionEntitlementsError](src/MaxioAdvancedBilling/Errors/ReadSubscriptionEntitlementsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AggregatedEntitlementsResponse, ReadSubscriptionEntitlementsError&gt;&gt; ReadSubscriptionEntitlementsAsResult(ReadSubscriptionEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5974,6 +8376,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Events.ListEventsAsResult(new ListEventsRequest
+{
+    Page = 1,
+    PerPage = 50,
+    Filter = [EventKey.CustomFieldValueChange, EventKey.PaymentSuccess],
+    DateField = ListEventsDateField.CreatedAt,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<EventResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5992,6 +8421,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[EventResponse](src/MaxioAdvancedBilling/Models/EventResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;EventResponse&gt;, RawError&gt;&gt; ListEventsAsResult(ListEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6068,6 +8499,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Events.ListSubscriptionEventsAsResult(new ListSubscriptionEventsRequest
+{
+    SubscriptionId = 1,
+    Page = 1,
+    PerPage = 50,
+    Filter = [EventKey.CustomFieldValueChange, EventKey.PaymentSuccess],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<EventResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6086,6 +8544,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[EventResponse](src/MaxioAdvancedBilling/Models/EventResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;EventResponse&gt;, RawError&gt;&gt; ListSubscriptionEventsAsResult(ListSubscriptionEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6150,6 +8610,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Events.ReadEventsCountAsResult(new ReadEventsCountRequest
+{
+    Page = 1,
+    PerPage = 50,
+    Filter = [EventKey.CustomFieldValueChange, EventKey.PaymentSuccess],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6168,6 +8654,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CountResponse](src/MaxioAdvancedBilling/Models/CountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CountResponse, RawError&gt;&gt; ReadEventsCountAsResult(ReadEventsCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6228,6 +8716,34 @@ catch (ApiException<BulkCreateSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventsBasedBillingSegments.BulkCreateSegmentsAsResult(new BulkCreateSegmentsRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6246,6 +8762,8 @@ catch (ApiException<BulkCreateSegmentsError> ex)
 **OnSuccess**: <code>[ListSegmentsResponse](src/MaxioAdvancedBilling/Models/ListSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[BulkCreateSegmentsError](src/MaxioAdvancedBilling/Errors/BulkCreateSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSegmentsResponse, BulkCreateSegmentsError&gt;&gt; BulkCreateSegmentsAsResult(BulkCreateSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6302,6 +8820,34 @@ catch (ApiException<BulkUpdateSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventsBasedBillingSegments.BulkUpdateSegmentsAsResult(new BulkUpdateSegmentsRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6320,6 +8866,8 @@ catch (ApiException<BulkUpdateSegmentsError> ex)
 **OnSuccess**: <code>[ListSegmentsResponse](src/MaxioAdvancedBilling/Models/ListSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[BulkUpdateSegmentsError](src/MaxioAdvancedBilling/Errors/BulkUpdateSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSegmentsResponse, BulkUpdateSegmentsError&gt;&gt; BulkUpdateSegmentsAsResult(BulkUpdateSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6387,6 +8935,47 @@ catch (ApiException<CreateSegmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventsBasedBillingSegments.CreateSegmentAsResult(new CreateSegmentOperationRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+    Body = new CreateSegmentRequest
+    {
+        Segment = new CreateSegment
+        {
+            SegmentProperty1Value = "France",
+            SegmentProperty2Value = "Spain",
+            PricingScheme = PricingScheme.Volume,
+            Prices = [
+                new CreateOrUpdateSegmentPrice { StartingQuantity = 1, EndingQuantity = 10000, UnitPrice = 0.19d },
+                new CreateOrUpdateSegmentPrice { StartingQuantity = 10001, UnitPrice = 0.09d },
+            ],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SegmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6405,6 +8994,8 @@ catch (ApiException<CreateSegmentError> ex)
 **OnSuccess**: <code>[SegmentResponse](src/MaxioAdvancedBilling/Models/SegmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateSegmentError](src/MaxioAdvancedBilling/Errors/CreateSegmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SegmentResponse, CreateSegmentError&gt;&gt; CreateSegmentAsResult(CreateSegmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6459,6 +9050,31 @@ catch (ApiException<DeleteSegmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventsBasedBillingSegments.DeleteSegmentAsResult(new DeleteSegmentRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+    Id = 1.5d,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6477,6 +9093,8 @@ catch (ApiException<DeleteSegmentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteSegmentError](src/MaxioAdvancedBilling/Errors/DeleteSegmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSegmentError&gt;&gt; DeleteSegmentAsResult(DeleteSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6536,6 +9154,37 @@ catch (ApiException<ListSegmentsForPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventsBasedBillingSegments.ListSegmentsForPricePointAsResult(
+    new ListSegmentsForPricePointRequest
+    {
+        ComponentId = "some example string",
+        PricePointId = "some example string",
+        Page = 1,
+        PerPage = 50,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6554,6 +9203,8 @@ catch (ApiException<ListSegmentsForPricePointError> ex)
 **OnSuccess**: <code>[ListSegmentsResponse](src/MaxioAdvancedBilling/Models/ListSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListSegmentsForPricePointError](src/MaxioAdvancedBilling/Errors/ListSegmentsForPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSegmentsResponse, ListSegmentsForPricePointError&gt;&gt; ListSegmentsForPricePointAsResult(ListSegmentsForPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6609,6 +9260,35 @@ catch (ApiException<UpdateSegmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventsBasedBillingSegments.UpdateSegmentAsResult(new UpdateSegmentOperationRequest
+{
+    ComponentId = "some example string",
+    PricePointId = "some example string",
+    Id = 1.5d,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SegmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6627,6 +9307,8 @@ catch (ApiException<UpdateSegmentError> ex)
 **OnSuccess**: <code>[SegmentResponse](src/MaxioAdvancedBilling/Models/SegmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateSegmentError](src/MaxioAdvancedBilling/Errors/UpdateSegmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SegmentResponse, UpdateSegmentError&gt;&gt; UpdateSegmentAsResult(UpdateSegmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6680,6 +9362,26 @@ catch (ApiException<ArchiveFeatureTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FeatureTemplates.ArchiveFeatureTemplateAsResult(new ArchiveFeatureTemplateRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6698,6 +9400,8 @@ catch (ApiException<ArchiveFeatureTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveFeatureTemplateError](src/MaxioAdvancedBilling/Errors/ArchiveFeatureTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ArchiveFeatureTemplateError&gt;&gt; ArchiveFeatureTemplateAsResult(ArchiveFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6752,6 +9456,36 @@ catch (ApiException<CreateFeatureTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FeatureTemplates.CreateFeatureTemplateAsResult(new CreateFeatureTemplateOperationRequest
+{
+    Body = new CreateFeatureTemplateRequest
+    {
+        Feature = new Feature { Key = "sso", Name = "Single Sign-On", Kind = FeatureKind.AccessRight },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6770,6 +9504,8 @@ catch (ApiException<CreateFeatureTemplateError> ex)
 **OnSuccess**: <code>[FeatureTemplateResponse](src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateFeatureTemplateError](src/MaxioAdvancedBilling/Errors/CreateFeatureTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureTemplateResponse, CreateFeatureTemplateError&gt;&gt; CreateFeatureTemplateAsResult(CreateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6824,6 +9560,34 @@ catch (ApiException<ListFeatureTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FeatureTemplates.ListFeatureTemplatesAsResult(new ListFeatureTemplatesRequest
+{
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureTemplatesListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6842,6 +9606,8 @@ catch (ApiException<ListFeatureTemplatesError> ex)
 **OnSuccess**: <code>[FeatureTemplatesListResponse](src/MaxioAdvancedBilling/Models/FeatureTemplatesListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListFeatureTemplatesError](src/MaxioAdvancedBilling/Errors/ListFeatureTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureTemplatesListResponse, ListFeatureTemplatesError&gt;&gt; ListFeatureTemplatesAsResult(ListFeatureTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6890,6 +9656,30 @@ catch (ApiException<ReadFeatureTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FeatureTemplates.ReadFeatureTemplateAsResult(new ReadFeatureTemplateRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6908,6 +9698,8 @@ catch (ApiException<ReadFeatureTemplateError> ex)
 **OnSuccess**: <code>[FeatureTemplateResponse](src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadFeatureTemplateError](src/MaxioAdvancedBilling/Errors/ReadFeatureTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureTemplateResponse, ReadFeatureTemplateError&gt;&gt; ReadFeatureTemplateAsResult(ReadFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6956,6 +9748,30 @@ catch (ApiException<RestoreFeatureTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FeatureTemplates.RestoreFeatureTemplateAsResult(new RestoreFeatureTemplateRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6974,6 +9790,8 @@ catch (ApiException<RestoreFeatureTemplateError> ex)
 **OnSuccess**: <code>[FeatureTemplateResponse](src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RestoreFeatureTemplateError](src/MaxioAdvancedBilling/Errors/RestoreFeatureTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureTemplateResponse, RestoreFeatureTemplateError&gt;&gt; RestoreFeatureTemplateAsResult(RestoreFeatureTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7027,6 +9845,33 @@ catch (ApiException<UpdateFeatureTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FeatureTemplates.UpdateFeatureTemplateAsResult(new UpdateFeatureTemplateOperationRequest
+{
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7045,6 +9890,8 @@ catch (ApiException<UpdateFeatureTemplateError> ex)
 **OnSuccess**: <code>[FeatureTemplateResponse](src/MaxioAdvancedBilling/Models/FeatureTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateFeatureTemplateError](src/MaxioAdvancedBilling/Errors/UpdateFeatureTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureTemplateResponse, UpdateFeatureTemplateError&gt;&gt; UpdateFeatureTemplateAsResult(UpdateFeatureTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7115,6 +9962,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Insights.ListMrrMovementsAsResult(new ListMrrMovementsRequest { Page = 1, PerPage = 20 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMrrResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7133,6 +10001,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListMrrResponse](src/MaxioAdvancedBilling/Models/ListMrrResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMrrResponse, RawError&gt;&gt; ListMrrMovementsAsResult(ListMrrMovementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7187,6 +10057,36 @@ catch (ApiException<ListMrrPerSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Insights.ListMrrPerSubscriptionAsResult(new ListMrrPerSubscriptionRequest
+{
+    AtTime = "at_time=2022-01-10T10:00:00-05:00",
+    Page = 1,
+    PerPage = 50,
+    Direction = Direction.Desc,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionMrrResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionsMrrErrorResponseListMrrPerSubscription(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionsMrrErrorResponseListMrrPerSubscription
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7205,6 +10105,8 @@ catch (ApiException<ListMrrPerSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionMrrResponse](src/MaxioAdvancedBilling/Models/SubscriptionMrrResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListMrrPerSubscriptionError](src/MaxioAdvancedBilling/Errors/ListMrrPerSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionMrrResponse, ListMrrPerSubscriptionError&gt;&gt; ListMrrPerSubscriptionAsResult(ListMrrPerSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7250,6 +10152,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Insights.ReadMrrAsResult(new ReadMrrRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MrrResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7268,6 +10191,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[MrrResponse](src/MaxioAdvancedBilling/Models/MrrResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MrrResponse, RawError&gt;&gt; ReadMrrAsResult(ReadMrrRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7321,6 +10246,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Insights.ReadSiteStatsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SiteSummary
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -7329,6 +10275,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SiteSummary](src/MaxioAdvancedBilling/Models/SiteSummary.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SiteSummary, RawError&gt;&gt; ReadSiteStatsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7569,6 +10517,40 @@ catch (ApiException<CreateInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.CreateInvoiceAsResult(new CreateInvoiceOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new CreateInvoiceRequest
+    {
+        Invoice = new CreateInvoice
+        {
+            LineItems = [new CreateInvoiceItem { Title = "A Product", Quantity = 12d, UnitPrice = "150.00" }],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InvoiceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7587,6 +10569,8 @@ catch (ApiException<CreateInvoiceError> ex)
 **OnSuccess**: <code>[InvoiceResponse](src/MaxioAdvancedBilling/Models/InvoiceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateInvoiceError](src/MaxioAdvancedBilling/Errors/CreateInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InvoiceResponse, CreateInvoiceError&gt;&gt; CreateInvoiceAsResult(CreateInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7638,6 +10622,30 @@ catch (ApiException<DeleteInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.DeleteInvoiceAsResult(new DeleteInvoiceRequest
+{
+    SubscriptionId = 1,
+    Uid = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7656,6 +10664,8 @@ catch (ApiException<DeleteInvoiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteInvoiceError](src/MaxioAdvancedBilling/Errors/DeleteInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteInvoiceError&gt;&gt; DeleteInvoiceAsResult(DeleteInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7713,6 +10723,33 @@ catch (ApiException<IssueInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.IssueInvoiceAsResult(new IssueInvoiceOperationRequest
+{
+    Uid = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7731,6 +10768,8 @@ catch (ApiException<IssueInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[IssueInvoiceError](src/MaxioAdvancedBilling/Errors/IssueInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, IssueInvoiceError&gt;&gt; IssueInvoiceAsResult(IssueInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7781,6 +10820,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ListConsolidatedInvoiceSegmentsAsResult(new ListConsolidatedInvoiceSegmentsRequest
+{
+    InvoiceUid = "some example string",
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ConsolidatedInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7799,6 +10864,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ConsolidatedInvoice](src/MaxioAdvancedBilling/Models/ConsolidatedInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ConsolidatedInvoice, RawError&gt;&gt; ListConsolidatedInvoiceSegmentsAsResult(ListConsolidatedInvoiceSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7851,6 +10918,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ListCreditNotesAsResult(new ListCreditNotesRequest
+{
+    DateField = CreditNoteDateField.IssueDate,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCreditNotesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7869,6 +10962,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListCreditNotesResponse](src/MaxioAdvancedBilling/Models/ListCreditNotesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCreditNotesResponse, RawError&gt;&gt; ListCreditNotesAsResult(ListCreditNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7937,6 +11032,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ListInvoiceEventsAsResult(new ListInvoiceEventsRequest { Page = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInvoiceEventsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7955,6 +11071,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListInvoiceEventsResponse](src/MaxioAdvancedBilling/Models/ListInvoiceEventsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInvoiceEventsResponse, RawError&gt;&gt; ListInvoiceEventsAsResult(ListInvoiceEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8009,6 +11127,36 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ListInvoicesAsResult(new ListInvoicesRequest
+{
+    Page = 1,
+    PerPage = 50,
+    DateField = InvoiceDateField.IssueDate,
+    CustomerIds = [1, 2, 3],
+    Number = ["1234", "1235"],
+    ProductIds = [23, 34],
+    Sort = InvoiceSortField.TotalAmount,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInvoicesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8027,6 +11175,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListInvoicesResponse](src/MaxioAdvancedBilling/Models/ListInvoicesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInvoicesResponse, RawError&gt;&gt; ListInvoicesAsResult(ListInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8080,6 +11230,31 @@ catch (ApiException<PreviewCustomerInformationChangesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.PreviewCustomerInformationChangesAsResult(
+    new PreviewCustomerInformationChangesRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerChangesPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8098,6 +11273,8 @@ catch (ApiException<PreviewCustomerInformationChangesError> ex)
 **OnSuccess**: <code>[CustomerChangesPreviewResponse](src/MaxioAdvancedBilling/Models/CustomerChangesPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewCustomerInformationChangesError](src/MaxioAdvancedBilling/Errors/PreviewCustomerInformationChangesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerChangesPreviewResponse, PreviewCustomerInformationChangesError&gt;&gt; PreviewCustomerInformationChangesAsResult(PreviewCustomerInformationChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8143,6 +11320,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ReadCreditNoteAsResult(new ReadCreditNoteRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreditNote
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8161,6 +11359,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreditNote](src/MaxioAdvancedBilling/Models/CreditNote.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreditNote, RawError&gt;&gt; ReadCreditNoteAsResult(ReadCreditNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8218,6 +11418,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ReadInvoiceAsResult(new ReadInvoiceRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8236,6 +11457,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, RawError&gt;&gt; ReadInvoiceAsResult(ReadInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8297,6 +11520,43 @@ catch (ApiException<RecordPaymentForInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.RecordPaymentForInvoiceAsResult(new RecordPaymentForInvoiceRequest
+{
+    Uid = "some example string",
+    Body = new CreateInvoicePaymentRequest
+    {
+        Payment = new CreateInvoicePayment
+        {
+            Amount = 124.33d,
+            Memo = "for John Smith",
+            Method = InvoicePaymentMethodType.Check,
+            Details = "#0102",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8315,6 +11575,8 @@ catch (ApiException<RecordPaymentForInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RecordPaymentForInvoiceError](src/MaxioAdvancedBilling/Errors/RecordPaymentForInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, RecordPaymentForInvoiceError&gt;&gt; RecordPaymentForInvoiceAsResult(RecordPaymentForInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8383,6 +11645,46 @@ catch (ApiException<RecordPaymentForMultipleInvoicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.RecordPaymentForMultipleInvoicesAsResult(new RecordPaymentForMultipleInvoicesRequest
+{
+    Body = new CreateMultiInvoicePaymentRequest
+    {
+        Payment = new CreateMultiInvoicePayment
+        {
+            Memo = "to pay the bills",
+            Details = "check number 8675309",
+            Method = InvoicePaymentMethodType.Check,
+            Amount = "100.00",
+            Applications = [
+                new CreateInvoicePaymentApplication { InvoiceUid = "inv_8gk5bwkct3gqt", Amount = "50.00" },
+                new CreateInvoicePaymentApplication { InvoiceUid = "inv_7bc6bwkct3lyt", Amount = "50.00" },
+            ],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MultiInvoicePaymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8401,6 +11703,8 @@ catch (ApiException<RecordPaymentForMultipleInvoicesError> ex)
 **OnSuccess**: <code>[MultiInvoicePaymentResponse](src/MaxioAdvancedBilling/Models/MultiInvoicePaymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RecordPaymentForMultipleInvoicesError](src/MaxioAdvancedBilling/Errors/RecordPaymentForMultipleInvoicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MultiInvoicePaymentResponse, RecordPaymentForMultipleInvoicesError&gt;&gt; RecordPaymentForMultipleInvoicesAsResult(RecordPaymentForMultipleInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8468,6 +11772,43 @@ catch (ApiException<RecordPaymentForSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.RecordPaymentForSubscriptionAsResult(new RecordPaymentForSubscriptionRequest
+{
+    SubscriptionId = 1,
+    Body = new RecordPaymentRequest
+    {
+        Payment = new CreatePayment
+        {
+            Amount = "10.0",
+            Memo = "to pay the bills",
+            PaymentDetails = "check number 8675309",
+            PaymentMethod = InvoicePaymentMethodType.Check,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordPaymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8486,6 +11827,8 @@ catch (ApiException<RecordPaymentForSubscriptionError> ex)
 **OnSuccess**: <code>[RecordPaymentResponse](src/MaxioAdvancedBilling/Models/RecordPaymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RecordPaymentForSubscriptionError](src/MaxioAdvancedBilling/Errors/RecordPaymentForSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordPaymentResponse, RecordPaymentForSubscriptionError&gt;&gt; RecordPaymentForSubscriptionAsResult(RecordPaymentForSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8555,6 +11898,45 @@ catch (ApiException<RefundInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.RefundInvoiceAsResult(new RefundInvoiceOperationRequest
+{
+    Uid = "some example string",
+    Body = new RefundInvoiceRequest
+    {
+        Refund = new RefundInvoice
+        {
+            Amount = "100.00",
+            Memo = "Refund for Basic Plan renewal",
+            PaymentId = 12345,
+            External = false,
+            ApplyCredit = false,
+            VoidInvoice = true,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8573,6 +11955,8 @@ catch (ApiException<RefundInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RefundInvoiceError](src/MaxioAdvancedBilling/Errors/RefundInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, RefundInvoiceError&gt;&gt; RefundInvoiceAsResult(RefundInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8632,6 +12016,30 @@ catch (ApiException<ReopenInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.ReopenInvoiceAsResult(new ReopenInvoiceRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetObject(out var payload))
+    {
+        // TODO: Handle 'payload' of type object?
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8650,6 +12058,8 @@ catch (ApiException<ReopenInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReopenInvoiceError](src/MaxioAdvancedBilling/Errors/ReopenInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, ReopenInvoiceError&gt;&gt; ReopenInvoiceAsResult(ReopenInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8712,6 +12122,35 @@ catch (ApiException<SendInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.SendInvoiceAsResult(new SendInvoiceOperationRequest
+{
+    Uid = "some example string",
+    Body = new SendInvoiceRequest
+    {
+        RecipientEmails = ["user0@example.com"],
+        CcRecipientEmails = ["user1@example.com"],
+        BccRecipientEmails = ["user2@example.com"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8730,6 +12169,8 @@ catch (ApiException<SendInvoiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[SendInvoiceError](src/MaxioAdvancedBilling/Errors/SendInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SendInvoiceError&gt;&gt; SendInvoiceAsResult(SendInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8783,6 +12224,33 @@ catch (ApiException<UpdateCustomerInformationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.UpdateCustomerInformationAsResult(new UpdateCustomerInformationRequest
+{
+    Uid = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8801,6 +12269,8 @@ catch (ApiException<UpdateCustomerInformationError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateCustomerInformationError](src/MaxioAdvancedBilling/Errors/UpdateCustomerInformationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, UpdateCustomerInformationError&gt;&gt; UpdateCustomerInformationAsResult(UpdateCustomerInformationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8894,6 +12364,35 @@ catch (ApiException<UpdateInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.UpdateInvoiceAsResult(new UpdateInvoiceOperationRequest
+{
+    SubscriptionId = 1,
+    Uid = "some example string",
+    Body = new UpdateInvoiceRequest { Invoice = new UpdateInvoice { NetTerms = 30, Memo = "Updated memo" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InvoiceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8912,6 +12411,8 @@ catch (ApiException<UpdateInvoiceError> ex)
 **OnSuccess**: <code>[InvoiceResponse](src/MaxioAdvancedBilling/Models/InvoiceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateInvoiceError](src/MaxioAdvancedBilling/Errors/UpdateInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InvoiceResponse, UpdateInvoiceError&gt;&gt; UpdateInvoiceAsResult(UpdateInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8964,6 +12465,34 @@ catch (ApiException<VoidInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invoices.VoidInvoiceAsResult(new VoidInvoiceOperationRequest
+{
+    Uid = "some example string",
+    Body = new VoidInvoiceRequest { Void = new VoidInvoice { Reason = "Duplicate invoice" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Invoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetObject(out var payload))
+    {
+        // TODO: Handle 'payload' of type object?
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8982,6 +12511,8 @@ catch (ApiException<VoidInvoiceError> ex)
 **OnSuccess**: <code>[Invoice](src/MaxioAdvancedBilling/Models/Invoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[VoidInvoiceError](src/MaxioAdvancedBilling/Errors/VoidInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Invoice, VoidInvoiceError&gt;&gt; VoidInvoiceAsResult(VoidInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9030,6 +12561,23 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offers.ArchiveOfferAsResult(new ArchiveOfferRequest { OfferId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9048,6 +12596,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; ArchiveOfferAsResult(ArchiveOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9121,6 +12671,45 @@ catch (ApiException<CreateOfferError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offers.CreateOfferAsResult(new CreateOfferOperationRequest
+{
+    Body = new CreateOfferRequest
+    {
+        Offer = new CreateOffer
+        {
+            Name = "Solo",
+            Handle = "han_shot_first",
+            Description = "A Star Wars Story",
+            ProductId = 31,
+            ProductPricePointId = 102,
+            Components = [new CreateOfferComponent { ComponentId = 24, StartingQuantity = 1 }],
+            Coupons = ["DEF456"],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OfferResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9139,6 +12728,8 @@ catch (ApiException<CreateOfferError> ex)
 **OnSuccess**: <code>[OfferResponse](src/MaxioAdvancedBilling/Models/OfferResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateOfferError](src/MaxioAdvancedBilling/Errors/CreateOfferError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OfferResponse, CreateOfferError&gt;&gt; CreateOfferAsResult(CreateOfferOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9192,6 +12783,35 @@ catch (ApiException<ListOffersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offers.ListOffersAsResult(new ListOffersRequest
+{
+    Page = 1,
+    PerPage = 50,
+    IncludeArchived = true,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListOffersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9210,6 +12830,8 @@ catch (ApiException<ListOffersError> ex)
 **OnSuccess**: <code>[ListOffersResponse](src/MaxioAdvancedBilling/Models/ListOffersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListOffersError](src/MaxioAdvancedBilling/Errors/ListOffersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListOffersResponse, ListOffersError&gt;&gt; ListOffersAsResult(ListOffersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9255,6 +12877,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offers.ReadOfferAsResult(new ReadOfferRequest { OfferId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OfferResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9273,6 +12916,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[OfferResponse](src/MaxioAdvancedBilling/Models/OfferResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OfferResponse, RawError&gt;&gt; ReadOfferAsResult(ReadOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9317,6 +12962,23 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offers.UnarchiveOfferAsResult(new UnarchiveOfferRequest { OfferId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9335,6 +12997,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; UnarchiveOfferAsResult(UnarchiveOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9390,6 +13054,31 @@ catch (ApiException<ChangeSubscriptionDefaultPaymentProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.ChangeSubscriptionDefaultPaymentProfileAsResult(
+    new ChangeSubscriptionDefaultPaymentProfileRequest { SubscriptionId = 1, PaymentProfileId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9408,6 +13097,8 @@ catch (ApiException<ChangeSubscriptionDefaultPaymentProfileError> ex)
 **OnSuccess**: <code>[PaymentProfileResponse](src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ChangeSubscriptionDefaultPaymentProfileError](src/MaxioAdvancedBilling/Errors/ChangeSubscriptionDefaultPaymentProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentProfileResponse, ChangeSubscriptionDefaultPaymentProfileError&gt;&gt; ChangeSubscriptionDefaultPaymentProfileAsResult(ChangeSubscriptionDefaultPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9461,6 +13152,31 @@ catch (ApiException<ChangeSubscriptionGroupDefaultPaymentProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.ChangeSubscriptionGroupDefaultPaymentProfileAsResult(
+    new ChangeSubscriptionGroupDefaultPaymentProfileRequest { Uid = "some example string", PaymentProfileId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9479,6 +13195,8 @@ catch (ApiException<ChangeSubscriptionGroupDefaultPaymentProfileError> ex)
 **OnSuccess**: <code>[PaymentProfileResponse](src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ChangeSubscriptionGroupDefaultPaymentProfileError](src/MaxioAdvancedBilling/Errors/ChangeSubscriptionGroupDefaultPaymentProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentProfileResponse, ChangeSubscriptionGroupDefaultPaymentProfileError&gt;&gt; ChangeSubscriptionGroupDefaultPaymentProfileAsResult(ChangeSubscriptionGroupDefaultPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9569,6 +13287,36 @@ catch (ApiException<CreatePaymentProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.CreatePaymentProfileAsResult(new CreatePaymentProfileOperationRequest
+{
+    Body = new CreatePaymentProfileRequest
+    {
+        PaymentProfile = new CreatePaymentProfile { ChargifyToken = "tok_w68qcpnftyv53jk33jv6wk3w", CustomerId = 1036 },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9587,6 +13335,8 @@ catch (ApiException<CreatePaymentProfileError> ex)
 **OnSuccess**: <code>[PaymentProfileResponse](src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreatePaymentProfileError](src/MaxioAdvancedBilling/Errors/CreatePaymentProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentProfileResponse, CreatePaymentProfileError&gt;&gt; CreatePaymentProfileAsResult(CreatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9637,6 +13387,24 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.DeleteSubscriptionGroupPaymentProfileAsResult(
+    new DeleteSubscriptionGroupPaymentProfileRequest { Uid = "some example string", PaymentProfileId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9655,6 +13423,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteSubscriptionGroupPaymentProfileAsResult(DeleteSubscriptionGroupPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9707,6 +13477,24 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.DeleteSubscriptionsPaymentProfileAsResult(
+    new DeleteSubscriptionsPaymentProfileRequest { SubscriptionId = 1, PaymentProfileId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9725,6 +13513,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteSubscriptionsPaymentProfileAsResult(DeleteSubscriptionsPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9777,6 +13567,29 @@ catch (ApiException<DeleteUnusedPaymentProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.DeleteUnusedPaymentProfileAsResult(new DeleteUnusedPaymentProfileRequest
+{
+    PaymentProfileId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9795,6 +13608,8 @@ catch (ApiException<DeleteUnusedPaymentProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteUnusedPaymentProfileError](src/MaxioAdvancedBilling/Errors/DeleteUnusedPaymentProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteUnusedPaymentProfileError&gt;&gt; DeleteUnusedPaymentProfileAsResult(DeleteUnusedPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9844,6 +13659,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.ListPaymentProfilesAsResult(new ListPaymentProfilesRequest
+{
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<PaymentProfileResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9862,6 +13702,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[PaymentProfileResponse](src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;PaymentProfileResponse&gt;, RawError&gt;&gt; ListPaymentProfilesAsResult(ListPaymentProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9917,6 +13759,33 @@ catch (ApiException<ReadOneTimeTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.ReadOneTimeTokenAsResult(new ReadOneTimeTokenRequest
+{
+    ChargifyToken = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetOneTimeTokenRequest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9935,6 +13804,8 @@ catch (ApiException<ReadOneTimeTokenError> ex)
 **OnSuccess**: <code>[GetOneTimeTokenRequest](src/MaxioAdvancedBilling/Models/GetOneTimeTokenRequest.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadOneTimeTokenError](src/MaxioAdvancedBilling/Errors/ReadOneTimeTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetOneTimeTokenRequest, ReadOneTimeTokenError&gt;&gt; ReadOneTimeTokenAsResult(ReadOneTimeTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10022,6 +13893,33 @@ catch (ApiException<ReadPaymentProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.ReadPaymentProfileAsResult(new ReadPaymentProfileRequest
+{
+    PaymentProfileId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10040,6 +13938,8 @@ catch (ApiException<ReadPaymentProfileError> ex)
 **OnSuccess**: <code>[PaymentProfileResponse](src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadPaymentProfileError](src/MaxioAdvancedBilling/Errors/ReadPaymentProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentProfileResponse, ReadPaymentProfileError&gt;&gt; ReadPaymentProfileAsResult(ReadPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10096,6 +13996,29 @@ catch (ApiException<SendRequestUpdatePaymentEmailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.SendRequestUpdatePaymentEmailAsResult(new SendRequestUpdatePaymentEmailRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10114,6 +14037,8 @@ catch (ApiException<SendRequestUpdatePaymentEmailError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[SendRequestUpdatePaymentEmailError](src/MaxioAdvancedBilling/Errors/SendRequestUpdatePaymentEmailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SendRequestUpdatePaymentEmailError&gt;&gt; SendRequestUpdatePaymentEmailAsResult(SendRequestUpdatePaymentEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10214,6 +14139,47 @@ catch (ApiException<UpdatePaymentProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.UpdatePaymentProfileAsResult(new UpdatePaymentProfileOperationRequest
+{
+    PaymentProfileId = 1,
+    Body = new UpdatePaymentProfileRequest
+    {
+        PaymentProfile = new UpdatePaymentProfile
+        {
+            FirstName = "Graham",
+            LastName = "Test",
+            BillingAddress = "456 Juniper Court",
+            BillingCity = "Boulder",
+            BillingState = "CO",
+            BillingZip = "80302",
+            BillingCountry = "US",
+            BillingAddress2 = null,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaymentProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10232,6 +14198,8 @@ catch (ApiException<UpdatePaymentProfileError> ex)
 **OnSuccess**: <code>[PaymentProfileResponse](src/MaxioAdvancedBilling/Models/PaymentProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdatePaymentProfileError](src/MaxioAdvancedBilling/Errors/UpdatePaymentProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaymentProfileResponse, UpdatePaymentProfileError&gt;&gt; UpdatePaymentProfileAsResult(UpdatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10287,6 +14255,37 @@ catch (ApiException<VerifyBankAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PaymentProfiles.VerifyBankAccountAsResult(new VerifyBankAccountRequest
+{
+    BankAccountId = 1,
+    Body = new BankAccountVerificationRequest
+    {
+        BankAccountVerification = new BankAccountVerification { Deposit1InCents = 32L, Deposit2InCents = 45L },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BankAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10305,6 +14304,8 @@ catch (ApiException<VerifyBankAccountError> ex)
 **OnSuccess**: <code>[BankAccountResponse](src/MaxioAdvancedBilling/Models/BankAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[VerifyBankAccountError](src/MaxioAdvancedBilling/Errors/VerifyBankAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BankAccountResponse, VerifyBankAccountError&gt;&gt; VerifyBankAccountAsResult(VerifyBankAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10370,6 +14371,41 @@ catch (ApiException<CreateProductFamilyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFamilies.CreateProductFamilyAsResult(new CreateProductFamilyOperationRequest
+{
+    Body = new CreateProductFamilyRequest
+    {
+        ProductFamily = new CreateProductFamily
+        {
+            Name = "Acme Projects",
+            Description = "Amazing project management tool",
+            Surcharging = false,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductFamilyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10388,6 +14424,8 @@ catch (ApiException<CreateProductFamilyError> ex)
 **OnSuccess**: <code>[ProductFamilyResponse](src/MaxioAdvancedBilling/Models/ProductFamilyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateProductFamilyError](src/MaxioAdvancedBilling/Errors/CreateProductFamilyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductFamilyResponse, CreateProductFamilyError&gt;&gt; CreateProductFamilyAsResult(CreateProductFamilyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10436,6 +14474,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFamilies.ListProductFamiliesAsResult(new ListProductFamiliesRequest
+{
+    DateField = BasicDateField.UpdatedAt,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ProductFamilyResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10454,6 +14516,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ProductFamilyResponse](src/MaxioAdvancedBilling/Models/ProductFamilyResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ProductFamilyResponse&gt;, RawError&gt;&gt; ListProductFamiliesAsResult(ListProductFamiliesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10509,6 +14573,37 @@ catch (ApiException<ListProductsForProductFamilyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFamilies.ListProductsForProductFamilyAsResult(new ListProductsForProductFamilyRequest
+{
+    ProductFamilyId = "some example string",
+    Page = 1,
+    PerPage = 50,
+    DateField = BasicDateField.UpdatedAt,
+    Include = ListProductsInclude.PrepaidProductPricePoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ProductResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetString(out var payload))
+    {
+        // TODO: Handle 'payload' of type string
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10527,6 +14622,8 @@ catch (ApiException<ListProductsForProductFamilyError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListProductsForProductFamilyError](src/MaxioAdvancedBilling/Errors/ListProductsForProductFamilyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ProductResponse&gt;, ListProductsForProductFamilyError&gt;&gt; ListProductsForProductFamilyAsResult(ListProductsForProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10574,6 +14671,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFamilies.ReadProductFamilyAsResult(new ReadProductFamilyRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductFamilyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10592,6 +14710,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductFamilyResponse](src/MaxioAdvancedBilling/Models/ProductFamilyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductFamilyResponse, RawError&gt;&gt; ReadProductFamilyAsResult(ReadProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10644,6 +14764,33 @@ catch (ApiException<CreateProductFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFeatures.CreateProductFeatureAsResult(new CreateProductFeatureRequest
+{
+    ProductId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10662,6 +14809,8 @@ catch (ApiException<CreateProductFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateProductFeatureError](src/MaxioAdvancedBilling/Errors/CreateProductFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, CreateProductFeatureError&gt;&gt; CreateProductFeatureAsResult(CreateProductFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10710,6 +14859,30 @@ catch (ApiException<ListProductFeaturesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFeatures.ListProductFeaturesAsResult(new ListProductFeaturesRequest { ProductId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemsListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10728,6 +14901,8 @@ catch (ApiException<ListProductFeaturesError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemsListResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemsListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListProductFeaturesError](src/MaxioAdvancedBilling/Errors/ListProductFeaturesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemsListResponse, ListProductFeaturesError&gt;&gt; ListProductFeaturesAsResult(ListProductFeaturesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10780,6 +14955,34 @@ catch (ApiException<ReadProductFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFeatures.ReadProductFeatureAsResult(new ReadProductFeatureRequest
+{
+    ProductId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10798,6 +15001,8 @@ catch (ApiException<ReadProductFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadProductFeatureError](src/MaxioAdvancedBilling/Errors/ReadProductFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, ReadProductFeatureError&gt;&gt; ReadProductFeatureAsResult(ReadProductFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10845,6 +15050,30 @@ catch (ApiException<RemoveProductFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFeatures.RemoveProductFeatureAsResult(new RemoveProductFeatureRequest
+{
+    ProductId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10863,6 +15092,8 @@ catch (ApiException<RemoveProductFeatureError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RemoveProductFeatureError](src/MaxioAdvancedBilling/Errors/RemoveProductFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveProductFeatureError&gt;&gt; RemoveProductFeatureAsResult(RemoveProductFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10915,6 +15146,34 @@ catch (ApiException<RestoreProductFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFeatures.RestoreProductFeatureAsResult(new RestoreProductFeatureRequest
+{
+    ProductId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10933,6 +15192,8 @@ catch (ApiException<RestoreProductFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RestoreProductFeatureError](src/MaxioAdvancedBilling/Errors/RestoreProductFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, RestoreProductFeatureError&gt;&gt; RestoreProductFeatureAsResult(RestoreProductFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10985,6 +15246,34 @@ catch (ApiException<UpdateProductFeatureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductFeatures.UpdateProductFeatureAsResult(new UpdateProductFeatureRequest
+{
+    ProductId = 1,
+    Id = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeatureCatalogItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11003,6 +15292,8 @@ catch (ApiException<UpdateProductFeatureError> ex)
 **OnSuccess**: <code>[FeatureCatalogItemResponse](src/MaxioAdvancedBilling/Models/FeatureCatalogItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateProductFeatureError](src/MaxioAdvancedBilling/Errors/UpdateProductFeatureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeatureCatalogItemResponse, UpdateProductFeatureError&gt;&gt; UpdateProductFeatureAsResult(UpdateProductFeatureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11059,6 +15350,34 @@ catch (ApiException<ArchiveProductPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.ArchiveProductPricePointAsResult(new ArchiveProductPricePointRequest
+{
+    ProductId = "some example string",
+    PricePointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11077,6 +15396,8 @@ catch (ApiException<ArchiveProductPricePointError> ex)
 **OnSuccess**: <code>[ProductPricePointResponse](src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveProductPricePointError](src/MaxioAdvancedBilling/Errors/ArchiveProductPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductPricePointResponse, ArchiveProductPricePointError&gt;&gt; ArchiveProductPricePointAsResult(ArchiveProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11166,6 +15487,71 @@ catch (ApiException<BulkCreateProductPricePointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.BulkCreateProductPricePointsAsResult(
+    new BulkCreateProductPricePointsOperationRequest
+    {
+        ProductId = 1,
+        Body = new BulkCreateProductPricePointsRequest
+        {
+            PricePoints = [
+                new CreateProductPricePoint
+                {
+                    Name = "Educational",
+                    Handle = "educational",
+                    PriceInCents = 1000L,
+                    Interval = 1,
+                    IntervalUnit = IntervalUnit.Month,
+                    TrialPriceInCents = 4900L,
+                    TrialInterval = 1,
+                    TrialIntervalUnit = IntervalUnit.Month,
+                    TrialType = TrialType.PaymentExpected,
+                    InitialChargeInCents = 120000L,
+                    InitialChargeAfterTrial = false,
+                    ExpirationInterval = 12,
+                    ExpirationIntervalUnit = ExpirationIntervalUnit.Month,
+                },
+                new CreateProductPricePoint
+                {
+                    Name = "More Educational",
+                    Handle = "more-educational",
+                    PriceInCents = 2000L,
+                    Interval = 1,
+                    IntervalUnit = IntervalUnit.Month,
+                    TrialPriceInCents = 4900L,
+                    TrialInterval = 1,
+                    TrialIntervalUnit = IntervalUnit.Month,
+                    TrialType = TrialType.PaymentExpected,
+                    InitialChargeInCents = 120000L,
+                    InitialChargeAfterTrial = false,
+                    ExpirationInterval = 12,
+                    ExpirationIntervalUnit = ExpirationIntervalUnit.Month,
+                },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BulkCreateProductPricePointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetMapOfJsonElement(out var payload))
+    {
+        // TODO: Handle 'payload' of type IReadOnlyDictionary<string, JsonElement>
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11184,6 +15570,8 @@ catch (ApiException<BulkCreateProductPricePointsError> ex)
 **OnSuccess**: <code>[BulkCreateProductPricePointsResponse](src/MaxioAdvancedBilling/Models/BulkCreateProductPricePointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[BulkCreateProductPricePointsError](src/MaxioAdvancedBilling/Errors/BulkCreateProductPricePointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BulkCreateProductPricePointsResponse, BulkCreateProductPricePointsError&gt;&gt; BulkCreateProductPricePointsAsResult(BulkCreateProductPricePointsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11248,6 +15636,42 @@ catch (ApiException<CreateProductCurrencyPricesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.CreateProductCurrencyPricesAsResult(
+    new CreateProductCurrencyPricesOperationRequest
+    {
+        ProductPricePointId = 1,
+        Body = new CreateProductCurrencyPricesRequest
+        {
+            CurrencyPrices = [
+                new CreateProductCurrencyPrice { Currency = "EUR", Price = 60, Role = CurrencyPriceRole.Baseline },
+                new CreateProductCurrencyPrice { Currency = "EUR", Price = 30, Role = CurrencyPriceRole.Trial },
+                new CreateProductCurrencyPrice { Currency = "EUR", Price = 100, Role = CurrencyPriceRole.Initial },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CurrencyPricesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11266,6 +15690,8 @@ catch (ApiException<CreateProductCurrencyPricesError> ex)
 **OnSuccess**: <code>[CurrencyPricesResponse](src/MaxioAdvancedBilling/Models/CurrencyPricesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateProductCurrencyPricesError](src/MaxioAdvancedBilling/Errors/CreateProductCurrencyPricesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CurrencyPricesResponse, CreateProductCurrencyPricesError&gt;&gt; CreateProductCurrencyPricesAsResult(CreateProductCurrencyPricesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11336,6 +15762,52 @@ catch (ApiException<CreateProductPricePointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.CreateProductPricePointAsResult(new CreateProductPricePointOperationRequest
+{
+    ProductId = "some example string",
+    Body = new CreateProductPricePointRequest
+    {
+        PricePoint = new CreateProductPricePoint
+        {
+            Name = "Educational",
+            Handle = "educational",
+            PriceInCents = 1000L,
+            Interval = 1,
+            IntervalUnit = IntervalUnit.Month,
+            TrialPriceInCents = 4900L,
+            TrialInterval = 1,
+            TrialIntervalUnit = IntervalUnit.Month,
+            TrialType = TrialType.PaymentExpected,
+            InitialChargeInCents = 120000L,
+            InitialChargeAfterTrial = false,
+            ExpirationInterval = 12,
+            ExpirationIntervalUnit = ExpirationIntervalUnit.Month,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetProductPricePointErrorResponseCreateProductPricePoint(out var payload))
+    {
+        // TODO: Handle 'payload' of type ProductPricePointErrorResponseCreateProductPricePoint
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11354,6 +15826,8 @@ catch (ApiException<CreateProductPricePointError> ex)
 **OnSuccess**: <code>[ProductPricePointResponse](src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateProductPricePointError](src/MaxioAdvancedBilling/Errors/CreateProductPricePointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductPricePointResponse, CreateProductPricePointError&gt;&gt; CreateProductPricePointAsResult(CreateProductPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11407,6 +15881,35 @@ catch (ApiException<ListAllProductPricePointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.ListAllProductPricePointsAsResult(new ListAllProductPricePointsRequest
+{
+    Include = ListProductsPricePointsInclude.CurrencyPrices,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProductPricePointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11425,6 +15928,8 @@ catch (ApiException<ListAllProductPricePointsError> ex)
 **OnSuccess**: <code>[ListProductPricePointsResponse](src/MaxioAdvancedBilling/Models/ListProductPricePointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListAllProductPricePointsError](src/MaxioAdvancedBilling/Errors/ListAllProductPricePointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProductPricePointsResponse, ListAllProductPricePointsError&gt;&gt; ListAllProductPricePointsAsResult(ListAllProductPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11475,6 +15980,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.ListProductPricePointsAsResult(new ListProductPricePointsRequest
+{
+    ProductId = "some example string",
+    Page = 1,
+    FilterType = [PricePointType.Catalog, PricePointType.Default],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProductPricePointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11493,6 +16024,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListProductPricePointsResponse](src/MaxioAdvancedBilling/Models/ListProductPricePointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProductPricePointsResponse, RawError&gt;&gt; ListProductPricePointsAsResult(ListProductPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11541,6 +16074,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.PromoteProductPricePointToDefaultAsResult(
+    new PromoteProductPricePointToDefaultRequest { ProductId = 1, PricePointId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11559,6 +16114,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductResponse, RawError&gt;&gt; PromoteProductPricePointToDefaultAsResult(PromoteProductPricePointToDefaultRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11608,6 +16165,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.ReadProductPricePointAsResult(new ReadProductPricePointRequest
+{
+    ProductId = "some example string",
+    PricePointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11626,6 +16208,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductPricePointResponse](src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductPricePointResponse, RawError&gt;&gt; ReadProductPricePointAsResult(ReadProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11675,6 +16259,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.UnarchiveProductPricePointAsResult(new UnarchiveProductPricePointRequest
+{
+    ProductId = 1,
+    PricePointId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11693,6 +16302,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductPricePointResponse](src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductPricePointResponse, RawError&gt;&gt; UnarchiveProductPricePointAsResult(UnarchiveProductPricePointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11755,6 +16366,40 @@ catch (ApiException<UpdateProductCurrencyPricesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.UpdateProductCurrencyPricesAsResult(new UpdateProductCurrencyPricesRequest
+{
+    ProductPricePointId = 1,
+    Body = new UpdateCurrencyPricesRequest
+    {
+        CurrencyPrices = [
+            new UpdateCurrencyPrice { Id = 200, Price = 15d },
+            new UpdateCurrencyPrice { Id = 201, Price = 5d },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CurrencyPricesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11773,6 +16418,8 @@ catch (ApiException<UpdateProductCurrencyPricesError> ex)
 **OnSuccess**: <code>[CurrencyPricesResponse](src/MaxioAdvancedBilling/Models/CurrencyPricesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateProductCurrencyPricesError](src/MaxioAdvancedBilling/Errors/UpdateProductCurrencyPricesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CurrencyPricesResponse, UpdateProductCurrencyPricesError&gt;&gt; UpdateProductCurrencyPricesAsResult(UpdateProductCurrencyPricesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11828,6 +16475,35 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProductPricePoints.UpdateProductPricePointAsResult(new UpdateProductPricePointOperationRequest
+{
+    ProductId = "some example string",
+    PricePointId = "some example string",
+    Body = new UpdateProductPricePointRequest
+    {
+        PricePoint = new UpdateProductPricePoint { Handle = "educational", PriceInCents = 1250L },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductPricePointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11846,6 +16522,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductPricePointResponse](src/MaxioAdvancedBilling/Models/ProductPricePointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductPricePointResponse, RawError&gt;&gt; UpdateProductPricePointAsResult(UpdateProductPricePointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11900,6 +16578,30 @@ catch (ApiException<ArchiveProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Products.ArchiveProductAsResult(new ArchiveProductRequest { ProductId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11918,6 +16620,8 @@ catch (ApiException<ArchiveProductError> ex)
 **OnSuccess**: <code>[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveProductError](src/MaxioAdvancedBilling/Errors/ArchiveProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductResponse, ArchiveProductError&gt;&gt; ArchiveProductAsResult(ArchiveProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11992,6 +16696,49 @@ catch (ApiException<CreateProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Products.CreateProductAsResult(new CreateProductRequest
+{
+    ProductFamilyId = "some example string",
+    Body = new CreateOrUpdateProductRequest
+    {
+        Product = new CreateOrUpdateProduct
+        {
+            Name = "Gold Plan",
+            Handle = "gold",
+            Description = "This is our gold plan.",
+            AccountingCode = "123",
+            RequireCreditCard = true,
+            PriceInCents = 1000L,
+            Interval = 1,
+            IntervalUnit = IntervalUnit.Month,
+            AutoCreateSignupPage = true,
+            TaxCode = "D0000000",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12010,6 +16757,8 @@ catch (ApiException<CreateProductError> ex)
 **OnSuccess**: <code>[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateProductError](src/MaxioAdvancedBilling/Errors/CreateProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductResponse, CreateProductError&gt;&gt; CreateProductAsResult(CreateProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12062,6 +16811,34 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Products.ListProductsAsResult(new ListProductsRequest
+{
+    DateField = BasicDateField.UpdatedAt,
+    Page = 1,
+    PerPage = 50,
+    IncludeArchived = true,
+    Include = ListProductsInclude.PrepaidProductPricePoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ProductResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12080,6 +16857,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ProductResponse&gt;, RawError&gt;&gt; ListProductsAsResult(ListProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12125,6 +16904,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Products.ReadProductAsResult(new ReadProductRequest { ProductId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12143,6 +16943,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductResponse, RawError&gt;&gt; ReadProductAsResult(ReadProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12191,6 +16993,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Products.ReadProductByHandleAsResult(new ReadProductByHandleRequest
+{
+    ApiHandle = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12209,6 +17035,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductResponse, RawError&gt;&gt; ReadProductByHandleAsResult(ReadProductByHandleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12265,6 +17093,30 @@ catch (ApiException<UpdateProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Products.UpdateProductAsResult(new UpdateProductRequest { ProductId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12283,6 +17135,8 @@ catch (ApiException<UpdateProductError> ex)
 **OnSuccess**: <code>[ProductResponse](src/MaxioAdvancedBilling/Models/ProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateProductError](src/MaxioAdvancedBilling/Errors/UpdateProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProductResponse, UpdateProductError&gt;&gt; UpdateProductAsResult(UpdateProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12343,6 +17197,27 @@ catch (ApiException<CreateConsolidatedProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.CreateConsolidatedProformaInvoiceAsResult(
+    new CreateConsolidatedProformaInvoiceRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12361,6 +17236,8 @@ catch (ApiException<CreateConsolidatedProformaInvoiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateConsolidatedProformaInvoiceError](src/MaxioAdvancedBilling/Errors/CreateConsolidatedProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateConsolidatedProformaInvoiceError&gt;&gt; CreateConsolidatedProformaInvoiceAsResult(CreateConsolidatedProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12418,6 +17295,33 @@ catch (ApiException<CreateProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.CreateProformaInvoiceAsResult(new CreateProformaInvoiceRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProformaInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12436,6 +17340,8 @@ catch (ApiException<CreateProformaInvoiceError> ex)
 **OnSuccess**: <code>[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateProformaInvoiceError](src/MaxioAdvancedBilling/Errors/CreateProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProformaInvoice, CreateProformaInvoiceError&gt;&gt; CreateProformaInvoiceAsResult(CreateProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12503,6 +17409,45 @@ catch (ApiException<CreateSignupProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.CreateSignupProformaInvoiceAsResult(new CreateSignupProformaInvoiceRequest
+{
+    Body = new CreateSubscriptionRequest
+    {
+        Subscription = new CreateSubscription
+        {
+            ProductHandle = "gold-product",
+            CustomerAttributes = new CustomerAttributes
+            {
+                FirstName = "Myra",
+                LastName = "Maisel",
+                Email = "mmaisel@example.com",
+            },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProformaInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetProformaBadRequestErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ProformaBadRequestErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12521,6 +17466,8 @@ catch (ApiException<CreateSignupProformaInvoiceError> ex)
 **OnSuccess**: <code>[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateSignupProformaInvoiceError](src/MaxioAdvancedBilling/Errors/CreateSignupProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProformaInvoice, CreateSignupProformaInvoiceError&gt;&gt; CreateSignupProformaInvoiceAsResult(CreateSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12583,6 +17530,39 @@ catch (ApiException<DeliverProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.DeliverProformaInvoiceAsResult(new DeliverProformaInvoiceOperationRequest
+{
+    ProformaInvoiceUid = "some example string",
+    Body = new DeliverProformaInvoiceRequest
+    {
+        RecipientEmails = ["user0@example.com"],
+        CcRecipientEmails = ["user1@example.com"],
+        BccRecipientEmails = ["user2@example.com"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProformaInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12601,6 +17581,8 @@ catch (ApiException<DeliverProformaInvoiceError> ex)
 **OnSuccess**: <code>[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeliverProformaInvoiceError](src/MaxioAdvancedBilling/Errors/DeliverProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProformaInvoice, DeliverProformaInvoiceError&gt;&gt; DeliverProformaInvoiceAsResult(DeliverProformaInvoiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12651,6 +17633,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.ListProformaInvoicesAsResult(new ListProformaInvoicesRequest
+{
+    SubscriptionId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProformaInvoicesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12669,6 +17677,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListProformaInvoicesResponse](src/MaxioAdvancedBilling/Models/ListProformaInvoicesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProformaInvoicesResponse, RawError&gt;&gt; ListProformaInvoicesAsResult(ListProformaInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12720,6 +17730,31 @@ catch (ApiException<ListSubscriptionGroupProformaInvoicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.ListSubscriptionGroupProformaInvoicesAsResult(
+    new ListSubscriptionGroupProformaInvoicesRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProformaInvoicesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12738,6 +17773,8 @@ catch (ApiException<ListSubscriptionGroupProformaInvoicesError> ex)
 **OnSuccess**: <code>[ListProformaInvoicesResponse](src/MaxioAdvancedBilling/Models/ListProformaInvoicesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionGroupProformaInvoicesError](src/MaxioAdvancedBilling/Errors/ListSubscriptionGroupProformaInvoicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProformaInvoicesResponse, ListSubscriptionGroupProformaInvoicesError&gt;&gt; ListSubscriptionGroupProformaInvoicesAsResult(ListSubscriptionGroupProformaInvoicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12795,6 +17832,33 @@ catch (ApiException<PreviewProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.PreviewProformaInvoiceAsResult(new PreviewProformaInvoiceRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProformaInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12813,6 +17877,8 @@ catch (ApiException<PreviewProformaInvoiceError> ex)
 **OnSuccess**: <code>[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewProformaInvoiceError](src/MaxioAdvancedBilling/Errors/PreviewProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProformaInvoice, PreviewProformaInvoiceError&gt;&gt; PreviewProformaInvoiceAsResult(PreviewProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12881,6 +17947,46 @@ catch (ApiException<PreviewSignupProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.PreviewSignupProformaInvoiceAsResult(new PreviewSignupProformaInvoiceRequest
+{
+    Include = CreateSignupProformaPreviewInclude.NextProformaInvoice,
+    Body = new CreateSubscriptionRequest
+    {
+        Subscription = new CreateSubscription
+        {
+            ProductHandle = "gold-plan",
+            CustomerAttributes = new CustomerAttributes
+            {
+                FirstName = "first",
+                LastName = "last",
+                Email = "flast@example.com",
+            },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SignupProformaPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetProformaBadRequestErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ProformaBadRequestErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12899,6 +18005,8 @@ catch (ApiException<PreviewSignupProformaInvoiceError> ex)
 **OnSuccess**: <code>[SignupProformaPreviewResponse](src/MaxioAdvancedBilling/Models/SignupProformaPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewSignupProformaInvoiceError](src/MaxioAdvancedBilling/Errors/PreviewSignupProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SignupProformaPreviewResponse, PreviewSignupProformaInvoiceError&gt;&gt; PreviewSignupProformaInvoiceAsResult(PreviewSignupProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12954,6 +18062,33 @@ catch (ApiException<ReadProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.ReadProformaInvoiceAsResult(new ReadProformaInvoiceRequest
+{
+    ProformaInvoiceUid = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProformaInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12972,6 +18107,8 @@ catch (ApiException<ReadProformaInvoiceError> ex)
 **OnSuccess**: <code>[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadProformaInvoiceError](src/MaxioAdvancedBilling/Errors/ReadProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProformaInvoice, ReadProformaInvoiceError&gt;&gt; ReadProformaInvoiceAsResult(ReadProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13031,6 +18168,33 @@ catch (ApiException<VoidProformaInvoiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProformaInvoices.VoidProformaInvoiceAsResult(new VoidProformaInvoiceRequest
+{
+    ProformaInvoiceUid = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProformaInvoice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13049,6 +18213,8 @@ catch (ApiException<VoidProformaInvoiceError> ex)
 **OnSuccess**: <code>[ProformaInvoice](src/MaxioAdvancedBilling/Models/ProformaInvoice.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[VoidProformaInvoiceError](src/MaxioAdvancedBilling/Errors/VoidProformaInvoiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProformaInvoice, VoidProformaInvoiceError&gt;&gt; VoidProformaInvoiceAsResult(VoidProformaInvoiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13113,6 +18279,36 @@ catch (ApiException<CreateReasonCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReasonCodes.CreateReasonCodeAsResult(new CreateReasonCodeOperationRequest
+{
+    Body = new CreateReasonCodeRequest
+    {
+        ReasonCode = new CreateReasonCode { Code = "NOTHANKYOU", Description = "No thank you!", Position = 5 },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReasonCodeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13131,6 +18327,8 @@ catch (ApiException<CreateReasonCodeError> ex)
 **OnSuccess**: <code>[ReasonCodeResponse](src/MaxioAdvancedBilling/Models/ReasonCodeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateReasonCodeError](src/MaxioAdvancedBilling/Errors/CreateReasonCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReasonCodeResponse, CreateReasonCodeError&gt;&gt; CreateReasonCodeAsResult(CreateReasonCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13179,6 +18377,30 @@ catch (ApiException<DeleteReasonCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReasonCodes.DeleteReasonCodeAsResult(new DeleteReasonCodeRequest { ReasonCodeId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OkResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13197,6 +18419,8 @@ catch (ApiException<DeleteReasonCodeError> ex)
 **OnSuccess**: <code>[OkResponse](src/MaxioAdvancedBilling/Models/OkResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteReasonCodeError](src/MaxioAdvancedBilling/Errors/DeleteReasonCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OkResponse, DeleteReasonCodeError&gt;&gt; DeleteReasonCodeAsResult(DeleteReasonCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13245,6 +18469,30 @@ catch (ApiException<ListReasonCodesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReasonCodes.ListReasonCodesAsResult(new ListReasonCodesRequest { Page = 1, PerPage = 50 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ReasonCodeResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13263,6 +18511,8 @@ catch (ApiException<ListReasonCodesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ReasonCodeResponse](src/MaxioAdvancedBilling/Models/ReasonCodeResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListReasonCodesError](src/MaxioAdvancedBilling/Errors/ListReasonCodesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ReasonCodeResponse&gt;, ListReasonCodesError&gt;&gt; ListReasonCodesAsResult(ListReasonCodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13311,6 +18561,30 @@ catch (ApiException<ReadReasonCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReasonCodes.ReadReasonCodeAsResult(new ReadReasonCodeRequest { ReasonCodeId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReasonCodeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13329,6 +18603,8 @@ catch (ApiException<ReadReasonCodeError> ex)
 **OnSuccess**: <code>[ReasonCodeResponse](src/MaxioAdvancedBilling/Models/ReasonCodeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadReasonCodeError](src/MaxioAdvancedBilling/Errors/ReadReasonCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReasonCodeResponse, ReadReasonCodeError&gt;&gt; ReadReasonCodeAsResult(ReadReasonCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13377,6 +18653,33 @@ catch (ApiException<UpdateReasonCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReasonCodes.UpdateReasonCodeAsResult(new UpdateReasonCodeOperationRequest
+{
+    ReasonCodeId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReasonCodeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13395,6 +18698,8 @@ catch (ApiException<UpdateReasonCodeError> ex)
 **OnSuccess**: <code>[ReasonCodeResponse](src/MaxioAdvancedBilling/Models/ReasonCodeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateReasonCodeError](src/MaxioAdvancedBilling/Errors/UpdateReasonCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReasonCodeResponse, UpdateReasonCodeError&gt;&gt; UpdateReasonCodeAsResult(UpdateReasonCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13452,6 +18757,33 @@ catch (ApiException<ValidateReferralCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReferralCodes.ValidateReferralCodeAsResult(new ValidateReferralCodeRequest
+{
+    Code = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReferralValidationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleStringErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleStringErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13470,6 +18802,8 @@ catch (ApiException<ValidateReferralCodeError> ex)
 **OnSuccess**: <code>[ReferralValidationResponse](src/MaxioAdvancedBilling/Models/ReferralValidationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ValidateReferralCodeError](src/MaxioAdvancedBilling/Errors/ValidateReferralCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReferralValidationResponse, ValidateReferralCodeError&gt;&gt; ValidateReferralCodeAsResult(ValidateReferralCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13531,6 +18865,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SalesCommissions.ListSalesCommissionSettingsAsResult(new ListSalesCommissionSettingsRequest
+{
+    SellerId = "some example string",
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SaleRepSettings>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13549,6 +18908,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SaleRepSettings](src/MaxioAdvancedBilling/Models/SaleRepSettings.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SaleRepSettings&gt;, RawError&gt;&gt; ListSalesCommissionSettingsAsResult(ListSalesCommissionSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13606,6 +18967,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SalesCommissions.ListSalesRepsAsResult(new ListSalesRepsRequest
+{
+    SellerId = "some example string",
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<ListSaleRepItem>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13624,6 +19010,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[ListSaleRepItem](src/MaxioAdvancedBilling/Models/ListSaleRepItem.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;ListSaleRepItem&gt;, RawError&gt;&gt; ListSalesRepsAsResult(ListSalesRepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13682,6 +19070,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SalesCommissions.ReadSalesRepAsResult(new ReadSalesRepRequest
+{
+    SellerId = "some example string",
+    SalesRepId = "some example string",
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SaleRep
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13700,6 +19114,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SaleRep](src/MaxioAdvancedBilling/Models/SaleRep.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SaleRep, RawError&gt;&gt; ReadSalesRepAsResult(ReadSalesRepRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13750,6 +19166,23 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sites.ClearSiteAsResult(new ClearSiteRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13768,6 +19201,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; ClearSiteAsResult(ClearSiteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13817,6 +19252,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sites.ListChargifyJsPublicKeysAsResult(new ListChargifyJsPublicKeysRequest
+{
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPublicKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13835,6 +19295,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListPublicKeysResponse](src/MaxioAdvancedBilling/Models/ListPublicKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPublicKeysResponse, RawError&gt;&gt; ListChargifyJsPublicKeysAsResult(ListChargifyJsPublicKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13893,6 +19355,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sites.ReadSiteAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SiteResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -13901,6 +19384,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SiteResponse](src/MaxioAdvancedBilling/Models/SiteResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SiteResponse, RawError&gt;&gt; ReadSiteAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13974,6 +19459,41 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.ActivateEventBasedComponentAsResult(
+    new ActivateEventBasedComponentRequest
+    {
+        SubscriptionId = 1,
+        ComponentId = 1,
+        Body = new ActivateEventBasedComponent
+        {
+            PricePointId = 1,
+            BillingSchedule = new BillingSchedule { InitialBillingAt = DateTimeOffset.Parse("2022-01-01T00:00:00Z") },
+            CustomPrice = new ComponentCustomPrice
+            {
+                TaxIncluded = false,
+                PricingScheme = PricingScheme.PerUnit,
+                Interval = 30,
+                IntervalUnit = IntervalUnit.Day,
+                Prices = [new Price { StartingQuantity = 1, EndingQuantity = null, UnitPrice = "5.0" }],
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13992,6 +19512,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; ActivateEventBasedComponentAsResult(ActivateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14104,6 +19626,69 @@ catch (ApiException<AllocateComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.AllocateComponentAsResult(new AllocateComponentRequest
+{
+    SubscriptionId = 1,
+    ComponentId = 1,
+    Body = new CreateAllocationRequest
+    {
+        Allocation = new CreateAllocation
+        {
+            Quantity = 10d,
+            DecimalQuantity = "10.0",
+            PreviousQuantity = 5d,
+            DecimalPreviousQuantity = "5.0",
+            Memo = "Increase seats to 10",
+            ProrationDowngradeScheme = "prorate",
+            ProrationUpgradeScheme = "full-price-attempt-capture",
+            DowngradeCredit = DowngradeCreditCreditType.Prorated,
+            UpgradeCharge = UpgradeChargeCreditType.Full,
+            AccrueCharge = false,
+            PricePointId = 789,
+            BillingSchedule = new BillingSchedule { InitialBillingAt = DateTimeOffset.Parse("2025-02-28T00:00:00Z") },
+            CustomPrice = new ComponentCustomPrice
+            {
+                TaxIncluded = false,
+                PricingScheme = PricingScheme.PerUnit,
+                Interval = 1,
+                IntervalUnit = IntervalUnit.Month,
+                ListPricePointId = 4321,
+                UseDefaultListPrice = false,
+                Prices = [
+                    new Price { StartingQuantity = 1, EndingQuantity = 25, UnitPrice = "49.00" },
+                    new Price { StartingQuantity = 26, EndingQuantity = null, UnitPrice = "39.00" },
+                ],
+                RenewPrepaidAllocation = false,
+                RolloverPrepaidRemainder = false,
+                ExpirationInterval = null,
+                ExpirationIntervalUnit = ExpirationIntervalUnit.Never,
+            },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AllocationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14122,6 +19707,8 @@ catch (ApiException<AllocateComponentError> ex)
 **OnSuccess**: <code>[AllocationResponse](src/MaxioAdvancedBilling/Models/AllocationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[AllocateComponentError](src/MaxioAdvancedBilling/Errors/AllocateComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AllocationResponse, AllocateComponentError&gt;&gt; AllocateComponentAsResult(AllocateComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14200,6 +19787,42 @@ catch (ApiException<AllocateComponentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.AllocateComponentsAsResult(new AllocateComponentsRequest
+{
+    SubscriptionId = 1,
+    Body = new AllocateComponents
+    {
+        ProrationUpgradeScheme = "prorate-attempt-capture",
+        ProrationDowngradeScheme = "no-prorate",
+        Allocations = [
+            new CreateAllocation { Quantity = 10d, ComponentId = 123, Memo = "foo" },
+            new CreateAllocation { Quantity = 5d, ComponentId = 456, Memo = "bar" },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<AllocationResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14218,6 +19841,8 @@ catch (ApiException<AllocateComponentsError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[AllocationResponse](src/MaxioAdvancedBilling/Models/AllocationResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[AllocateComponentsError](src/MaxioAdvancedBilling/Errors/AllocateComponentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;AllocationResponse&gt;, AllocateComponentsError&gt;&gt; AllocateComponentsAsResult(AllocateComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14269,6 +19894,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.BulkRecordEventsAsResult(new BulkRecordEventsRequest
+{
+    ApiHandle = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14287,6 +19932,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; BulkRecordEventsAsResult(BulkRecordEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14335,6 +19982,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.BulkResetSubscriptionComponentsPricePointsAsResult(
+    new BulkResetSubscriptionComponentsPricePointsRequest { SubscriptionId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14353,6 +20022,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, RawError&gt;&gt; BulkResetSubscriptionComponentsPricePointsAsResult(BulkResetSubscriptionComponentsPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14418,6 +20089,42 @@ catch (ApiException<BulkUpdateSubscriptionComponentsPricePointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.BulkUpdateSubscriptionComponentsPricePointsAsResult(
+    new BulkUpdateSubscriptionComponentsPricePointsRequest
+    {
+        SubscriptionId = 1,
+        Body = new BulkComponentsPricePointAssignment
+        {
+            Components = [
+                new ComponentPricePointAssignment { ComponentId = 997, PricePoint = 1022 },
+                new ComponentPricePointAssignment { ComponentId = 998, PricePoint = "wholesale-handle" },
+                new ComponentPricePointAssignment { ComponentId = 999, PricePoint = "_default" },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BulkComponentsPricePointAssignment
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints(out var payload))
+    {
+        // TODO: Handle 'payload' of type ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14436,6 +20143,8 @@ catch (ApiException<BulkUpdateSubscriptionComponentsPricePointsError> ex)
 **OnSuccess**: <code>[BulkComponentsPricePointAssignment](src/MaxioAdvancedBilling/Models/BulkComponentsPricePointAssignment.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[BulkUpdateSubscriptionComponentsPricePointsError](src/MaxioAdvancedBilling/Errors/BulkUpdateSubscriptionComponentsPricePointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BulkComponentsPricePointAssignment, BulkUpdateSubscriptionComponentsPricePointsError&gt;&gt; BulkUpdateSubscriptionComponentsPricePointsAsResult(BulkUpdateSubscriptionComponentsPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14541,6 +20250,38 @@ catch (ApiException<CreateUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.CreateUsageAsResult(new CreateUsageOperationRequest
+{
+    SubscriptionIdOrReference = "some example string",
+    ComponentId = "some example string",
+    Body = new CreateUsageRequest
+    {
+        Usage = new CreateUsage { Quantity = 1000d, PricePointId = "149416", Memo = "My memo" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UsageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14559,6 +20300,8 @@ catch (ApiException<CreateUsageError> ex)
 **OnSuccess**: <code>[UsageResponse](src/MaxioAdvancedBilling/Models/UsageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateUsageError](src/MaxioAdvancedBilling/Errors/CreateUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UsageResponse, CreateUsageError&gt;&gt; CreateUsageAsResult(CreateUsageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14607,6 +20350,24 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.DeactivateEventBasedComponentAsResult(
+    new DeactivateEventBasedComponentRequest { SubscriptionId = 1, ComponentId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14625,6 +20386,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeactivateEventBasedComponentAsResult(DeactivateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14688,6 +20451,33 @@ catch (ApiException<DeletePrepaidUsageAllocationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.DeletePrepaidUsageAllocationAsResult(
+    new DeletePrepaidUsageAllocationRequest
+    {
+        SubscriptionId = 1,
+        ComponentId = 1,
+        AllocationId = 1,
+        Body = new CreditSchemeRequest { CreditScheme = CreditScheme.None },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14706,6 +20496,8 @@ catch (ApiException<DeletePrepaidUsageAllocationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeletePrepaidUsageAllocationError](src/MaxioAdvancedBilling/Errors/DeletePrepaidUsageAllocationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePrepaidUsageAllocationError&gt;&gt; DeletePrepaidUsageAllocationAsResult(DeletePrepaidUsageAllocationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14763,6 +20555,35 @@ catch (ApiException<ListAllocationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.ListAllocationsAsResult(new ListAllocationsRequest
+{
+    SubscriptionId = 1,
+    ComponentId = 1,
+    Page = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<AllocationResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14781,6 +20602,8 @@ catch (ApiException<ListAllocationsError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[AllocationResponse](src/MaxioAdvancedBilling/Models/AllocationResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListAllocationsError](src/MaxioAdvancedBilling/Errors/ListAllocationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;AllocationResponse&gt;, ListAllocationsError&gt;&gt; ListAllocationsAsResult(ListAllocationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14839,6 +20662,37 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.ListSubscriptionComponentsAsResult(
+    new ListSubscriptionComponentsRequest
+    {
+        SubscriptionId = 1,
+        DateField = SubscriptionListDateField.UpdatedAt,
+        PricePointIds = IncludeNotNull.NotNull,
+        ProductFamilyIds = [1, 2, 3],
+        Sort = ListSubscriptionComponentsSort.UpdatedAt,
+        Include = [ListSubscriptionComponentsInclude.Subscription, ListSubscriptionComponentsInclude.HistoricUsages],
+        InUse = true,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SubscriptionComponentResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14857,6 +20711,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SubscriptionComponentResponse](src/MaxioAdvancedBilling/Models/SubscriptionComponentResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SubscriptionComponentResponse&gt;, RawError&gt;&gt; ListSubscriptionComponentsAsResult(ListSubscriptionComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14913,6 +20769,38 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.ListSubscriptionComponentsForSiteAsResult(
+    new ListSubscriptionComponentsForSiteRequest
+    {
+        Page = 1,
+        PerPage = 50,
+        Sort = ListSubscriptionComponentsSort.UpdatedAt,
+        DateField = SubscriptionListDateField.UpdatedAt,
+        SubscriptionIds = [1, 2, 3],
+        PricePointIds = IncludeNotNull.NotNull,
+        ProductFamilyIds = [1, 2, 3],
+        Include = ListSubscriptionComponentsInclude.Subscription,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSubscriptionComponentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14931,6 +20819,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListSubscriptionComponentsResponse](src/MaxioAdvancedBilling/Models/ListSubscriptionComponentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSubscriptionComponentsResponse, RawError&gt;&gt; ListSubscriptionComponentsForSiteAsResult(ListSubscriptionComponentsForSiteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14996,6 +20886,33 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.ListUsagesAsResult(new ListUsagesRequest
+{
+    SubscriptionIdOrReference = "some example string",
+    ComponentId = "some example string",
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<UsageResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15014,6 +20931,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[UsageResponse](src/MaxioAdvancedBilling/Models/UsageResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;UsageResponse&gt;, RawError&gt;&gt; ListUsagesAsResult(ListUsagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15086,6 +21005,48 @@ catch (ApiException<PreviewAllocationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.PreviewAllocationsAsResult(new PreviewAllocationsOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new PreviewAllocationsRequest
+    {
+        Allocations = [
+            new CreateAllocation
+            {
+                Quantity = 10d,
+                ComponentId = 554108,
+                Memo = "NOW",
+                ProrationDowngradeScheme = "prorate",
+                ProrationUpgradeScheme = "prorate-attempt-capture",
+                PricePointId = 325826,
+            },
+        ],
+        EffectiveProrationDate = DateTimeOffset.Parse("2023-11-01T00:00:00Z"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AllocationPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetComponentAllocationErrorPreviewAllocations(out var payload))
+    {
+        // TODO: Handle 'payload' of type ComponentAllocationErrorPreviewAllocations
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15104,6 +21065,8 @@ catch (ApiException<PreviewAllocationsError> ex)
 **OnSuccess**: <code>[AllocationPreviewResponse](src/MaxioAdvancedBilling/Models/AllocationPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewAllocationsError](src/MaxioAdvancedBilling/Errors/PreviewAllocationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AllocationPreviewResponse, PreviewAllocationsError&gt;&gt; PreviewAllocationsAsResult(PreviewAllocationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15156,6 +21119,34 @@ catch (ApiException<ReadSubscriptionComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.ReadSubscriptionComponentAsResult(new ReadSubscriptionComponentRequest
+{
+    SubscriptionId = 1,
+    ComponentId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionComponentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15174,6 +21165,8 @@ catch (ApiException<ReadSubscriptionComponentError> ex)
 **OnSuccess**: <code>[SubscriptionComponentResponse](src/MaxioAdvancedBilling/Models/SubscriptionComponentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadSubscriptionComponentError](src/MaxioAdvancedBilling/Errors/ReadSubscriptionComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionComponentResponse, ReadSubscriptionComponentError&gt;&gt; ReadSubscriptionComponentAsResult(ReadSubscriptionComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15239,6 +21232,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.RecordEventAsResult(new RecordEventRequest
+{
+    ApiHandle = "some example string",
+    Body = new EbbEvent
+    {
+        Chargify = new ChargifyEbb { Timestamp = DateTimeOffset.Parse("2020-02-27T22:45:50Z"), SubscriptionId = 1 },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15257,6 +21274,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; RecordEventAsResult(RecordEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15324,6 +21343,36 @@ catch (ApiException<UpdatePrepaidUsageAllocationExpirationDateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionComponents.UpdatePrepaidUsageAllocationExpirationDateAsResult(
+    new UpdatePrepaidUsageAllocationExpirationDateRequest
+    {
+        SubscriptionId = 1,
+        ComponentId = 1,
+        AllocationId = 1,
+        Body = new UpdateAllocationExpirationDate
+        {
+            Allocation = new AllocationExpirationDate { ExpiresAt = DateTimeOffset.Parse("2021-05-05T16:00:00Z") },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15342,6 +21391,8 @@ catch (ApiException<UpdatePrepaidUsageAllocationExpirationDateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdatePrepaidUsageAllocationExpirationDateError](src/MaxioAdvancedBilling/Errors/UpdatePrepaidUsageAllocationExpirationDateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePrepaidUsageAllocationExpirationDateError&gt;&gt; UpdatePrepaidUsageAllocationExpirationDateAsResult(UpdatePrepaidUsageAllocationExpirationDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15395,6 +21446,31 @@ catch (ApiException<CreateSubscriptionGroupPrepaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupInvoiceAccount.CreateSubscriptionGroupPrepaymentAsResult(
+    new CreateSubscriptionGroupPrepaymentRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionGroupPrepaymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15413,6 +21489,8 @@ catch (ApiException<CreateSubscriptionGroupPrepaymentError> ex)
 **OnSuccess**: <code>[SubscriptionGroupPrepaymentResponse](src/MaxioAdvancedBilling/Models/SubscriptionGroupPrepaymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionGroupPrepaymentError](src/MaxioAdvancedBilling/Errors/CreateSubscriptionGroupPrepaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionGroupPrepaymentResponse, CreateSubscriptionGroupPrepaymentError&gt;&gt; CreateSubscriptionGroupPrepaymentAsResult(CreateSubscriptionGroupPrepaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15469,6 +21547,38 @@ catch (ApiException<DeductSubscriptionGroupServiceCreditError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupInvoiceAccount.DeductSubscriptionGroupServiceCreditAsResult(
+    new DeductSubscriptionGroupServiceCreditRequest
+    {
+        Uid = "some example string",
+        Body = new DeductServiceCreditRequest
+        {
+            Deduction = new DeductServiceCredit { Amount = 10d, Memo = "Deduct from group account" },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServiceCredit
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15487,6 +21597,8 @@ catch (ApiException<DeductSubscriptionGroupServiceCreditError> ex)
 **OnSuccess**: <code>[ServiceCredit](src/MaxioAdvancedBilling/Models/ServiceCredit.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeductSubscriptionGroupServiceCreditError](src/MaxioAdvancedBilling/Errors/DeductSubscriptionGroupServiceCreditError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServiceCredit, DeductSubscriptionGroupServiceCreditError&gt;&gt; DeductSubscriptionGroupServiceCreditAsResult(DeductSubscriptionGroupServiceCreditRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15543,6 +21655,38 @@ catch (ApiException<IssueSubscriptionGroupServiceCreditError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupInvoiceAccount.IssueSubscriptionGroupServiceCreditAsResult(
+    new IssueSubscriptionGroupServiceCreditRequest
+    {
+        Uid = "some example string",
+        Body = new IssueServiceCreditRequest
+        {
+            ServiceCredit = new IssueServiceCredit { Amount = 10d, Memo = "Credit the group account" },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServiceCreditResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15561,6 +21705,8 @@ catch (ApiException<IssueSubscriptionGroupServiceCreditError> ex)
 **OnSuccess**: <code>[ServiceCreditResponse](src/MaxioAdvancedBilling/Models/ServiceCreditResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[IssueSubscriptionGroupServiceCreditError](src/MaxioAdvancedBilling/Errors/IssueSubscriptionGroupServiceCreditError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServiceCreditResponse, IssueSubscriptionGroupServiceCreditError&gt;&gt; IssueSubscriptionGroupServiceCreditAsResult(IssueSubscriptionGroupServiceCreditRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15610,6 +21756,31 @@ catch (ApiException<ListPrepaymentsForSubscriptionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupInvoiceAccount.ListPrepaymentsForSubscriptionGroupAsResult(
+    new ListPrepaymentsForSubscriptionGroupRequest { Uid = "some example string", Page = 1, PerPage = 50 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSubscriptionGroupPrepaymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15628,6 +21799,8 @@ catch (ApiException<ListPrepaymentsForSubscriptionGroupError> ex)
 **OnSuccess**: <code>[ListSubscriptionGroupPrepaymentResponse](src/MaxioAdvancedBilling/Models/ListSubscriptionGroupPrepaymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListPrepaymentsForSubscriptionGroupError](src/MaxioAdvancedBilling/Errors/ListPrepaymentsForSubscriptionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSubscriptionGroupPrepaymentResponse, ListPrepaymentsForSubscriptionGroupError&gt;&gt; ListPrepaymentsForSubscriptionGroupAsResult(ListPrepaymentsForSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15684,6 +21857,27 @@ catch (ApiException<CancelDelayedCancellationForGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupStatus.CancelDelayedCancellationForGroupAsResult(
+    new CancelDelayedCancellationForGroupRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15702,6 +21896,8 @@ catch (ApiException<CancelDelayedCancellationForGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CancelDelayedCancellationForGroupError](src/MaxioAdvancedBilling/Errors/CancelDelayedCancellationForGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelDelayedCancellationForGroupError&gt;&gt; CancelDelayedCancellationForGroupAsResult(CancelDelayedCancellationForGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15755,6 +21951,31 @@ catch (ApiException<CancelSubscriptionsInGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupStatus.CancelSubscriptionsInGroupAsResult(
+    new CancelSubscriptionsInGroupRequest
+    {
+        Uid = "some example string",
+        Body = new CancelGroupedSubscriptionsRequest { ChargeUnbilledUsage = true },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15773,6 +21994,8 @@ catch (ApiException<CancelSubscriptionsInGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CancelSubscriptionsInGroupError](src/MaxioAdvancedBilling/Errors/CancelSubscriptionsInGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelSubscriptionsInGroupError&gt;&gt; CancelSubscriptionsInGroupAsResult(CancelSubscriptionsInGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15823,6 +22046,27 @@ catch (ApiException<InitiateDelayedCancellationForGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupStatus.InitiateDelayedCancellationForGroupAsResult(
+    new InitiateDelayedCancellationForGroupRequest { Uid = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15841,6 +22085,8 @@ catch (ApiException<InitiateDelayedCancellationForGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[InitiateDelayedCancellationForGroupError](src/MaxioAdvancedBilling/Errors/InitiateDelayedCancellationForGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, InitiateDelayedCancellationForGroupError&gt;&gt; InitiateDelayedCancellationForGroupAsResult(InitiateDelayedCancellationForGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15919,6 +22165,35 @@ catch (ApiException<ReactivateSubscriptionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroupStatus.ReactivateSubscriptionGroupAsResult(
+    new ReactivateSubscriptionGroupOperationRequest
+    {
+        Uid = "some example string",
+        Body = new ReactivateSubscriptionGroupRequest { Resume = true },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReactivateSubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15937,6 +22212,8 @@ catch (ApiException<ReactivateSubscriptionGroupError> ex)
 **OnSuccess**: <code>[ReactivateSubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/ReactivateSubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReactivateSubscriptionGroupError](src/MaxioAdvancedBilling/Errors/ReactivateSubscriptionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReactivateSubscriptionGroupResponse, ReactivateSubscriptionGroupError&gt;&gt; ReactivateSubscriptionGroupAsResult(ReactivateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16009,6 +22286,38 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.AddSubscriptionToGroupAsResult(new AddSubscriptionToGroupRequest
+{
+    SubscriptionId = 1,
+    Body = new AddSubscriptionToAGroup
+    {
+        Group = new GroupSettings
+        {
+            Target = new GroupTarget { Type = GroupTargetType.Subscription, Id = 32987 },
+            Billing = new GroupBilling { Accrue = true, AlignDate = true, Prorate = true },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16027,6 +22336,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/SubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionGroupResponse, RawError&gt;&gt; AddSubscriptionToGroupAsResult(AddSubscriptionToGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16081,6 +22392,36 @@ catch (ApiException<CreateSubscriptionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.CreateSubscriptionGroupAsResult(new CreateSubscriptionGroupOperationRequest
+{
+    Body = new CreateSubscriptionGroupRequest
+    {
+        SubscriptionGroup = new CreateSubscriptionGroup { SubscriptionId = 1, MemberIds = [2, 3, 4] },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16099,6 +22440,8 @@ catch (ApiException<CreateSubscriptionGroupError> ex)
 **OnSuccess**: <code>[SubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/SubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionGroupError](src/MaxioAdvancedBilling/Errors/CreateSubscriptionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionGroupResponse, CreateSubscriptionGroupError&gt;&gt; CreateSubscriptionGroupAsResult(CreateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16151,6 +22494,33 @@ catch (ApiException<DeleteSubscriptionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.DeleteSubscriptionGroupAsResult(new DeleteSubscriptionGroupRequest
+{
+    Uid = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteSubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16169,6 +22539,8 @@ catch (ApiException<DeleteSubscriptionGroupError> ex)
 **OnSuccess**: <code>[DeleteSubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/DeleteSubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteSubscriptionGroupError](src/MaxioAdvancedBilling/Errors/DeleteSubscriptionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteSubscriptionGroupResponse, DeleteSubscriptionGroupError&gt;&gt; DeleteSubscriptionGroupAsResult(DeleteSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16222,6 +22594,33 @@ catch (ApiException<FindSubscriptionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.FindSubscriptionGroupAsResult(new FindSubscriptionGroupRequest
+{
+    SubscriptionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FullSubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16240,6 +22639,8 @@ catch (ApiException<FindSubscriptionGroupError> ex)
 **OnSuccess**: <code>[FullSubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/FullSubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[FindSubscriptionGroupError](src/MaxioAdvancedBilling/Errors/FindSubscriptionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FullSubscriptionGroupResponse, FindSubscriptionGroupError&gt;&gt; FindSubscriptionGroupAsResult(FindSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16294,6 +22695,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.ListSubscriptionGroupsAsResult(new ListSubscriptionGroupsRequest
+{
+    Page = 1,
+    PerPage = 50,
+    Include = [SubscriptionGroupsListInclude.AccountBalances],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSubscriptionGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16312,6 +22739,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListSubscriptionGroupsResponse](src/MaxioAdvancedBilling/Models/ListSubscriptionGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSubscriptionGroupsResponse, RawError&gt;&gt; ListSubscriptionGroupsAsResult(ListSubscriptionGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16365,6 +22794,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.ReadSubscriptionGroupAsResult(new ReadSubscriptionGroupRequest
+{
+    Uid = "some example string",
+    Include = [SubscriptionGroupInclude.CurrentBillingAmountInCents],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FullSubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16383,6 +22837,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[FullSubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/FullSubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FullSubscriptionGroupResponse, RawError&gt;&gt; ReadSubscriptionGroupAsResult(ReadSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16433,6 +22889,29 @@ catch (ApiException<RemoveSubscriptionFromGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.RemoveSubscriptionFromGroupAsResult(new RemoveSubscriptionFromGroupRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16451,6 +22930,8 @@ catch (ApiException<RemoveSubscriptionFromGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RemoveSubscriptionFromGroupError](src/MaxioAdvancedBilling/Errors/RemoveSubscriptionFromGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveSubscriptionFromGroupError&gt;&gt; RemoveSubscriptionFromGroupAsResult(RemoveSubscriptionFromGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16524,6 +23005,45 @@ catch (ApiException<SignupWithSubscriptionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.SignupWithSubscriptionGroupAsResult(new SignupWithSubscriptionGroupRequest
+{
+    Body = new SubscriptionGroupSignupRequest
+    {
+        SubscriptionGroup = new SubscriptionGroupSignup
+        {
+            PaymentProfileId = 123,
+            PayerId = 123,
+            Subscriptions = [
+                new SubscriptionGroupSignupItem { ProductId = 11, Primary = true },
+                new SubscriptionGroupSignupItem { ProductId = 12 },
+                new SubscriptionGroupSignupItem { ProductId = 13 },
+            ],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionGroupSignupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16542,6 +23062,8 @@ catch (ApiException<SignupWithSubscriptionGroupError> ex)
 **OnSuccess**: <code>[SubscriptionGroupSignupResponse](src/MaxioAdvancedBilling/Models/SubscriptionGroupSignupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[SignupWithSubscriptionGroupError](src/MaxioAdvancedBilling/Errors/SignupWithSubscriptionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionGroupSignupResponse, SignupWithSubscriptionGroupError&gt;&gt; SignupWithSubscriptionGroupAsResult(SignupWithSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16599,6 +23121,38 @@ catch (ApiException<UpdateSubscriptionGroupMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionGroups.UpdateSubscriptionGroupMembersAsResult(
+    new UpdateSubscriptionGroupMembersRequest
+    {
+        Uid = "some example string",
+        Body = new UpdateSubscriptionGroupRequest
+        {
+            SubscriptionGroup = new UpdateSubscriptionGroup { MemberIds = [1, 2, 3] },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16617,6 +23171,8 @@ catch (ApiException<UpdateSubscriptionGroupMembersError> ex)
 **OnSuccess**: <code>[SubscriptionGroupResponse](src/MaxioAdvancedBilling/Models/SubscriptionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateSubscriptionGroupMembersError](src/MaxioAdvancedBilling/Errors/UpdateSubscriptionGroupMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionGroupResponse, UpdateSubscriptionGroupMembersError&gt;&gt; UpdateSubscriptionGroupMembersAsResult(UpdateSubscriptionGroupMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16694,6 +23250,43 @@ catch (ApiException<CreatePrepaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.CreatePrepaymentAsResult(new CreatePrepaymentOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new CreatePrepaymentRequest
+    {
+        Prepayment = new CreatePrepayment
+        {
+            Amount = 100d,
+            Details = "John Doe signup for $100",
+            Memo = "Signup for $100",
+            Method = CreatePrepaymentMethod.Check,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePrepaymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCreatePrepaymentErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type CreatePrepaymentErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16712,6 +23305,8 @@ catch (ApiException<CreatePrepaymentError> ex)
 **OnSuccess**: <code>[CreatePrepaymentResponse](src/MaxioAdvancedBilling/Models/CreatePrepaymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreatePrepaymentError](src/MaxioAdvancedBilling/Errors/CreatePrepaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePrepaymentResponse, CreatePrepaymentError&gt;&gt; CreatePrepaymentAsResult(CreatePrepaymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16766,6 +23361,30 @@ catch (ApiException<DeductServiceCreditError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.DeductServiceCreditAsResult(new DeductServiceCreditOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new DeductServiceCreditRequest { Deduction = new DeductServiceCredit { Amount = "1", Memo = "Deduction" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetDeductServiceCreditErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type DeductServiceCreditErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16784,6 +23403,8 @@ catch (ApiException<DeductServiceCreditError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeductServiceCreditError](src/MaxioAdvancedBilling/Errors/DeductServiceCreditError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeductServiceCreditError&gt;&gt; DeductServiceCreditAsResult(DeductServiceCreditOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16836,6 +23457,34 @@ catch (ApiException<IssueServiceCreditError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.IssueServiceCreditAsResult(new IssueServiceCreditOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new IssueServiceCreditRequest { ServiceCredit = new IssueServiceCredit { Amount = "1" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ServiceCredit
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIssueServiceCreditErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type IssueServiceCreditErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16854,6 +23503,8 @@ catch (ApiException<IssueServiceCreditError> ex)
 **OnSuccess**: <code>[ServiceCredit](src/MaxioAdvancedBilling/Models/ServiceCredit.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[IssueServiceCreditError](src/MaxioAdvancedBilling/Errors/IssueServiceCreditError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ServiceCredit, IssueServiceCreditError&gt;&gt; IssueServiceCreditAsResult(IssueServiceCreditOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16907,6 +23558,35 @@ catch (ApiException<ListPrepaymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.ListPrepaymentsAsResult(new ListPrepaymentsRequest
+{
+    SubscriptionId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PrepaymentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16925,6 +23605,8 @@ catch (ApiException<ListPrepaymentsError> ex)
 **OnSuccess**: <code>[PrepaymentsResponse](src/MaxioAdvancedBilling/Models/PrepaymentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListPrepaymentsError](src/MaxioAdvancedBilling/Errors/ListPrepaymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PrepaymentsResponse, ListPrepaymentsError&gt;&gt; ListPrepaymentsAsResult(ListPrepaymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16978,6 +23660,35 @@ catch (ApiException<ListServiceCreditsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.ListServiceCreditsAsResult(new ListServiceCreditsRequest
+{
+    SubscriptionId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceCreditsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16996,6 +23707,8 @@ catch (ApiException<ListServiceCreditsError> ex)
 **OnSuccess**: <code>[ListServiceCreditsResponse](src/MaxioAdvancedBilling/Models/ListServiceCreditsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListServiceCreditsError](src/MaxioAdvancedBilling/Errors/ListServiceCreditsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceCreditsResponse, ListServiceCreditsError&gt;&gt; ListServiceCreditsAsResult(ListServiceCreditsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17044,6 +23757,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.ReadAccountBalancesAsResult(new ReadAccountBalancesRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccountBalances
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17062,6 +23799,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[AccountBalances](src/MaxioAdvancedBilling/Models/AccountBalances.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccountBalances, RawError&gt;&gt; ReadAccountBalancesAsResult(ReadAccountBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17116,6 +23855,34 @@ catch (ApiException<RefundPrepaymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionInvoiceAccount.RefundPrepaymentAsResult(new RefundPrepaymentOperationRequest
+{
+    SubscriptionId = 1,
+    PrepaymentId = 1L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PrepaymentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRefundPrepaymentBaseErrorsResponseRefundPrepayment(out var payload))
+    {
+        // TODO: Handle 'payload' of type RefundPrepaymentBaseErrorsResponseRefundPrepayment
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17134,6 +23901,8 @@ catch (ApiException<RefundPrepaymentError> ex)
 **OnSuccess**: <code>[PrepaymentResponse](src/MaxioAdvancedBilling/Models/PrepaymentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RefundPrepaymentError](src/MaxioAdvancedBilling/Errors/RefundPrepaymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PrepaymentResponse, RefundPrepaymentError&gt;&gt; RefundPrepaymentAsResult(RefundPrepaymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17199,6 +23968,37 @@ catch (ApiException<CreateSubscriptionNoteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionNotes.CreateSubscriptionNoteAsResult(new CreateSubscriptionNoteRequest
+{
+    SubscriptionId = 1,
+    Body = new UpdateSubscriptionNoteRequest
+    {
+        Note = new UpdateSubscriptionNote { Body = "New test note.", Sticky = true },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionNoteResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17217,6 +24017,8 @@ catch (ApiException<CreateSubscriptionNoteError> ex)
 **OnSuccess**: <code>[SubscriptionNoteResponse](src/MaxioAdvancedBilling/Models/SubscriptionNoteResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionNoteError](src/MaxioAdvancedBilling/Errors/CreateSubscriptionNoteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionNoteResponse, CreateSubscriptionNoteError&gt;&gt; CreateSubscriptionNoteAsResult(CreateSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17265,6 +24067,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionNotes.DeleteSubscriptionNoteAsResult(new DeleteSubscriptionNoteRequest
+{
+    SubscriptionId = 1,
+    NoteId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17283,6 +24106,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteSubscriptionNoteAsResult(DeleteSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17336,6 +24161,35 @@ catch (ApiException<ListSubscriptionNotesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionNotes.ListSubscriptionNotesAsResult(new ListSubscriptionNotesRequest
+{
+    SubscriptionId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SubscriptionNoteResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17354,6 +24208,8 @@ catch (ApiException<ListSubscriptionNotesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SubscriptionNoteResponse](src/MaxioAdvancedBilling/Models/SubscriptionNoteResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListSubscriptionNotesError](src/MaxioAdvancedBilling/Errors/ListSubscriptionNotesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SubscriptionNoteResponse&gt;, ListSubscriptionNotesError&gt;&gt; ListSubscriptionNotesAsResult(ListSubscriptionNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17403,6 +24259,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionNotes.ReadSubscriptionNoteAsResult(new ReadSubscriptionNoteRequest
+{
+    SubscriptionId = 1,
+    NoteId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionNoteResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17421,6 +24302,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SubscriptionNoteResponse](src/MaxioAdvancedBilling/Models/SubscriptionNoteResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionNoteResponse, RawError&gt;&gt; ReadSubscriptionNoteAsResult(ReadSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17477,6 +24360,38 @@ catch (ApiException<UpdateSubscriptionNoteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionNotes.UpdateSubscriptionNoteAsResult(new UpdateSubscriptionNoteOperationRequest
+{
+    SubscriptionId = 1,
+    NoteId = 1,
+    Body = new UpdateSubscriptionNoteRequest
+    {
+        Note = new UpdateSubscriptionNote { Body = "Modified test note.", Sticky = true },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionNoteResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17495,6 +24410,8 @@ catch (ApiException<UpdateSubscriptionNoteError> ex)
 **OnSuccess**: <code>[SubscriptionNoteResponse](src/MaxioAdvancedBilling/Models/SubscriptionNoteResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateSubscriptionNoteError](src/MaxioAdvancedBilling/Errors/UpdateSubscriptionNoteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionNoteResponse, UpdateSubscriptionNoteError&gt;&gt; UpdateSubscriptionNoteAsResult(UpdateSubscriptionNoteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17581,6 +24498,44 @@ catch (ApiException<MigrateSubscriptionProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionProducts.MigrateSubscriptionProductAsResult(new MigrateSubscriptionProductRequest
+{
+    SubscriptionId = 1,
+    Body = new SubscriptionProductMigrationRequest
+    {
+        Migration = new SubscriptionProductMigration
+        {
+            ProductId = 3801242,
+            IncludeTrial = false,
+            IncludeInitialCharge = false,
+            IncludeCoupons = true,
+            PreservePeriod = true,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17599,6 +24554,8 @@ catch (ApiException<MigrateSubscriptionProductError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[MigrateSubscriptionProductError](src/MaxioAdvancedBilling/Errors/MigrateSubscriptionProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, MigrateSubscriptionProductError&gt;&gt; MigrateSubscriptionProductAsResult(MigrateSubscriptionProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17653,6 +24610,31 @@ catch (ApiException<PreviewSubscriptionProductMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionProducts.PreviewSubscriptionProductMigrationAsResult(
+    new PreviewSubscriptionProductMigrationRequest { SubscriptionId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionMigrationPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17671,6 +24653,8 @@ catch (ApiException<PreviewSubscriptionProductMigrationError> ex)
 **OnSuccess**: <code>[SubscriptionMigrationPreviewResponse](src/MaxioAdvancedBilling/Models/SubscriptionMigrationPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewSubscriptionProductMigrationError](src/MaxioAdvancedBilling/Errors/PreviewSubscriptionProductMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionMigrationPreviewResponse, PreviewSubscriptionProductMigrationError&gt;&gt; PreviewSubscriptionProductMigrationAsResult(PreviewSubscriptionProductMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17724,6 +24708,31 @@ catch (ApiException<CancelScheduledRenewalConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.CancelScheduledRenewalConfigurationAsResult(
+    new CancelScheduledRenewalConfigurationRequest { SubscriptionId = 1, Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17742,6 +24751,8 @@ catch (ApiException<CancelScheduledRenewalConfigurationError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CancelScheduledRenewalConfigurationError](src/MaxioAdvancedBilling/Errors/CancelScheduledRenewalConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, CancelScheduledRenewalConfigurationError&gt;&gt; CancelScheduledRenewalConfigurationAsResult(CancelScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17804,6 +24815,44 @@ catch (ApiException<CreateScheduledRenewalConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.CreateScheduledRenewalConfigurationAsResult(
+    new CreateScheduledRenewalConfigurationRequest
+    {
+        SubscriptionId = 1,
+        Body = new ScheduledRenewalConfigurationRequest
+        {
+            RenewalConfiguration = new ScheduledRenewalConfigurationRequestBody
+            {
+                StartsAt = DateTimeOffset.Parse("2024-12-01T00:00:00Z"),
+                EndsAt = DateTimeOffset.Parse("2025-12-01T00:00:00Z"),
+                LockInAt = DateTimeOffset.Parse("2024-11-15T00:00:00Z"),
+                ContractId = 222,
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17822,6 +24871,8 @@ catch (ApiException<CreateScheduledRenewalConfigurationError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateScheduledRenewalConfigurationError](src/MaxioAdvancedBilling/Errors/CreateScheduledRenewalConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, CreateScheduledRenewalConfigurationError&gt;&gt; CreateScheduledRenewalConfigurationAsResult(CreateScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17890,6 +24941,48 @@ catch (ApiException<CreateScheduledRenewalConfigurationItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.CreateScheduledRenewalConfigurationItemAsResult(
+    new CreateScheduledRenewalConfigurationItemRequest
+    {
+        SubscriptionId = 1,
+        ScheduledRenewalsConfigurationId = 1,
+        Body = new ScheduledRenewalConfigurationItemRequest
+        {
+            RenewalConfigurationItem = new ScheduledRenewalItemRequestBodyComponent
+            {
+                ItemId = 57,
+                Quantity = 1,
+                CustomPrice = new ScheduledRenewalComponentCustomPrice
+                {
+                    PricingScheme = PricingScheme.Stairstep,
+                    Prices = [new Price { StartingQuantity = 1, EndingQuantity = null, UnitPrice = 5d }],
+                },
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17908,6 +25001,8 @@ catch (ApiException<CreateScheduledRenewalConfigurationItemError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationItemResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateScheduledRenewalConfigurationItemError](src/MaxioAdvancedBilling/Errors/CreateScheduledRenewalConfigurationItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationItemResponse, CreateScheduledRenewalConfigurationItemError&gt;&gt; CreateScheduledRenewalConfigurationItemAsResult(CreateScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17961,6 +25056,32 @@ catch (ApiException<DeleteScheduledRenewalConfigurationItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.DeleteScheduledRenewalConfigurationItemAsResult(
+    new DeleteScheduledRenewalConfigurationItemRequest
+    {
+        SubscriptionId = 1,
+        ScheduledRenewalsConfigurationId = 1,
+        Id = 1,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17979,6 +25100,8 @@ catch (ApiException<DeleteScheduledRenewalConfigurationItemError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[DeleteScheduledRenewalConfigurationItemError](src/MaxioAdvancedBilling/Errors/DeleteScheduledRenewalConfigurationItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteScheduledRenewalConfigurationItemError&gt;&gt; DeleteScheduledRenewalConfigurationItemAsResult(DeleteScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18025,6 +25148,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.ListScheduledRenewalConfigurationsAsResult(
+    new ListScheduledRenewalConfigurationsRequest { SubscriptionId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18043,6 +25188,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationsResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationsResponse, RawError&gt;&gt; ListScheduledRenewalConfigurationsAsResult(ListScheduledRenewalConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18092,6 +25239,31 @@ catch (ApiException<LockInScheduledRenewalImmediatelyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.LockInScheduledRenewalImmediatelyAsResult(
+    new LockInScheduledRenewalImmediatelyRequest { SubscriptionId = 1, Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18110,6 +25282,8 @@ catch (ApiException<LockInScheduledRenewalImmediatelyError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[LockInScheduledRenewalImmediatelyError](src/MaxioAdvancedBilling/Errors/LockInScheduledRenewalImmediatelyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, LockInScheduledRenewalImmediatelyError&gt;&gt; LockInScheduledRenewalImmediatelyAsResult(LockInScheduledRenewalImmediatelyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18156,6 +25330,28 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.ReadScheduledRenewalConfigurationAsResult(
+    new ReadScheduledRenewalConfigurationRequest { SubscriptionId = 1, Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18174,6 +25370,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, RawError&gt;&gt; ReadScheduledRenewalConfigurationAsResult(ReadScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18228,6 +25426,36 @@ catch (ApiException<ScheduleScheduledRenewalLockInError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.ScheduleScheduledRenewalLockInAsResult(
+    new ScheduleScheduledRenewalLockInRequest
+    {
+        SubscriptionId = 1,
+        Id = 1,
+        Body = new ScheduledRenewalLockInRequest { LockInAt = DateTimeOffset.Parse("2025-11-15T00:00:00Z") },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18246,6 +25474,8 @@ catch (ApiException<ScheduleScheduledRenewalLockInError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ScheduleScheduledRenewalLockInError](src/MaxioAdvancedBilling/Errors/ScheduleScheduledRenewalLockInError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, ScheduleScheduledRenewalLockInError&gt;&gt; ScheduleScheduledRenewalLockInAsResult(ScheduleScheduledRenewalLockInRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18295,6 +25525,31 @@ catch (ApiException<UnpublishScheduledRenewalConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.UnpublishScheduledRenewalConfigurationAsResult(
+    new UnpublishScheduledRenewalConfigurationRequest { SubscriptionId = 1, Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18313,6 +25568,8 @@ catch (ApiException<UnpublishScheduledRenewalConfigurationError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UnpublishScheduledRenewalConfigurationError](src/MaxioAdvancedBilling/Errors/UnpublishScheduledRenewalConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, UnpublishScheduledRenewalConfigurationError&gt;&gt; UnpublishScheduledRenewalConfigurationAsResult(UnpublishScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18375,6 +25632,44 @@ catch (ApiException<UpdateScheduledRenewalConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.UpdateScheduledRenewalConfigurationAsResult(
+    new UpdateScheduledRenewalConfigurationRequest
+    {
+        SubscriptionId = 1,
+        Id = 1,
+        Body = new ScheduledRenewalConfigurationRequest
+        {
+            RenewalConfiguration = new ScheduledRenewalConfigurationRequestBody
+            {
+                StartsAt = DateTimeOffset.Parse("2025-12-01T00:00:00Z"),
+                EndsAt = DateTimeOffset.Parse("2026-12-01T00:00:00Z"),
+                LockInAt = DateTimeOffset.Parse("2025-11-15T00:00:00Z"),
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18393,6 +25688,8 @@ catch (ApiException<UpdateScheduledRenewalConfigurationError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateScheduledRenewalConfigurationError](src/MaxioAdvancedBilling/Errors/UpdateScheduledRenewalConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationResponse, UpdateScheduledRenewalConfigurationError&gt;&gt; UpdateScheduledRenewalConfigurationAsResult(UpdateScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18462,6 +25759,49 @@ catch (ApiException<UpdateScheduledRenewalConfigurationItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionRenewals.UpdateScheduledRenewalConfigurationItemAsResult(
+    new UpdateScheduledRenewalConfigurationItemRequest
+    {
+        SubscriptionId = 1,
+        ScheduledRenewalsConfigurationId = 1,
+        Id = 1,
+        Body = new ScheduledRenewalUpdateRequest
+        {
+            RenewalConfigurationItem = new ScheduledRenewalItemRequestBodyComponent
+            {
+                ItemId = 57,
+                Quantity = 2,
+                CustomPrice = new ScheduledRenewalComponentCustomPrice
+                {
+                    PricingScheme = PricingScheme.Stairstep,
+                    Prices = [new Price { StartingQuantity = 1, EndingQuantity = null, UnitPrice = 5d }],
+                },
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScheduledRenewalConfigurationItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18480,6 +25820,8 @@ catch (ApiException<UpdateScheduledRenewalConfigurationItemError> ex)
 **OnSuccess**: <code>[ScheduledRenewalConfigurationItemResponse](src/MaxioAdvancedBilling/Models/ScheduledRenewalConfigurationItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateScheduledRenewalConfigurationItemError](src/MaxioAdvancedBilling/Errors/UpdateScheduledRenewalConfigurationItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScheduledRenewalConfigurationItemResponse, UpdateScheduledRenewalConfigurationItemError&gt;&gt; UpdateScheduledRenewalConfigurationItemAsResult(UpdateScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18537,6 +25879,33 @@ catch (ApiException<CancelDelayedCancellationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.CancelDelayedCancellationAsResult(new CancelDelayedCancellationRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DelayedCancellationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18555,6 +25924,8 @@ catch (ApiException<CancelDelayedCancellationError> ex)
 **OnSuccess**: <code>[DelayedCancellationResponse](src/MaxioAdvancedBilling/Models/DelayedCancellationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CancelDelayedCancellationError](src/MaxioAdvancedBilling/Errors/CancelDelayedCancellationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DelayedCancellationResponse, CancelDelayedCancellationError&gt;&gt; CancelDelayedCancellationAsResult(CancelDelayedCancellationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18603,6 +25974,30 @@ catch (ApiException<CancelDunningError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.CancelDunningAsResult(new CancelDunningRequest { SubscriptionId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18621,6 +26016,8 @@ catch (ApiException<CancelDunningError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CancelDunningError](src/MaxioAdvancedBilling/Errors/CancelDunningError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, CancelDunningError&gt;&gt; CancelDunningAsResult(CancelDunningRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18673,6 +26070,33 @@ catch (ApiException<CancelSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.CancelSubscriptionAsResult(new CancelSubscriptionRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18691,6 +26115,8 @@ catch (ApiException<CancelSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CancelSubscriptionError](src/MaxioAdvancedBilling/Errors/CancelSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, CancelSubscriptionError&gt;&gt; CancelSubscriptionAsResult(CancelSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18742,6 +26168,33 @@ catch (ApiException<InitiateDelayedCancellationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.InitiateDelayedCancellationAsResult(new InitiateDelayedCancellationRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DelayedCancellationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18760,6 +26213,8 @@ catch (ApiException<InitiateDelayedCancellationError> ex)
 **OnSuccess**: <code>[DelayedCancellationResponse](src/MaxioAdvancedBilling/Models/DelayedCancellationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[InitiateDelayedCancellationError](src/MaxioAdvancedBilling/Errors/InitiateDelayedCancellationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DelayedCancellationResponse, InitiateDelayedCancellationError&gt;&gt; InitiateDelayedCancellationAsResult(InitiateDelayedCancellationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18819,6 +26274,37 @@ catch (ApiException<PauseSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.PauseSubscriptionAsResult(new PauseSubscriptionRequest
+{
+    SubscriptionId = 1,
+    Body = new PauseRequest
+    {
+        Hold = new AutoResume { AutomaticallyResumeAt = DateTimeOffset.Parse("2017-05-25T11:25:00Z") },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18837,6 +26323,8 @@ catch (ApiException<PauseSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PauseSubscriptionError](src/MaxioAdvancedBilling/Errors/PauseSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, PauseSubscriptionError&gt;&gt; PauseSubscriptionAsResult(PauseSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18927,6 +26415,51 @@ catch (ApiException<PreviewRenewalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.PreviewRenewalAsResult(new PreviewRenewalRequest
+{
+    SubscriptionId = 1,
+    Body = new RenewalPreviewRequest
+    {
+        Components = [
+            new RenewalPreviewComponent { ComponentId = 10708, Quantity = 10000 },
+            new RenewalPreviewComponent
+            {
+                ComponentId = "handle:small-instance-hours",
+                Quantity = 10000,
+                PricePointId = 8712,
+            },
+            new RenewalPreviewComponent
+            {
+                ComponentId = "handle:large-instance-hours",
+                Quantity = 100,
+                PricePointId = "handle:startup-pricing",
+            },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RenewalPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18945,6 +26478,8 @@ catch (ApiException<PreviewRenewalError> ex)
 **OnSuccess**: <code>[RenewalPreviewResponse](src/MaxioAdvancedBilling/Models/RenewalPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewRenewalError](src/MaxioAdvancedBilling/Errors/PreviewRenewalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RenewalPreviewResponse, PreviewRenewalError&gt;&gt; PreviewRenewalAsResult(PreviewRenewalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19164,6 +26699,42 @@ catch (ApiException<ReactivateSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.ReactivateSubscriptionAsResult(new ReactivateSubscriptionOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new ReactivateSubscriptionRequest
+    {
+        CalendarBilling = new ReactivationBilling { ReactivationCharge = ReactivationCharge.Prorated },
+        IncludeTrial = true,
+        PreserveBalance = true,
+        CouponCode = "10OFF",
+        UseCreditsAndPrepayments = true,
+        Resume = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19182,6 +26753,8 @@ catch (ApiException<ReactivateSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReactivateSubscriptionError](src/MaxioAdvancedBilling/Errors/ReactivateSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, ReactivateSubscriptionError&gt;&gt; ReactivateSubscriptionAsResult(ReactivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19233,6 +26806,33 @@ catch (ApiException<ResumeSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.ResumeSubscriptionAsResult(new ResumeSubscriptionRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19251,6 +26851,8 @@ catch (ApiException<ResumeSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ResumeSubscriptionError](src/MaxioAdvancedBilling/Errors/ResumeSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, ResumeSubscriptionError&gt;&gt; ResumeSubscriptionAsResult(ResumeSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19308,6 +26910,33 @@ catch (ApiException<RetrySubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.RetrySubscriptionAsResult(new RetrySubscriptionRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19326,6 +26955,8 @@ catch (ApiException<RetrySubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RetrySubscriptionError](src/MaxioAdvancedBilling/Errors/RetrySubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, RetrySubscriptionError&gt;&gt; RetrySubscriptionAsResult(RetrySubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19388,6 +27019,38 @@ catch (ApiException<UpdateAutomaticSubscriptionResumptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionStatus.UpdateAutomaticSubscriptionResumptionAsResult(
+    new UpdateAutomaticSubscriptionResumptionRequest
+    {
+        SubscriptionId = 1,
+        Body = new PauseRequest
+        {
+            Hold = new AutoResume { AutomaticallyResumeAt = DateTimeOffset.Parse("2019-01-20T00:00:00Z") },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19406,6 +27069,8 @@ catch (ApiException<UpdateAutomaticSubscriptionResumptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateAutomaticSubscriptionResumptionError](src/MaxioAdvancedBilling/Errors/UpdateAutomaticSubscriptionResumptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, UpdateAutomaticSubscriptionResumptionError&gt;&gt; UpdateAutomaticSubscriptionResumptionAsResult(UpdateAutomaticSubscriptionResumptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19500,6 +27165,33 @@ catch (ApiException<ActivateSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ActivateSubscriptionAsResult(new ActivateSubscriptionOperationRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorArrayMapResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorArrayMapResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19518,6 +27210,8 @@ catch (ApiException<ActivateSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ActivateSubscriptionError](src/MaxioAdvancedBilling/Errors/ActivateSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, ActivateSubscriptionError&gt;&gt; ActivateSubscriptionAsResult(ActivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19578,6 +27272,34 @@ catch (ApiException<ApplyCouponsToSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ApplyCouponsToSubscriptionAsResult(new ApplyCouponsToSubscriptionRequest
+{
+    SubscriptionId = 1,
+    Body = new AddCouponsRequest { Codes = ["COUPON_1", "COUPON_2"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionAddCouponErrorApplyCouponsToSubscription(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionAddCouponErrorApplyCouponsToSubscription
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19596,6 +27318,8 @@ catch (ApiException<ApplyCouponsToSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ApplyCouponsToSubscriptionError](src/MaxioAdvancedBilling/Errors/ApplyCouponsToSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, ApplyCouponsToSubscriptionError&gt;&gt; ApplyCouponsToSubscriptionAsResult(ApplyCouponsToSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19732,6 +27456,55 @@ catch (ApiException<CreateSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.CreateSubscriptionAsResult(new CreateSubscriptionOperationRequest
+{
+    Body = new CreateSubscriptionRequest
+    {
+        Subscription = new CreateSubscription
+        {
+            ProductHandle = "basic",
+            PaymentCollectionMethod = CollectionMethod.Remittance,
+            CustomerAttributes = new CustomerAttributes
+            {
+                FirstName = "Joe",
+                LastName = "Smith",
+                Email = "joe@example.com",
+                Organization = "Acme",
+                Reference = "XYZ",
+                Address = "123 Mass Ave.",
+                Address2 = null,
+                City = "Boston",
+                State = "MA",
+                Zip = "02120",
+                Country = "US",
+                Phone = "(617) 111 - 0000",
+            },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19750,6 +27523,8 @@ catch (ApiException<CreateSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateSubscriptionError](src/MaxioAdvancedBilling/Errors/CreateSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, CreateSubscriptionError&gt;&gt; CreateSubscriptionAsResult(CreateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19798,6 +27573,30 @@ catch (ApiException<FindSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.FindSubscriptionAsResult(new FindSubscriptionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19816,6 +27615,8 @@ catch (ApiException<FindSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[FindSubscriptionError](src/MaxioAdvancedBilling/Errors/FindSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, FindSubscriptionError&gt;&gt; FindSubscriptionAsResult(FindSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19876,6 +27677,32 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ListSubscriptionsAsResult(new ListSubscriptionsRequest
+{
+    Page = 1,
+    PerPage = 50,
+    Include = [SubscriptionListInclude.SelfServicePageToken],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<SubscriptionResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19894,6 +27721,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;SubscriptionResponse&gt;, RawError&gt;&gt; ListSubscriptionsAsResult(ListSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19972,6 +27801,39 @@ catch (ApiException<OverrideSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.OverrideSubscriptionAsResult(new OverrideSubscriptionOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new OverrideSubscriptionRequest
+    {
+        Subscription = new OverrideSubscription
+        {
+            ActivatedAt = DateTimeOffset.Parse("1999-12-01T15:28:34Z"),
+            CanceledAt = DateTimeOffset.Parse("2000-12-31T15:28:34Z"),
+            CancellationMessage = "Original cancellation in 2000",
+            ExpiresAt = DateTimeOffset.Parse("2001-07-15T15:28:34Z"),
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetSingleErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type SingleErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19990,6 +27852,8 @@ catch (ApiException<OverrideSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[OverrideSubscriptionError](src/MaxioAdvancedBilling/Errors/OverrideSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, OverrideSubscriptionError&gt;&gt; OverrideSubscriptionAsResult(OverrideSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20080,6 +27944,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.PreviewSubscriptionAsResult(new PreviewSubscriptionRequest
+{
+    Body = new CreateSubscriptionRequest { Subscription = new CreateSubscription { ProductHandle = "gold-product" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20098,6 +27986,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SubscriptionPreviewResponse](src/MaxioAdvancedBilling/Models/SubscriptionPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionPreviewResponse, RawError&gt;&gt; PreviewSubscriptionAsResult(PreviewSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20159,6 +28049,35 @@ catch (ApiException<PurgeSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.PurgeSubscriptionAsResult(new PurgeSubscriptionRequest
+{
+    SubscriptionId = 1,
+    Ack = 1,
+    Cascade = [SubscriptionPurgeType.Customer, SubscriptionPurgeType.PaymentProfile],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20177,6 +28096,8 @@ catch (ApiException<PurgeSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PurgeSubscriptionError](src/MaxioAdvancedBilling/Errors/PurgeSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, PurgeSubscriptionError&gt;&gt; PurgeSubscriptionAsResult(PurgeSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20232,6 +28153,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.ReadSubscriptionAsResult(new ReadSubscriptionRequest
+{
+    SubscriptionId = 1,
+    Include = [SubscriptionInclude.Coupons, SubscriptionInclude.SelfServicePageToken],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20250,6 +28196,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, RawError&gt;&gt; ReadSubscriptionAsResult(ReadSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20303,6 +28251,33 @@ catch (ApiException<RemoveCouponFromSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.RemoveCouponFromSubscriptionAsResult(new RemoveCouponFromSubscriptionRequest
+{
+    SubscriptionId = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSubscriptionRemoveCouponErrorsRemoveCouponFromSubscription(out var payload))
+    {
+        // TODO: Handle 'payload' of type SubscriptionRemoveCouponErrorsRemoveCouponFromSubscription
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20321,6 +28296,8 @@ catch (ApiException<RemoveCouponFromSubscriptionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RemoveCouponFromSubscriptionError](src/MaxioAdvancedBilling/Errors/RemoveCouponFromSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RemoveCouponFromSubscriptionError&gt;&gt; RemoveCouponFromSubscriptionAsResult(RemoveCouponFromSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20383,6 +28360,44 @@ catch (ApiException<UpdatePrepaidSubscriptionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.UpdatePrepaidSubscriptionConfigurationAsResult(
+    new UpdatePrepaidSubscriptionConfigurationRequest
+    {
+        SubscriptionId = 1,
+        Body = new UpsertPrepaidConfigurationRequest
+        {
+            PrepaidConfiguration = new UpsertPrepaidConfiguration
+            {
+                InitialFundingAmountInCents = 50000L,
+                ReplenishToAmountInCents = 50000L,
+                AutoReplenish = true,
+                ReplenishThresholdAmountInCents = 10000L,
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PrepaidConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetPrepaidConfigurationErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type PrepaidConfigurationErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20401,6 +28416,8 @@ catch (ApiException<UpdatePrepaidSubscriptionConfigurationError> ex)
 **OnSuccess**: <code>[PrepaidConfigurationResponse](src/MaxioAdvancedBilling/Models/PrepaidConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdatePrepaidSubscriptionConfigurationError](src/MaxioAdvancedBilling/Errors/UpdatePrepaidSubscriptionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PrepaidConfigurationResponse, UpdatePrepaidSubscriptionConfigurationError&gt;&gt; UpdatePrepaidSubscriptionConfigurationAsResult(UpdatePrepaidSubscriptionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20510,6 +28527,41 @@ catch (ApiException<UpdateSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.UpdateSubscriptionAsResult(new UpdateSubscriptionOperationRequest
+{
+    SubscriptionId = 1,
+    Body = new UpdateSubscriptionRequest
+    {
+        Subscription = new UpdateSubscription
+        {
+            NextBillingAt = DateTimeOffset.Parse("2010-08-06T15:34:00Z"),
+            PaymentCollectionMethod = "remittance",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20528,6 +28580,8 @@ catch (ApiException<UpdateSubscriptionError> ex)
 **OnSuccess**: <code>[SubscriptionResponse](src/MaxioAdvancedBilling/Models/SubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateSubscriptionError](src/MaxioAdvancedBilling/Errors/UpdateSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubscriptionResponse, UpdateSubscriptionError&gt;&gt; UpdateSubscriptionAsResult(UpdateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20600,6 +28654,42 @@ catch (ApiException<CreateWalletAdjustmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletAdjustments.CreateWalletAdjustmentAsResult(new CreateWalletAdjustmentOperationRequest
+{
+    WalletId = 1,
+    Body = new CreateWalletAdjustmentRequest
+    {
+        Adjustment = new Adjustment
+        {
+            Amount = "10.0",
+            Reason = "Support credit for outage on 2026-07-30",
+            GrantId = 9,
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletGrantResultResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20618,6 +28708,8 @@ catch (ApiException<CreateWalletAdjustmentError> ex)
 **OnSuccess**: <code>[WalletGrantResultResponse](src/MaxioAdvancedBilling/Models/WalletGrantResultResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateWalletAdjustmentError](src/MaxioAdvancedBilling/Errors/CreateWalletAdjustmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletGrantResultResponse, CreateWalletAdjustmentError&gt;&gt; CreateWalletAdjustmentAsResult(CreateWalletAdjustmentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20673,6 +28765,33 @@ catch (ApiException<ArchiveWalletProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.ArchiveWalletProductAsResult(new ArchiveWalletProductRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20691,6 +28810,8 @@ catch (ApiException<ArchiveWalletProductError> ex)
 **OnSuccess**: <code>[WalletProductResponse](src/MaxioAdvancedBilling/Models/WalletProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveWalletProductError](src/MaxioAdvancedBilling/Errors/ArchiveWalletProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductResponse, ArchiveWalletProductError&gt;&gt; ArchiveWalletProductAsResult(ArchiveWalletProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20755,6 +28876,46 @@ catch (ApiException<CreateWalletProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.CreateWalletProductAsResult(new CreateWalletProductOperationRequest
+{
+    Body = new CreateWalletProductRequest
+    {
+        WalletProduct = new WalletProduct
+        {
+            Name = "Token pack",
+            UnitName = "tokens",
+            PricePoint = new WalletProductPricePointAttributes
+            {
+                Name = "Standard",
+                PricingScheme = PricingScheme.PerUnit,
+                UnitPrice = "0.05",
+            },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20773,6 +28934,8 @@ catch (ApiException<CreateWalletProductError> ex)
 **OnSuccess**: <code>[WalletProductResponse](src/MaxioAdvancedBilling/Models/WalletProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateWalletProductError](src/MaxioAdvancedBilling/Errors/CreateWalletProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductResponse, CreateWalletProductError&gt;&gt; CreateWalletProductAsResult(CreateWalletProductOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20825,6 +28988,34 @@ catch (ApiException<ListWalletProductsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.ListWalletProductsAsResult(new ListWalletProductsRequest
+{
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductsListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20843,6 +29034,8 @@ catch (ApiException<ListWalletProductsError> ex)
 **OnSuccess**: <code>[WalletProductsListResponse](src/MaxioAdvancedBilling/Models/WalletProductsListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListWalletProductsError](src/MaxioAdvancedBilling/Errors/ListWalletProductsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductsListResponse, ListWalletProductsError&gt;&gt; ListWalletProductsAsResult(ListWalletProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20894,6 +29087,33 @@ catch (ApiException<ReadWalletProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.ReadWalletProductAsResult(new ReadWalletProductRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20912,6 +29132,8 @@ catch (ApiException<ReadWalletProductError> ex)
 **OnSuccess**: <code>[WalletProductResponse](src/MaxioAdvancedBilling/Models/WalletProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadWalletProductError](src/MaxioAdvancedBilling/Errors/ReadWalletProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductResponse, ReadWalletProductError&gt;&gt; ReadWalletProductAsResult(ReadWalletProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20963,6 +29185,33 @@ catch (ApiException<ReadWalletProductUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.ReadWalletProductUsageAsResult(new ReadWalletProductUsageRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductUsageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20981,6 +29230,8 @@ catch (ApiException<ReadWalletProductUsageError> ex)
 **OnSuccess**: <code>[WalletProductUsageResponse](src/MaxioAdvancedBilling/Models/WalletProductUsageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadWalletProductUsageError](src/MaxioAdvancedBilling/Errors/ReadWalletProductUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductUsageResponse, ReadWalletProductUsageError&gt;&gt; ReadWalletProductUsageAsResult(ReadWalletProductUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21032,6 +29283,33 @@ catch (ApiException<UnarchiveWalletProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.UnarchiveWalletProductAsResult(new UnarchiveWalletProductRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21050,6 +29328,8 @@ catch (ApiException<UnarchiveWalletProductError> ex)
 **OnSuccess**: <code>[WalletProductResponse](src/MaxioAdvancedBilling/Models/WalletProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UnarchiveWalletProductError](src/MaxioAdvancedBilling/Errors/UnarchiveWalletProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductResponse, UnarchiveWalletProductError&gt;&gt; UnarchiveWalletProductAsResult(UnarchiveWalletProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21101,6 +29381,33 @@ catch (ApiException<UpdateWalletProductError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletProducts.UpdateWalletProductAsResult(new UpdateWalletProductOperationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletProductResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21119,6 +29426,8 @@ catch (ApiException<UpdateWalletProductError> ex)
 **OnSuccess**: <code>[WalletProductResponse](src/MaxioAdvancedBilling/Models/WalletProductResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateWalletProductError](src/MaxioAdvancedBilling/Errors/UpdateWalletProductError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletProductResponse, UpdateWalletProductError&gt;&gt; UpdateWalletProductAsResult(UpdateWalletProductOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21177,6 +29486,34 @@ catch (ApiException<CreateWalletPurchaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletPurchases.CreateWalletPurchaseAsResult(new CreateWalletPurchaseOperationRequest
+{
+    WalletId = 1,
+    Body = new CreateWalletPurchaseRequest { Purchase = new Purchase { Quantity = "500.0" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletPurchaseResultResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21195,6 +29532,8 @@ catch (ApiException<CreateWalletPurchaseError> ex)
 **OnSuccess**: <code>[WalletPurchaseResultResponse](src/MaxioAdvancedBilling/Models/WalletPurchaseResultResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateWalletPurchaseError](src/MaxioAdvancedBilling/Errors/CreateWalletPurchaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletPurchaseResultResponse, CreateWalletPurchaseError&gt;&gt; CreateWalletPurchaseAsResult(CreateWalletPurchaseOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21247,6 +29586,34 @@ catch (ApiException<PreviewWalletPurchaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletPurchases.PreviewWalletPurchaseAsResult(new PreviewWalletPurchaseRequest
+{
+    WalletId = 1,
+    Body = new CreateWalletPurchaseRequest { Purchase = new Purchase { Quantity = "500.0" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletPurchasePreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21265,6 +29632,8 @@ catch (ApiException<PreviewWalletPurchaseError> ex)
 **OnSuccess**: <code>[WalletPurchasePreviewResponse](src/MaxioAdvancedBilling/Models/WalletPurchasePreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[PreviewWalletPurchaseError](src/MaxioAdvancedBilling/Errors/PreviewWalletPurchaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletPurchasePreviewResponse, PreviewWalletPurchaseError&gt;&gt; PreviewWalletPurchaseAsResult(PreviewWalletPurchaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21335,6 +29704,42 @@ catch (ApiException<CreateWalletTransactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletTransactions.CreateWalletTransactionAsResult(new CreateWalletTransactionOperationRequest
+{
+    WalletId = 1,
+    Body = new CreateWalletTransactionRequest
+    {
+        WalletTransaction = new WalletTransactionCreateWalletTransactionRequest
+        {
+            Kind = KindWalletTransaction.Grant,
+            Amount = "100.0",
+            Memo = "Manual top-up",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletTransactionResultResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21353,6 +29758,8 @@ catch (ApiException<CreateWalletTransactionError> ex)
 **OnSuccess**: <code>[WalletTransactionResultResponse](src/MaxioAdvancedBilling/Models/WalletTransactionResultResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateWalletTransactionError](src/MaxioAdvancedBilling/Errors/CreateWalletTransactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletTransactionResultResponse, CreateWalletTransactionError&gt;&gt; CreateWalletTransactionAsResult(CreateWalletTransactionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21406,6 +29813,35 @@ catch (ApiException<ListWalletTransactionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WalletTransactions.ListWalletTransactionsAsResult(new ListWalletTransactionsRequest
+{
+    WalletId = 1,
+    Page = 1,
+    PerPage = 50,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletTransactionsListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21424,6 +29860,8 @@ catch (ApiException<ListWalletTransactionsError> ex)
 **OnSuccess**: <code>[WalletTransactionsListResponse](src/MaxioAdvancedBilling/Models/WalletTransactionsListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListWalletTransactionsError](src/MaxioAdvancedBilling/Errors/ListWalletTransactionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletTransactionsListResponse, ListWalletTransactionsError&gt;&gt; ListWalletTransactionsAsResult(ListWalletTransactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21476,6 +29914,30 @@ catch (ApiException<ArchiveWalletError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Wallets.ArchiveWalletAsResult(new ArchiveWalletRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21494,6 +29956,8 @@ catch (ApiException<ArchiveWalletError> ex)
 **OnSuccess**: <code>[WalletResponse](src/MaxioAdvancedBilling/Models/WalletResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ArchiveWalletError](src/MaxioAdvancedBilling/Errors/ArchiveWalletError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletResponse, ArchiveWalletError&gt;&gt; ArchiveWalletAsResult(ArchiveWalletRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21550,6 +30014,36 @@ catch (ApiException<CreateWalletError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Wallets.CreateWalletAsResult(new CreateWalletOperationRequest
+{
+    Body = new CreateWalletRequest
+    {
+        Wallet = new WalletCreateWalletRequest { SubscriptionId = 23, WalletProductId = 76 },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21568,6 +30062,8 @@ catch (ApiException<CreateWalletError> ex)
 **OnSuccess**: <code>[WalletResponse](src/MaxioAdvancedBilling/Models/WalletResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateWalletError](src/MaxioAdvancedBilling/Errors/CreateWalletError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletResponse, CreateWalletError&gt;&gt; CreateWalletAsResult(CreateWalletOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21616,6 +30112,30 @@ catch (ApiException<ListWalletsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Wallets.ListWalletsAsResult(new ListWalletsRequest { Page = 1, PerPage = 50 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletsListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21634,6 +30154,8 @@ catch (ApiException<ListWalletsError> ex)
 **OnSuccess**: <code>[WalletsListResponse](src/MaxioAdvancedBilling/Models/WalletsListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ListWalletsError](src/MaxioAdvancedBilling/Errors/ListWalletsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletsListResponse, ListWalletsError&gt;&gt; ListWalletsAsResult(ListWalletsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21682,6 +30204,30 @@ catch (ApiException<ReadWalletError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Wallets.ReadWalletAsResult(new ReadWalletRequest { Id = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21700,6 +30246,8 @@ catch (ApiException<ReadWalletError> ex)
 **OnSuccess**: <code>[WalletResponse](src/MaxioAdvancedBilling/Models/WalletResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[ReadWalletError](src/MaxioAdvancedBilling/Errors/ReadWalletError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletResponse, ReadWalletError&gt;&gt; ReadWalletAsResult(ReadWalletRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21752,6 +30300,34 @@ catch (ApiException<UpdateWalletError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Wallets.UpdateWalletAsResult(new UpdateWalletOperationRequest
+{
+    Id = 1,
+    Body = new UpdateWalletRequest { Wallet = new WalletUpdateWalletRequest { Name = "Onboarding credits" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WalletResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21770,6 +30346,8 @@ catch (ApiException<UpdateWalletError> ex)
 **OnSuccess**: <code>[WalletResponse](src/MaxioAdvancedBilling/Models/WalletResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateWalletError](src/MaxioAdvancedBilling/Errors/UpdateWalletError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WalletResponse, UpdateWalletError&gt;&gt; UpdateWalletAsResult(UpdateWalletOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21837,6 +30415,44 @@ catch (ApiException<CreateEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.CreateEndpointAsResult(new CreateEndpointRequest
+{
+    Body = new CreateOrUpdateEndpointRequest
+    {
+        Endpoint = new CreateOrUpdateEndpoint
+        {
+            Url = "https://your.site/webhooks",
+            WebhookSubscriptions = [
+                WebhookSubscription.PaymentSuccess,
+                WebhookSubscription.PaymentFailure,
+                WebhookSubscription.InvoicePending,
+            ],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorListResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorListResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21855,6 +30471,8 @@ catch (ApiException<CreateEndpointError> ex)
 **OnSuccess**: <code>[EndpointResponse](src/MaxioAdvancedBilling/Models/EndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[CreateEndpointError](src/MaxioAdvancedBilling/Errors/CreateEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EndpointResponse, CreateEndpointError&gt;&gt; CreateEndpointAsResult(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21903,6 +30521,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.EnableWebhooksAsResult(new EnableWebhooksOperationRequest
+{
+    Body = new EnableWebhooksRequest { WebhooksEnabled = true },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EnableWebhooksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21921,6 +30563,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[EnableWebhooksResponse](src/MaxioAdvancedBilling/Models/EnableWebhooksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EnableWebhooksResponse, RawError&gt;&gt; EnableWebhooksAsResult(EnableWebhooksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21966,6 +30610,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListEndpointsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Endpoint>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -21974,6 +30639,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Endpoint](src/MaxioAdvancedBilling/Models/Endpoint.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Endpoint&gt;, RawError&gt;&gt; ListEndpointsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22019,6 +30686,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListWebhooksAsResult(new ListWebhooksRequest { Page = 1, PerPage = 50 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<WebhookResponse>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22037,6 +30725,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[WebhookResponse](src/MaxioAdvancedBilling/Models/WebhookResponse.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;WebhookResponse&gt;, RawError&gt;&gt; ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22085,6 +30775,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ReplayWebhooksAsResult(new ReplayWebhooksOperationRequest
+{
+    Body = new ReplayWebhooksRequest { Ids = [123456789L, 123456788L] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplayWebhooksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22103,6 +30817,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ReplayWebhooksResponse](src/MaxioAdvancedBilling/Models/ReplayWebhooksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[RawError](src/MaxioAdvancedBilling/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplayWebhooksResponse, RawError&gt;&gt; ReplayWebhooksAsResult(ReplayWebhooksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22171,6 +30887,46 @@ catch (ApiException<UpdateEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.UpdateEndpointAsResult(new UpdateEndpointRequest
+{
+    EndpointId = 1,
+    Body = new CreateOrUpdateEndpointRequest
+    {
+        Endpoint = new CreateOrUpdateEndpoint
+        {
+            Url = "https://your.site/webhooks/1/json.",
+            WebhookSubscriptions = [
+                WebhookSubscription.PaymentFailure,
+                WebhookSubscription.PaymentSuccess,
+                WebhookSubscription.RefundFailure,
+                WebhookSubscription.InvoicePending,
+            ],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22189,6 +30945,8 @@ catch (ApiException<UpdateEndpointError> ex)
 **OnSuccess**: <code>[EndpointResponse](src/MaxioAdvancedBilling/Models/EndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/MaxioAdvancedBilling/Core/Exceptions/ApiException.cs)&lt;[UpdateEndpointError](src/MaxioAdvancedBilling/Errors/UpdateEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EndpointResponse, UpdateEndpointError&gt;&gt; UpdateEndpointAsResult(UpdateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

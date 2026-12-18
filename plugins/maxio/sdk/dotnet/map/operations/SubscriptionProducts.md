@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionProducts` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `MigrateSubscriptionProduct(MigrateSubscriptionProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, MigrateSubscriptionProductError>> MigrateSubscriptionProductAsResult(MigrateSubscriptionProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MigrateSubscriptionProductError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SubscriptionProducts` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `PreviewSubscriptionProductMigration(PreviewSubscriptionProductMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionMigrationPreviewResponse`
+- **Result**: `Task<ApiResult<SubscriptionMigrationPreviewResponse, PreviewSubscriptionProductMigrationError>> PreviewSubscriptionProductMigrationAsResult(PreviewSubscriptionProductMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewSubscriptionProductMigrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

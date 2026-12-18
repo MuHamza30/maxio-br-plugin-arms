@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `CancelDelayedCancellation(CancelDelayedCancellationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `DelayedCancellationResponse`
+- **Result**: `Task<ApiResult<DelayedCancellationResponse, CancelDelayedCancellationError>> CancelDelayedCancellationAsResult(CancelDelayedCancellationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelDelayedCancellationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `CancelDunning(CancelDunningRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, CancelDunningError>> CancelDunningAsResult(CancelDunningRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelDunningError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `CancelSubscription(CancelSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, CancelSubscriptionError>> CancelSubscriptionAsResult(CancelSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetCancelSubscriptionErrorResponse([NotNullWhen(true)] out CancelSubscriptionErrorResponse? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `InitiateDelayedCancellation(InitiateDelayedCancellationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `DelayedCancellationResponse`
+- **Result**: `Task<ApiResult<DelayedCancellationResponse, InitiateDelayedCancellationError>> InitiateDelayedCancellationAsResult(InitiateDelayedCancellationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InitiateDelayedCancellationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `PauseSubscription(PauseSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, PauseSubscriptionError>> PauseSubscriptionAsResult(PauseSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PauseSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +99,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `PreviewRenewal(PreviewRenewalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `RenewalPreviewResponse`
+- **Result**: `Task<ApiResult<RenewalPreviewResponse, PreviewRenewalError>> PreviewRenewalAsResult(PreviewRenewalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewRenewalError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +117,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `ReactivateSubscription(ReactivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, ReactivateSubscriptionError>> ReactivateSubscriptionAsResult(ReactivateSubscriptionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReactivateSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `calendar_billing['resumption_charge']` ← `CalendarBillingResumptionCharge`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, ResumeSubscriptionError>> ResumeSubscriptionAsResult(ResumeSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `RetrySubscription(RetrySubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, RetrySubscriptionError>> RetrySubscriptionAsResult(RetrySubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RetrySubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +171,7 @@ Accessor: `client.SubscriptionStatus` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `UpdateAutomaticSubscriptionResumption(UpdateAutomaticSubscriptionResumptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, UpdateAutomaticSubscriptionResumptionError>> UpdateAutomaticSubscriptionResumptionAsResult(UpdateAutomaticSubscriptionResumptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAutomaticSubscriptionResumptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,3 +1,4 @@
+using System;
 using MaxioAdvancedBilling.Core.Models;
 
 namespace MaxioAdvancedBilling.Servers;
@@ -8,9 +9,15 @@ public class EbbOptions
     public EuOptions Eu { get; set; } = new();
 
     internal UrlTemplate Resolve(ServerEnvironment environment, string path) =>
-        environment.Match(
-            () => new UrlTemplate(Us.BaseUrl, path, [new ServerVariable("site", Us.Site)]),
-            () => new UrlTemplate(Eu.BaseUrl, path, [new ServerVariable("site", Eu.Site)]));
+        environment switch
+        {
+            ServerEnvironment.Us => new UrlTemplate(Us.BaseUrl, path, [new ServerVariable("site", Us.Site)]),
+            ServerEnvironment.Eu => new UrlTemplate(Eu.BaseUrl, path, [new ServerVariable("site", Eu.Site)]),
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(environment),
+                environment,
+                $"{nameof(ServerEnvironment)} holds no known value.")
+        };
 
     public class UsOptions
     {

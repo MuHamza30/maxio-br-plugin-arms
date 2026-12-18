@@ -12,6 +12,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 - **Signature**: `ArchiveProduct(ArchiveProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`
 - **Returns**: `ProductResponse`
+- **Result**: `Task<ApiResult<ProductResponse, ArchiveProductError>> ArchiveProductAsResult(ArchiveProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveProductError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 - **Signature**: `CreateProduct(CreateProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `ProductResponse`
+- **Result**: `Task<ApiResult<ProductResponse, CreateProductError>> CreateProductAsResult(CreateProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProductError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 - **Signature**: `ListProducts(ListProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `date_field` ← `DateField`, `filter` ← `Filter`, `end_date` ← `EndDate`, `end_datetime` ← `EndDatetime`, `start_date` ← `StartDate`, `start_datetime` ← `StartDatetime`, `page` ← `Page`, `per_page` ← `PerPage`, `include_archived` ← `IncludeArchived`, `include` ← `Include`, `include_features` ← `IncludeFeatures`
 - **Returns**: `IReadOnlyList<ProductResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ProductResponse>, RawError>> ListProductsAsResult(ListProductsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -62,6 +65,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
   - required: `ProductId`
 - **Query params (wire ← C#)**: `include_features` ← `IncludeFeatures`
 - **Returns**: `ProductResponse`
+- **Result**: `Task<ApiResult<ProductResponse, RawError>> ReadProductAsResult(ReadProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -75,6 +79,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 - **Signature**: `ReadProductByHandle(ReadProductByHandleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApiHandle`
 - **Returns**: `ProductResponse`
+- **Result**: `Task<ApiResult<ProductResponse, RawError>> ReadProductByHandleAsResult(ReadProductByHandleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -88,6 +93,7 @@ Accessor: `client.Products` · Source: `src/MaxioAdvancedBilling/Api/Products.cs
 - **Signature**: `UpdateProduct(UpdateProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductId`
 - **Returns**: `ProductResponse`
+- **Result**: `Task<ApiResult<ProductResponse, UpdateProductError>> UpdateProductAsResult(UpdateProductRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateProductError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

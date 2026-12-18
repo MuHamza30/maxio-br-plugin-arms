@@ -57,4 +57,33 @@ public sealed class ReferralCodes
             _auth.BasicAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Validate Referral Code
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReferralValidationResponse"/> of <see cref="ValidateReferralCodeError"/> instance.</returns>
+    /// <remarks>
+    /// Validates whether a referral code is valid and applicable within your site. This method is useful for validating referral codes that are entered by a customer.
+    /// <para>
+    /// For more information, see <see href="https://docs.maxio.com/hc/en-us/articles/24286981223693-Understanding-Referrals">Understanding Referrals</see> in the product documentation.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ReferralValidationResponse, ValidateReferralCodeError>> ValidateReferralCodeAsResult(ValidateReferralCodeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Production("/referral_codes/validate.json"),
+            [],
+            [new Param("code", request.Code)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReferralValidationResponse>(),
+            ValidateReferralCodeError.Response,
+            _auth.BasicAuth,
+            requestOptions,
+            cancellationToken);
 }

@@ -13,6 +13,7 @@ Accessor: `client.ReferralCodes` · Source: `src/MaxioAdvancedBilling/Api/Referr
   - required: `Code`
 - **Query params (wire ← C#)**: `code` ← `Code`
 - **Returns**: `ReferralValidationResponse`
+- **Result**: `Task<ApiResult<ReferralValidationResponse, ValidateReferralCodeError>> ValidateReferralCodeAsResult(ValidateReferralCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ValidateReferralCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleStringErrorResponseModel([NotNullWhen(true)] out SingleStringErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

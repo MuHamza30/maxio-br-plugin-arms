@@ -12,6 +12,7 @@ Accessor: `client.Wallets` · Source: `src/MaxioAdvancedBilling/Api/Wallets.cs` 
 - **Signature**: `ArchiveWallet(ArchiveWalletRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `WalletResponse`
+- **Result**: `Task<ApiResult<WalletResponse, ArchiveWalletError>> ArchiveWalletAsResult(ArchiveWalletRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveWalletError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Wallets` · Source: `src/MaxioAdvancedBilling/Api/Wallets.cs` 
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateWallet(CreateWalletOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `WalletResponse`
+- **Result**: `Task<ApiResult<WalletResponse, CreateWalletError>> CreateWalletAsResult(CreateWalletOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWalletError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Wallets` · Source: `src/MaxioAdvancedBilling/Api/Wallets.cs` 
 - **Signature**: `ListWallets(ListWalletsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `subscription_id` ← `SubscriptionId`, `status` ← `Status`
 - **Returns**: `WalletsListResponse`
+- **Result**: `Task<ApiResult<WalletsListResponse, ListWalletsError>> ListWalletsAsResult(ListWalletsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWalletsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Wallets` · Source: `src/MaxioAdvancedBilling/Api/Wallets.cs` 
 - **Signature**: `ReadWallet(ReadWalletRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `WalletResponse`
+- **Result**: `Task<ApiResult<WalletResponse, ReadWalletError>> ReadWalletAsResult(ReadWalletRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadWalletError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Wallets` · Source: `src/MaxioAdvancedBilling/Api/Wallets.cs` 
 - **Signature**: `UpdateWallet(UpdateWalletOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `WalletResponse`
+- **Result**: `Task<ApiResult<WalletResponse, UpdateWalletError>> UpdateWalletAsResult(UpdateWalletOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWalletError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetWalletErrorResponseModel([NotNullWhen(true)] out WalletErrorResponseModel? value)` [404, 422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

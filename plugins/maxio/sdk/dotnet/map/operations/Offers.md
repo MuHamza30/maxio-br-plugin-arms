@@ -12,6 +12,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Signature**: `ArchiveOffer(ArchiveOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OfferId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> ArchiveOfferAsResult(ArchiveOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -23,6 +24,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateOffer(CreateOfferOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `OfferResponse`
+- **Result**: `Task<ApiResult<OfferResponse, CreateOfferError>> CreateOfferAsResult(CreateOfferOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOfferError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorArrayMapResponseModel([NotNullWhen(true)] out ErrorArrayMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Signature**: `ListOffers(ListOffersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `include_archived` ← `IncludeArchived`
 - **Returns**: `ListOffersResponse`
+- **Result**: `Task<ApiResult<ListOffersResponse, ListOffersError>> ListOffersAsResult(ListOffersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOffersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Signature**: `ReadOffer(ReadOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OfferId`
 - **Returns**: `OfferResponse`
+- **Result**: `Task<ApiResult<OfferResponse, RawError>> ReadOfferAsResult(ReadOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -69,6 +73,7 @@ Accessor: `client.Offers` · Source: `src/MaxioAdvancedBilling/Api/Offers.cs` ·
 - **Signature**: `UnarchiveOffer(UnarchiveOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OfferId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> UnarchiveOfferAsResult(UnarchiveOfferRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

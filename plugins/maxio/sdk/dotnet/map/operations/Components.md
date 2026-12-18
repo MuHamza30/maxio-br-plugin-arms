@@ -12,6 +12,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `ArchiveComponent(ArchiveComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`, `ComponentId`
 - **Returns**: `Component`
+- **Result**: `Task<ApiResult<Component, ArchiveComponentError>> ArchiveComponentAsResult(ArchiveComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `CreateEventBasedComponent(CreateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, CreateEventBasedComponentError>> CreateEventBasedComponentAsResult(CreateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEventBasedComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `CreateMeteredComponent(CreateMeteredComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, CreateMeteredComponentError>> CreateMeteredComponentAsResult(CreateMeteredComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMeteredComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `CreateOnOffComponent(CreateOnOffComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, CreateOnOffComponentError>> CreateOnOffComponentAsResult(CreateOnOffComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOnOffComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `CreatePrepaidUsageComponent(CreatePrepaidUsageComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, CreatePrepaidUsageComponentError>> CreatePrepaidUsageComponentAsResult(CreatePrepaidUsageComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePrepaidUsageComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `CreateQuantityBasedComponent(CreateQuantityBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, CreateQuantityBasedComponentError>> CreateQuantityBasedComponentAsResult(CreateQuantityBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateQuantityBasedComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `Handle`
 - **Query params (wire ← C#)**: `handle` ← `Handle`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, RawError>> FindComponentAsResult(FindComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -127,6 +134,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `ListComponents(ListComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `include_archived` ← `IncludeArchived`, `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`
 - **Returns**: `IReadOnlyList<ComponentResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ComponentResponse>, RawError>> ListComponentsAsResult(ListComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -143,6 +151,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`
 - **Query params (wire ← C#)**: `include_archived` ← `IncludeArchived`, `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`, `date_field` ← `DateField`, `end_date` ← `EndDate`, `end_datetime` ← `EndDatetime`, `start_date` ← `StartDate`, `start_datetime` ← `StartDatetime`
 - **Returns**: `IReadOnlyList<ComponentResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ComponentResponse>, RawError>> ListComponentsForProductFamilyAsResult(ListComponentsForProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -159,6 +168,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
   - required: `ProductFamilyId`, `ComponentId`
 - **Query params (wire ← C#)**: `include_features` ← `IncludeFeatures`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, RawError>> ReadComponentAsResult(ReadComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -172,6 +182,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `UpdateComponent(UpdateComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComponentId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, UpdateComponentError>> UpdateComponentAsResult(UpdateComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -189,6 +200,7 @@ Accessor: `client.Components` · Source: `src/MaxioAdvancedBilling/Api/Component
 - **Signature**: `UpdateProductFamilyComponent(UpdateProductFamilyComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`, `ComponentId`
 - **Returns**: `ComponentResponse`
+- **Result**: `Task<ApiResult<ComponentResponse, UpdateProductFamilyComponentError>> UpdateProductFamilyComponentAsResult(UpdateProductFamilyComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateProductFamilyComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

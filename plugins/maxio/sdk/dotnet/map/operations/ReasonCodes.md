@@ -11,6 +11,7 @@ Accessor: `client.ReasonCodes` · Source: `src/MaxioAdvancedBilling/Api/ReasonCo
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateReasonCode(CreateReasonCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ReasonCodeResponse`
+- **Result**: `Task<ApiResult<ReasonCodeResponse, CreateReasonCodeError>> CreateReasonCodeAsResult(CreateReasonCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReasonCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.ReasonCodes` · Source: `src/MaxioAdvancedBilling/Api/ReasonCo
 - **Signature**: `DeleteReasonCode(DeleteReasonCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ReasonCodeId`
 - **Returns**: `OkResponse`
+- **Result**: `Task<ApiResult<OkResponse, DeleteReasonCodeError>> DeleteReasonCodeAsResult(DeleteReasonCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReasonCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.ReasonCodes` · Source: `src/MaxioAdvancedBilling/Api/ReasonCo
 - **Signature**: `ListReasonCodes(ListReasonCodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `IReadOnlyList<ReasonCodeResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<ReasonCodeResponse>, ListReasonCodesError>> ListReasonCodesAsResult(ListReasonCodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReasonCodesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +62,7 @@ Accessor: `client.ReasonCodes` · Source: `src/MaxioAdvancedBilling/Api/ReasonCo
 - **Signature**: `ReadReasonCode(ReadReasonCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ReasonCodeId`
 - **Returns**: `ReasonCodeResponse`
+- **Result**: `Task<ApiResult<ReasonCodeResponse, ReadReasonCodeError>> ReadReasonCodeAsResult(ReadReasonCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadReasonCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +78,7 @@ Accessor: `client.ReasonCodes` · Source: `src/MaxioAdvancedBilling/Api/ReasonCo
 - **Signature**: `UpdateReasonCode(UpdateReasonCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ReasonCodeId`
 - **Returns**: `ReasonCodeResponse`
+- **Result**: `Task<ApiResult<ReasonCodeResponse, UpdateReasonCodeError>> UpdateReasonCodeAsResult(UpdateReasonCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateReasonCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

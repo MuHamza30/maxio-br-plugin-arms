@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `AddSubscriptionToGroup(AddSubscriptionToGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<SubscriptionGroupResponse, RawError>> AddSubscriptionToGroupAsResult(AddSubscriptionToGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateSubscriptionGroup(CreateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<SubscriptionGroupResponse, CreateSubscriptionGroupError>> CreateSubscriptionGroupAsResult(CreateSubscriptionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionGroupCreateErrorResponseCreateSubscriptionGroup([NotNullWhen(true)] out SubscriptionGroupCreateErrorResponseCreateSubscriptionGroup? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `DeleteSubscriptionGroup(DeleteSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `DeleteSubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<DeleteSubscriptionGroupResponse, DeleteSubscriptionGroupError>> DeleteSubscriptionGroupAsResult(DeleteSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSubscriptionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `subscription_id` ← `SubscriptionId`
 - **Returns**: `FullSubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<FullSubscriptionGroupResponse, FindSubscriptionGroupError>> FindSubscriptionGroupAsResult(FindSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<FindSubscriptionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +77,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `ListSubscriptionGroups(ListSubscriptionGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `include` ← `Include`
 - **Returns**: `ListSubscriptionGroupsResponse`
+- **Result**: `Task<ApiResult<ListSubscriptionGroupsResponse, RawError>> ListSubscriptionGroupsAsResult(ListSubscriptionGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -88,6 +93,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
   - required: `Uid`
 - **Query params (wire ← C#)**: `include` ← `Include`
 - **Returns**: `FullSubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<FullSubscriptionGroupResponse, RawError>> ReadSubscriptionGroupAsResult(ReadSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -102,6 +108,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `RemoveSubscriptionFromGroup(RemoveSubscriptionFromGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveSubscriptionFromGroupError>> RemoveSubscriptionFromGroupAsResult(RemoveSubscriptionFromGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveSubscriptionFromGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -116,6 +123,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Auth**: `options.BasicAuth`
 - **Signature**: `SignupWithSubscriptionGroup(SignupWithSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SubscriptionGroupSignupResponse`
+- **Result**: `Task<ApiResult<SubscriptionGroupSignupResponse, SignupWithSubscriptionGroupError>> SignupWithSubscriptionGroupAsResult(SignupWithSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SignupWithSubscriptionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup([NotNullWhen(true)] out SubscriptionGroupSignupErrorResponseSignupWithSubscriptionGroup? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -133,6 +141,7 @@ Accessor: `client.SubscriptionGroups` · Source: `src/MaxioAdvancedBilling/Api/S
 - **Signature**: `UpdateSubscriptionGroupMembers(UpdateSubscriptionGroupMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `SubscriptionGroupResponse`
+- **Result**: `Task<ApiResult<SubscriptionGroupResponse, UpdateSubscriptionGroupMembersError>> UpdateSubscriptionGroupMembersAsResult(UpdateSubscriptionGroupMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubscriptionGroupMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers([NotNullWhen(true)] out SubscriptionGroupUpdateErrorResponseUpdateSubscriptionGroupMembers? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `ChangeSubscriptionDefaultPaymentProfile(ChangeSubscriptionDefaultPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
+- **Result**: `Task<ApiResult<PaymentProfileResponse, ChangeSubscriptionDefaultPaymentProfileError>> ChangeSubscriptionDefaultPaymentProfileAsResult(ChangeSubscriptionDefaultPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ChangeSubscriptionDefaultPaymentProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `ChangeSubscriptionGroupDefaultPaymentProfile(ChangeSubscriptionGroupDefaultPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`, `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
+- **Result**: `Task<ApiResult<PaymentProfileResponse, ChangeSubscriptionGroupDefaultPaymentProfileError>> ChangeSubscriptionGroupDefaultPaymentProfileAsResult(ChangeSubscriptionGroupDefaultPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ChangeSubscriptionGroupDefaultPaymentProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreatePaymentProfile(CreatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PaymentProfileResponse`
+- **Result**: `Task<ApiResult<PaymentProfileResponse, CreatePaymentProfileError>> CreatePaymentProfileAsResult(CreatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePaymentProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `DeleteSubscriptionGroupPaymentProfile(DeleteSubscriptionGroupPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`, `PaymentProfileId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteSubscriptionGroupPaymentProfileAsResult(DeleteSubscriptionGroupPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -72,6 +76,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `DeleteSubscriptionsPaymentProfile(DeleteSubscriptionsPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `PaymentProfileId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteSubscriptionsPaymentProfileAsResult(DeleteSubscriptionsPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -84,6 +89,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `DeleteUnusedPaymentProfile(DeleteUnusedPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PaymentProfileId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteUnusedPaymentProfileError>> DeleteUnusedPaymentProfileAsResult(DeleteUnusedPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteUnusedPaymentProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +105,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `ListPaymentProfiles(ListPaymentProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `customer_id` ← `CustomerId`
 - **Returns**: `IReadOnlyList<PaymentProfileResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<PaymentProfileResponse>, RawError>> ListPaymentProfilesAsResult(ListPaymentProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -112,6 +119,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `ReadOneTimeToken(ReadOneTimeTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ChargifyToken`
 - **Returns**: `GetOneTimeTokenRequest`
+- **Result**: `Task<ApiResult<GetOneTimeTokenRequest, ReadOneTimeTokenError>> ReadOneTimeTokenAsResult(ReadOneTimeTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadOneTimeTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -128,6 +136,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `ReadPaymentProfile(ReadPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
+- **Result**: `Task<ApiResult<PaymentProfileResponse, ReadPaymentProfileError>> ReadPaymentProfileAsResult(ReadPaymentProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadPaymentProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +152,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `SendRequestUpdatePaymentEmail(SendRequestUpdatePaymentEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SendRequestUpdatePaymentEmailError>> SendRequestUpdatePaymentEmailAsResult(SendRequestUpdatePaymentEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendRequestUpdatePaymentEmailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -158,6 +168,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `UpdatePaymentProfile(UpdatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PaymentProfileId`
 - **Returns**: `PaymentProfileResponse`
+- **Result**: `Task<ApiResult<PaymentProfileResponse, UpdatePaymentProfileError>> UpdatePaymentProfileAsResult(UpdatePaymentProfileOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePaymentProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -175,6 +186,7 @@ Accessor: `client.PaymentProfiles` · Source: `src/MaxioAdvancedBilling/Api/Paym
 - **Signature**: `VerifyBankAccount(VerifyBankAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BankAccountId`
 - **Returns**: `BankAccountResponse`
+- **Result**: `Task<ApiResult<BankAccountResponse, VerifyBankAccountError>> VerifyBankAccountAsResult(VerifyBankAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<VerifyBankAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Events` · Source: `src/MaxioAdvancedBilling/Api/Events.cs` ·
 - **Signature**: `ListEvents(ListEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `since_id` ← `SinceId`, `max_id` ← `MaxId`, `direction` ← `Direction`, `filter` ← `Filter` (comma-separated), `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`
 - **Returns**: `IReadOnlyList<EventResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<EventResponse>, RawError>> ListEventsAsResult(ListEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -29,6 +30,7 @@ Accessor: `client.Events` · Source: `src/MaxioAdvancedBilling/Api/Events.cs` ·
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `since_id` ← `SinceId`, `max_id` ← `MaxId`, `direction` ← `Direction`, `filter` ← `Filter` (comma-separated)
 - **Returns**: `IReadOnlyList<EventResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<EventResponse>, RawError>> ListSubscriptionEventsAsResult(ListSubscriptionEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -44,6 +46,7 @@ Accessor: `client.Events` · Source: `src/MaxioAdvancedBilling/Api/Events.cs` ·
 - **Signature**: `ReadEventsCount(ReadEventsCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `since_id` ← `SinceId`, `max_id` ← `MaxId`, `direction` ← `Direction`, `filter` ← `Filter` (comma-separated)
 - **Returns**: `CountResponse`
+- **Result**: `Task<ApiResult<CountResponse, RawError>> ReadEventsCountAsResult(ReadEventsCountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

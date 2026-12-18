@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
 - **Signature**: `CreateSubscriptionGroupPrepayment(CreateSubscriptionGroupPrepaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `SubscriptionGroupPrepaymentResponse`
+- **Result**: `Task<ApiResult<SubscriptionGroupPrepaymentResponse, CreateSubscriptionGroupPrepaymentError>> CreateSubscriptionGroupPrepaymentAsResult(CreateSubscriptionGroupPrepaymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionGroupPrepaymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
 - **Signature**: `DeductSubscriptionGroupServiceCredit(DeductSubscriptionGroupServiceCreditRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `ServiceCredit`
+- **Result**: `Task<ApiResult<ServiceCredit, DeductSubscriptionGroupServiceCreditError>> DeductSubscriptionGroupServiceCreditAsResult(DeductSubscriptionGroupServiceCreditRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeductSubscriptionGroupServiceCreditError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
 - **Signature**: `IssueSubscriptionGroupServiceCredit(IssueSubscriptionGroupServiceCreditRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Uid`
 - **Returns**: `ServiceCreditResponse`
+- **Result**: `Task<ApiResult<ServiceCreditResponse, IssueSubscriptionGroupServiceCreditError>> IssueSubscriptionGroupServiceCreditAsResult(IssueSubscriptionGroupServiceCreditRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<IssueSubscriptionGroupServiceCreditError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.SubscriptionGroupInvoiceAccount` · Source: `src/MaxioAdvanced
   - required: `Uid`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`
 - **Returns**: `ListSubscriptionGroupPrepaymentResponse`
+- **Result**: `Task<ApiResult<ListSubscriptionGroupPrepaymentResponse, ListPrepaymentsForSubscriptionGroupError>> ListPrepaymentsForSubscriptionGroupAsResult(ListPrepaymentsForSubscriptionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPrepaymentsForSubscriptionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

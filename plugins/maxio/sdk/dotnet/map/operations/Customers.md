@@ -11,6 +11,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Auth**: `options.BasicAuth`
 - **Signature**: `CreateCustomer(CreateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CustomerResponse`
+- **Result**: `Task<ApiResult<CustomerResponse, CreateCustomerError>> CreateCustomerAsResult(CreateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCustomerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCustomerErrorResponseModel([NotNullWhen(true)] out CustomerErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Signature**: `DeleteCustomer(DeleteCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteCustomerAsResult(DeleteCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Signature**: `ListCustomerSubscriptions(ListCustomerSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CustomerId`
 - **Returns**: `IReadOnlyList<SubscriptionResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SubscriptionResponse>, RawError>> ListCustomerSubscriptionsAsResult(ListCustomerSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -53,6 +56,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Signature**: `ListCustomers(ListCustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `direction` ← `Direction`, `page` ← `Page`, `per_page` ← `PerPage`, `date_field` ← `DateField`, `start_date` ← `StartDate`, `end_date` ← `EndDate`, `start_datetime` ← `StartDatetime`, `end_datetime` ← `EndDatetime`, `q` ← `Q`
 - **Returns**: `IReadOnlyList<CustomerResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<CustomerResponse>, RawError>> ListCustomersAsResult(ListCustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -68,6 +72,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Signature**: `ReadCustomer(ReadCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CustomerResponse`
+- **Result**: `Task<ApiResult<CustomerResponse, RawError>> ReadCustomerAsResult(ReadCustomerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -82,6 +87,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
   - required: `Reference`
 - **Query params (wire ← C#)**: `reference` ← `Reference`
 - **Returns**: `CustomerResponse`
+- **Result**: `Task<ApiResult<CustomerResponse, RawError>> ReadCustomerByReferenceAsResult(ReadCustomerByReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -95,6 +101,7 @@ Accessor: `client.Customers` · Source: `src/MaxioAdvancedBilling/Api/Customers.
 - **Signature**: `UpdateCustomer(UpdateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CustomerResponse`
+- **Result**: `Task<ApiResult<CustomerResponse, UpdateCustomerError>> UpdateCustomerAsResult(UpdateCustomerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCustomerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetCustomerErrorResponseModel([NotNullWhen(true)] out CustomerErrorResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

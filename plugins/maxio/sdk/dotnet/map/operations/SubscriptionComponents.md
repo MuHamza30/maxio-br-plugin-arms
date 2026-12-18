@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `ActivateEventBasedComponent(ActivateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ComponentId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> ActivateEventBasedComponentAsResult(ActivateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `AllocateComponent(AllocateComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ComponentId`
 - **Returns**: `AllocationResponse`
+- **Result**: `Task<ApiResult<AllocationResponse, AllocateComponentError>> AllocateComponentAsResult(AllocateComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AllocateComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `AllocateComponents(AllocateComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `IReadOnlyList<AllocationResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<AllocationResponse>, AllocateComponentsError>> AllocateComponentsAsResult(AllocateComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AllocateComponentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `ApiHandle`
 - **Query params (wire ← C#)**: `store_uid` ← `StoreUid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> BulkRecordEventsAsResult(BulkRecordEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -74,6 +78,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `BulkResetSubscriptionComponentsPricePoints(BulkResetSubscriptionComponentsPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionResponse`
+- **Result**: `Task<ApiResult<SubscriptionResponse, RawError>> BulkResetSubscriptionComponentsPricePointsAsResult(BulkResetSubscriptionComponentsPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -87,6 +92,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `BulkUpdateSubscriptionComponentsPricePoints(BulkUpdateSubscriptionComponentsPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `BulkComponentsPricePointAssignment`
+- **Result**: `Task<ApiResult<BulkComponentsPricePointAssignment, BulkUpdateSubscriptionComponentsPricePointsError>> BulkUpdateSubscriptionComponentsPricePointsAsResult(BulkUpdateSubscriptionComponentsPricePointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkUpdateSubscriptionComponentsPricePointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints([NotNullWhen(true)] out ComponentPricePointErrorBulkUpdateSubscriptionComponentsPricePoints? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -103,6 +109,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `CreateUsage(CreateUsageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionIdOrReference`, `ComponentId`
 - **Returns**: `UsageResponse`
+- **Result**: `Task<ApiResult<UsageResponse, CreateUsageError>> CreateUsageAsResult(CreateUsageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -122,6 +129,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `DeactivateEventBasedComponent(DeactivateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ComponentId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeactivateEventBasedComponentAsResult(DeactivateEventBasedComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -134,6 +142,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `DeletePrepaidUsageAllocation(DeletePrepaidUsageAllocationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ComponentId`, `AllocationId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeletePrepaidUsageAllocationError>> DeletePrepaidUsageAllocationAsResult(DeletePrepaidUsageAllocationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePrepaidUsageAllocationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSubscriptionComponentAllocationErrorModel([NotNullWhen(true)] out SubscriptionComponentAllocationErrorModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -151,6 +160,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`, `ComponentId`
 - **Query params (wire ← C#)**: `page` ← `Page`
 - **Returns**: `IReadOnlyList<AllocationResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<AllocationResponse>, ListAllocationsError>> ListAllocationsAsResult(ListAllocationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAllocationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -168,6 +178,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `date_field` ← `DateField`, `direction` ← `Direction`, `filter` ← `Filter`, `end_date` ← `EndDate`, `end_datetime` ← `EndDatetime`, `price_point_ids` ← `PricePointIds`, `product_family_ids` ← `ProductFamilyIds` (comma-separated), `sort` ← `Sort`, `start_date` ← `StartDate`, `start_datetime` ← `StartDatetime`, `include` ← `Include` (comma-separated), `in_use` ← `InUse`
 - **Returns**: `IReadOnlyList<SubscriptionComponentResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SubscriptionComponentResponse>, RawError>> ListSubscriptionComponentsAsResult(ListSubscriptionComponentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -187,6 +198,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `ListSubscriptionComponentsForSite(ListSubscriptionComponentsForSiteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `sort` ← `Sort`, `direction` ← `Direction`, `filter` ← `Filter`, `date_field` ← `DateField`, `start_date` ← `StartDate`, `start_datetime` ← `StartDatetime`, `end_date` ← `EndDate`, `end_datetime` ← `EndDatetime`, `subscription_ids` ← `SubscriptionIds` (comma-separated), `price_point_ids` ← `PricePointIds`, `product_family_ids` ← `ProductFamilyIds` (comma-separated), `include` ← `Include`
 - **Returns**: `ListSubscriptionComponentsResponse`
+- **Result**: `Task<ApiResult<ListSubscriptionComponentsResponse, RawError>> ListSubscriptionComponentsForSiteAsResult(ListSubscriptionComponentsForSiteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -207,6 +219,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `SubscriptionIdOrReference`, `ComponentId`
 - **Query params (wire ← C#)**: `since_id` ← `SinceId`, `max_id` ← `MaxId`, `since_date` ← `SinceDate`, `until_date` ← `UntilDate`, `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `IReadOnlyList<UsageResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<UsageResponse>, RawError>> ListUsagesAsResult(ListUsagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -222,6 +235,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `PreviewAllocations(PreviewAllocationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `AllocationPreviewResponse`
+- **Result**: `Task<ApiResult<AllocationPreviewResponse, PreviewAllocationsError>> PreviewAllocationsAsResult(PreviewAllocationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewAllocationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetComponentAllocationErrorPreviewAllocations([NotNullWhen(true)] out ComponentAllocationErrorPreviewAllocations? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -239,6 +253,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `ReadSubscriptionComponent(ReadSubscriptionComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ComponentId`
 - **Returns**: `SubscriptionComponentResponse`
+- **Result**: `Task<ApiResult<SubscriptionComponentResponse, ReadSubscriptionComponentError>> ReadSubscriptionComponentAsResult(ReadSubscriptionComponentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReadSubscriptionComponentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -256,6 +271,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
   - required: `ApiHandle`
 - **Query params (wire ← C#)**: `store_uid` ← `StoreUid`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> RecordEventAsResult(RecordEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -269,6 +285,7 @@ Accessor: `client.SubscriptionComponents` · Source: `src/MaxioAdvancedBilling/A
 - **Signature**: `UpdatePrepaidUsageAllocationExpirationDate(UpdatePrepaidUsageAllocationExpirationDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ComponentId`, `AllocationId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePrepaidUsageAllocationExpirationDateError>> UpdatePrepaidUsageAllocationExpirationDateAsResult(UpdatePrepaidUsageAllocationExpirationDateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePrepaidUsageAllocationExpirationDateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetSubscriptionComponentAllocationErrorModel([NotNullWhen(true)] out SubscriptionComponentAllocationErrorModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `CreatePrepayment(CreatePrepaymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `CreatePrepaymentResponse`
+- **Result**: `Task<ApiResult<CreatePrepaymentResponse, CreatePrepaymentError>> CreatePrepaymentAsResult(CreatePrepaymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePrepaymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCreatePrepaymentErrorResponse([NotNullWhen(true)] out CreatePrepaymentErrorResponse? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `DeductServiceCredit(DeductServiceCreditOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeductServiceCreditError>> DeductServiceCreditAsResult(DeductServiceCreditOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeductServiceCreditError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDeductServiceCreditErrorResponse([NotNullWhen(true)] out DeductServiceCreditErrorResponse? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `IssueServiceCredit(IssueServiceCreditOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `ServiceCredit`
+- **Result**: `Task<ApiResult<ServiceCredit, IssueServiceCreditError>> IssueServiceCreditAsResult(IssueServiceCreditOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<IssueServiceCreditError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIssueServiceCreditErrorResponse([NotNullWhen(true)] out IssueServiceCreditErrorResponse? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`
 - **Returns**: `PrepaymentsResponse`
+- **Result**: `Task<ApiResult<PrepaymentsResponse, ListPrepaymentsError>> ListPrepaymentsAsResult(ListPrepaymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPrepaymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `direction` ← `Direction`
 - **Returns**: `ListServiceCreditsResponse`
+- **Result**: `Task<ApiResult<ListServiceCreditsResponse, ListServiceCreditsError>> ListServiceCreditsAsResult(ListServiceCreditsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListServiceCreditsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `ReadAccountBalances(ReadAccountBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `AccountBalances`
+- **Result**: `Task<ApiResult<AccountBalances, RawError>> ReadAccountBalancesAsResult(ReadAccountBalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -110,6 +116,7 @@ Accessor: `client.SubscriptionInvoiceAccount` · Source: `src/MaxioAdvancedBilli
 - **Signature**: `RefundPrepayment(RefundPrepaymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `PrepaymentId`
 - **Returns**: `PrepaymentResponse`
+- **Result**: `Task<ApiResult<PrepaymentResponse, RefundPrepaymentError>> RefundPrepaymentAsResult(RefundPrepaymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RefundPrepaymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRefundPrepaymentBaseErrorsResponseRefundPrepayment([NotNullWhen(true)] out RefundPrepaymentBaseErrorsResponseRefundPrepayment? value)` [400] · `TryGetString([NotNullWhen(true)] out string? value)` [404] · `TryGetRefundPrepaymentErrorResponse([NotNullWhen(true)] out RefundPrepaymentErrorResponse? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

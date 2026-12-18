@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionNotes` · Source: `src/MaxioAdvancedBilling/Api/Su
 - **Signature**: `CreateSubscriptionNote(CreateSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `SubscriptionNoteResponse`
+- **Result**: `Task<ApiResult<SubscriptionNoteResponse, CreateSubscriptionNoteError>> CreateSubscriptionNoteAsResult(CreateSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubscriptionNoteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SubscriptionNotes` · Source: `src/MaxioAdvancedBilling/Api/Su
 - **Signature**: `DeleteSubscriptionNote(DeleteSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `NoteId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteSubscriptionNoteAsResult(DeleteSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -42,6 +44,7 @@ Accessor: `client.SubscriptionNotes` · Source: `src/MaxioAdvancedBilling/Api/Su
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `IReadOnlyList<SubscriptionNoteResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<SubscriptionNoteResponse>, ListSubscriptionNotesError>> ListSubscriptionNotesAsResult(ListSubscriptionNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubscriptionNotesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.SubscriptionNotes` · Source: `src/MaxioAdvancedBilling/Api/Su
 - **Signature**: `ReadSubscriptionNote(ReadSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `NoteId`
 - **Returns**: `SubscriptionNoteResponse`
+- **Result**: `Task<ApiResult<SubscriptionNoteResponse, RawError>> ReadSubscriptionNoteAsResult(ReadSubscriptionNoteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -71,6 +75,7 @@ Accessor: `client.SubscriptionNotes` · Source: `src/MaxioAdvancedBilling/Api/Su
 - **Signature**: `UpdateSubscriptionNote(UpdateSubscriptionNoteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `NoteId`
 - **Returns**: `SubscriptionNoteResponse`
+- **Result**: `Task<ApiResult<SubscriptionNoteResponse, UpdateSubscriptionNoteError>> UpdateSubscriptionNoteAsResult(UpdateSubscriptionNoteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubscriptionNoteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

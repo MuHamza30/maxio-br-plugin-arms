@@ -12,6 +12,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `ArchiveCoupon(ArchiveCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`, `CouponId`
 - **Returns**: `CouponResponse`
+- **Result**: `Task<ApiResult<CouponResponse, RawError>> ArchiveCouponAsResult(ArchiveCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `CreateCoupon(CreateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`
 - **Returns**: `CouponResponse`
+- **Result**: `Task<ApiResult<CouponResponse, CreateCouponError>> CreateCouponAsResult(CreateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCouponError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `CreateCouponSubcodes(CreateCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CouponId`
 - **Returns**: `CouponSubcodesResponse`
+- **Result**: `Task<ApiResult<CouponSubcodesResponse, RawError>> CreateCouponSubcodesAsResult(CreateCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -56,6 +59,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `CreateOrUpdateCouponCurrencyPrices(CreateOrUpdateCouponCurrencyPricesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CouponId`
 - **Returns**: `CouponCurrencyResponse`
+- **Result**: `Task<ApiResult<CouponCurrencyResponse, CreateOrUpdateCouponCurrencyPricesError>> CreateOrUpdateCouponCurrencyPricesAsResult(CreateOrUpdateCouponCurrencyPricesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOrUpdateCouponCurrencyPricesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorStringMapResponseModel([NotNullWhen(true)] out ErrorStringMapResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +77,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `DeleteCouponSubcode(DeleteCouponSubcodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CouponId`, `Subcode`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCouponSubcodeError>> DeleteCouponSubcodeAsResult(DeleteCouponSubcodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCouponSubcodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `FindCoupon(FindCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `product_family_id` ← `ProductFamilyId`, `code` ← `Code`, `currency_prices` ← `CurrencyPrices`
 - **Returns**: `CouponResponse`
+- **Result**: `Task<ApiResult<CouponResponse, RawError>> FindCouponAsResult(FindCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -101,6 +107,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `CouponId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `CouponSubcodes`
+- **Result**: `Task<ApiResult<CouponSubcodes, RawError>> ListCouponSubcodesAsResult(ListCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -114,6 +121,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `ListCoupons(ListCouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`, `currency_prices` ← `CurrencyPrices`
 - **Returns**: `IReadOnlyList<CouponResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<CouponResponse>, RawError>> ListCouponsAsResult(ListCouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -129,6 +137,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `ProductFamilyId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`, `filter` ← `Filter`, `currency_prices` ← `CurrencyPrices`
 - **Returns**: `IReadOnlyList<CouponResponse>`
+- **Result**: `Task<ApiResult<IReadOnlyList<CouponResponse>, RawError>> ListCouponsForProductFamilyAsResult(ListCouponsForProductFamilyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -144,6 +153,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `ProductFamilyId`, `CouponId`
 - **Query params (wire ← C#)**: `currency_prices` ← `CurrencyPrices`
 - **Returns**: `CouponResponse`
+- **Result**: `Task<ApiResult<CouponResponse, RawError>> ReadCouponAsResult(ReadCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -157,6 +167,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `ReadCouponUsage(ReadCouponUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`, `CouponId`
 - **Returns**: `IReadOnlyList<CouponUsage>`
+- **Result**: `Task<ApiResult<IReadOnlyList<CouponUsage>, RawError>> ReadCouponUsageAsResult(ReadCouponUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -170,6 +181,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `UpdateCoupon(UpdateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProductFamilyId`, `CouponId`
 - **Returns**: `CouponResponse`
+- **Result**: `Task<ApiResult<CouponResponse, UpdateCouponError>> UpdateCouponAsResult(UpdateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCouponError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -187,6 +199,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
 - **Signature**: `UpdateCouponSubcodes(UpdateCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CouponId`
 - **Returns**: `CouponSubcodesResponse`
+- **Result**: `Task<ApiResult<CouponSubcodesResponse, RawError>> UpdateCouponSubcodesAsResult(UpdateCouponSubcodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -202,6 +215,7 @@ Accessor: `client.Coupons` · Source: `src/MaxioAdvancedBilling/Api/Coupons.cs` 
   - required: `Code`
 - **Query params (wire ← C#)**: `code` ← `Code`, `product_family_id` ← `ProductFamilyId`
 - **Returns**: `CouponResponse`
+- **Result**: `Task<ApiResult<CouponResponse, ValidateCouponError>> ValidateCouponAsResult(ValidateCouponRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ValidateCouponError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSingleStringErrorResponseModel([NotNullWhen(true)] out SingleStringErrorResponseModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

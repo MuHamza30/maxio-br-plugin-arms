@@ -12,6 +12,7 @@ Accessor: `client.Sites` · Source: `src/MaxioAdvancedBilling/Api/Sites.cs` · 3
 - **Signature**: `ClearSite(ClearSiteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `cleanup_scope` ← `CleanupScope`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> ClearSiteAsResult(ClearSiteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Sites` · Source: `src/MaxioAdvancedBilling/Api/Sites.cs` · 3
 - **Signature**: `ListChargifyJsPublicKeys(ListChargifyJsPublicKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `page` ← `Page`, `per_page` ← `PerPage`
 - **Returns**: `ListPublicKeysResponse`
+- **Result**: `Task<ApiResult<ListPublicKeysResponse, RawError>> ListChargifyJsPublicKeysAsResult(ListChargifyJsPublicKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -37,6 +39,7 @@ Accessor: `client.Sites` · Source: `src/MaxioAdvancedBilling/Api/Sites.cs` · 3
 - **Auth**: `options.BasicAuth`
 - **Signature**: `ReadSite(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SiteResponse`
+- **Result**: `Task<ApiResult<SiteResponse, RawError>> ReadSiteAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

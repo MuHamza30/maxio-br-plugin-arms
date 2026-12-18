@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `CancelScheduledRenewalConfiguration(CancelScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, CancelScheduledRenewalConfigurationError>> CancelScheduledRenewalConfigurationAsResult(CancelScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelScheduledRenewalConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `CreateScheduledRenewalConfiguration(CreateScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, CreateScheduledRenewalConfigurationError>> CreateScheduledRenewalConfigurationAsResult(CreateScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateScheduledRenewalConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `CreateScheduledRenewalConfigurationItem(CreateScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ScheduledRenewalsConfigurationId`
 - **Returns**: `ScheduledRenewalConfigurationItemResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationItemResponse, CreateScheduledRenewalConfigurationItemError>> CreateScheduledRenewalConfigurationItemAsResult(CreateScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateScheduledRenewalConfigurationItemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `DeleteScheduledRenewalConfigurationItem(DeleteScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ScheduledRenewalsConfigurationId`, `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteScheduledRenewalConfigurationItemError>> DeleteScheduledRenewalConfigurationItemAsResult(DeleteScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteScheduledRenewalConfigurationItemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
   - required: `SubscriptionId`
 - **Query params (wire ← C#)**: `status` ← `Status`
 - **Returns**: `ScheduledRenewalConfigurationsResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationsResponse, RawError>> ListScheduledRenewalConfigurationsAsResult(ListScheduledRenewalConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -92,6 +97,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `LockInScheduledRenewalImmediately(LockInScheduledRenewalImmediatelyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, LockInScheduledRenewalImmediatelyError>> LockInScheduledRenewalImmediatelyAsResult(LockInScheduledRenewalImmediatelyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<LockInScheduledRenewalImmediatelyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -108,6 +114,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `ReadScheduledRenewalConfiguration(ReadScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, RawError>> ReadScheduledRenewalConfigurationAsResult(ReadScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -121,6 +128,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `ScheduleScheduledRenewalLockIn(ScheduleScheduledRenewalLockInRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, ScheduleScheduledRenewalLockInError>> ScheduleScheduledRenewalLockInAsResult(ScheduleScheduledRenewalLockInRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ScheduleScheduledRenewalLockInError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -138,6 +146,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `UnpublishScheduledRenewalConfiguration(UnpublishScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, UnpublishScheduledRenewalConfigurationError>> UnpublishScheduledRenewalConfigurationAsResult(UnpublishScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnpublishScheduledRenewalConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -154,6 +163,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `UpdateScheduledRenewalConfiguration(UpdateScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationResponse, UpdateScheduledRenewalConfigurationError>> UpdateScheduledRenewalConfigurationAsResult(UpdateScheduledRenewalConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateScheduledRenewalConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -171,6 +181,7 @@ Accessor: `client.SubscriptionRenewals` · Source: `src/MaxioAdvancedBilling/Api
 - **Signature**: `UpdateScheduledRenewalConfigurationItem(UpdateScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SubscriptionId`, `ScheduledRenewalsConfigurationId`, `Id`
 - **Returns**: `ScheduledRenewalConfigurationItemResponse`
+- **Result**: `Task<ApiResult<ScheduledRenewalConfigurationItemResponse, UpdateScheduledRenewalConfigurationItemError>> UpdateScheduledRenewalConfigurationItemAsResult(UpdateScheduledRenewalConfigurationItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateScheduledRenewalConfigurationItemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorListResponseModel([NotNullWhen(true)] out ErrorListResponseModel? value)` [422] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
